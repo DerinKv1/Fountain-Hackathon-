@@ -1,0 +1,2 @@
+Eklediğim Stitch tasarımını VoltShield B2B’nin arayüzü olarak kullan. Görünümü ve menüyü koru. Önce sadece şu akışı çalıştır: fatura dönemi ve reaktif bedel gir → bedeli ve önerilen kontrolü göster → kopyalanabilir teknik servis notu üret.
+Kasım 2026 ve 2.400 TL ile akışı dene. Notu bu turda yerel şablonla üret. Diğer ekranları ve canlı AI bağlantısını sonraki tura bırak. Plan yazmadan doğrudan uygula. Akış önizlemede çalışınca dur. You can hotlink images from the html

@@ -1,0 +1,6 @@
+{
+  "name": "VoltShield — Enerji Karar Desteği",
+  "description": "İşletmeler için elektrik faturası karşılaştırma, reaktif bedel ve kayıp kaynağı analizi, ve teknik servis karar destek uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

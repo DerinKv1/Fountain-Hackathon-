@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoltShield — Raporlar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3b8079cf5c3de71d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CCFBF1',
+        'on-primary-container': '#004D47',
+        'secondary': '#102A43',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D9E2EC',
+        'on-secondary-container': '#102A43',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'surface': '#FAF9F6',
+        'on-surface': '#102A43',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3F0',
+        'surface-container': '#EFEEEB',
+        'surface-container-high': '#E6E4E0',
+        'on-surface-variant': '#486581',
+        'outline': '#829AB1',
+        'outline-variant': '#D9E2EC',
+        'ai-surface': '#F0FDFA',
+        'on-ai-surface': '#134E4A',
+        'ai-border': '#99F6E4',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Sabit Sol Menü -->
+    <aside class="w-60 shrink-0 min-h-screen bg-surface-container-low border-r border-outline-variant flex flex-col justify-between p-gutter-md sticky top-0 self-start">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm px-2 pt-2">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-tight">VoltShield</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Enerji Karar Desteği</span>
+          </div>
+        </div>
+
+        <nav aria-label="Ana menü" class="flex flex-col gap-1">
+          <a href="../bugun/Bugun.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">today</span>
+            <span data-design-text-token="label-lg">Bugün</span>
+          </a>
+          <a href="../analiz-trendler/AnalizTrendler.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Analiz &amp; Trendler</span>
+          </a>
+          <a href="../kayip-kaynaklari/KayipKaynaklari.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+            <span data-design-text-token="label-lg">Kayıp Kaynakları</span>
+          </a>
+          <a href="../raporlar/Raporlar.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Raporlar</span>
+          </a>
+          <a href="../ayarlar/Ayarlar.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Ayarlar</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-outline-variant pt-gutter-md px-2 flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Veri kaynağı</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Manuel fatura kaydı</span>
+        <span data-design-text-token="label-md" class="inline-flex w-fit mt-1 px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md">Örnek veri</span>
+      </div>
+    </aside>
+
+    <!-- Sağ Çalışma Alanı -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-4 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">factory</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Marmara Kalıp A.Ş. — Ana Üretim Tesisi</span>
+          </div>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Son incelenen dönem:</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">Kasım 2026 (39 gün)</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant">Örnek veri</span>
+        </div>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="document.getElementById(&#39;fatura-modal&#39;).classList.remove(&#39;hidden&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Fatura ekle</span>
+        </button>
+      </header>
+
+      <main class="flex-1 p-page-margin max-w-6xl w-full flex flex-col gap-gutter-xl">
+        <section class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Raporlar</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Kararı paylaş: Dönem farklarını ve kontrol taleplerini düzenlenebilir taslak olarak hazırlayın.</p>
+        </section>
+
+        <!-- İki Sütunlu Rapor Çalışma Alanı -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Sol: Dönem ve Şablon Seçimi (4 sütun) -->
+          <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Fatura dönemi</span>
+                <select class="w-full px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option>Kasım 2026 (39 gün) — Ekim 2026 ile karşılaştırmalı</option>
+                  <option>Ekim 2026 (30 gün)</option>
+                </select>
+              </label>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Rapor şablonu</span>
+
+                <div id="tpl-yonetici" role="button" tabindex="0" onclick="selectTemplate(&#39;yonetici&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tpl-card bg-surface-container-lowest border-2 border-primary rounded-md p-gutter-md flex flex-col gap-1 cursor-pointer transition-colors duration-state-change">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Yönetici Özeti</span>
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dönem farkları, etkili bulgular ve önerilen kontroller.</p>
+                </div>
+
+                <div id="tpl-teknik" role="button" tabindex="0" onclick="selectTemplate(&#39;teknik&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tpl-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1 cursor-pointer hover:border-primary transition-colors duration-state-change">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Teknik Servis Kontrol Notu</span>
+                    <span class="material-symbols-outlined text-[18px] text-outline" aria-hidden="true">radio_button_unchecked</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">2.400 TL reaktif bedel, sayaç kayıtları ve kompanzasyon kontrol talebi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sağ: Düzenlenebilir Rapor Önizlemesi (8 sütun) -->
+          <div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 id="preview-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Yönetici Özeti — Kasım 2026</h2>
+                <span id="draft-badge" data-design-text-token="label-md" class="font-label text-label-md px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant">Düzenlenebilir taslak</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button data-component-id="button-ai" data-component-type="button" data-component-variant="secondary" type="button" onclick="generateAIDraft()" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded bg-ai-surface text-on-ai-surface border border-ai-border font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                  <span data-design-text-token="label-lg">AI ile taslak hazırla</span>
+                </button>
+                <button type="button" onclick="copyDraft()" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-lg" id="copy-label">Kopyala</span>
+                </button>
+                <button type="button" onclick="window.print()" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
+                  <span data-design-text-token="label-lg">Yazdır</span>
+                </button>
+              </div>
+            </header>
+
+            <textarea id="report-editor" rows="16" aria-label="Düzenlenebilir rapor taslağı" class="w-full p-gutter-md rounded bg-surface border border-outline-variant font-body text-body-md text-on-surface leading-relaxed focus:border-primary focus:ring-1 focus:ring-primary">KONU: Kasım 2026 Elektrik Faturası Yönetici Özeti (Örnek veri)
+TESİS: Marmara Kalıp A.Ş. — Ana Üretim Tesisi
+
+1. DÖNEM FARKLARI (Ekim 2026 ↔ Kasım 2026)
+- Toplam fatura tutarı: 14.400 TL → 19.800 TL (+5.400 TL / +%37,5)
+- Toplam tüketim: 3.600 kWh → 4.290 kWh (+690 kWh)
+- Okuma süresi: 30 gün → 39 gün (+9 gün)
+- Günlük ortalama tüketim: 120 kWh → 110 kWh (-%8,3 düşüş)
+- Ortalama fatura maliyeti: 4,00 → 4,62 TL/kWh (Resmî tarife fiyatı değildir)
+
+2. ETKİLİ BULGULAR
+- Günlük tüketim düşmesine rağmen 39 günlük uzun okuma süresi toplam tüketimi yukarı çekmiştir.
+- Kasım faturası içinde 2.400 TL tutarında reaktif bedel yer almaktadır (Ekim: 0 TL).
+
+3. ÖNERİLEN KONTROLLER
+- Fatura karşılaştırmalarının gün bazında normalize edilerek değerlendirilmesi.
+- 2.400 TL reaktif bedel için teknik sorumlu ile sayaç kayıtlarının ve kompanzasyon sisteminin kontrol edilmesi.</textarea>
+
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Not: Bu alan yalnızca sizin düzenlemeniz için bir taslaktır; sistem sizin adınıza otomatik e-posta veya mesaj gönderimi yapmaz.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Fatura Ekle Modalı -->
+  <div id="fatura-modal" class="hidden fixed inset-0 z-50 bg-secondary/40 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-md max-w-lg w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+        <h2 id="modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Manuel fatura kaydı ekle</h2>
+        <button type="button" aria-label="Kapat" onclick="document.getElementById(&#39;fatura-modal&#39;).classList.add(&#39;hidden&#39;)" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-1"><span class="font-label text-label-md text-on-surface">Dönem</span><input type="text" value="Aralık 2026" class="px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface"></label>
+        <label class="flex flex-col gap-1"><span class="font-label text-label-md text-on-surface">Okuma süresi (gün)</span><input type="number" placeholder="30" class="px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface tabular-nums"></label>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+        <button type="button" onclick="document.getElementById(&#39;fatura-modal&#39;).classList.add(&#39;hidden&#39;)" class="px-gutter-md py-2 rounded border border-outline-variant text-on-surface font-label text-label-lg">Vazgeç</button>
+        <button type="button" onclick="document.getElementById(&#39;fatura-modal&#39;).classList.add(&#39;hidden&#39;)" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg">Kaydı ekle</button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    let currentTemplate = 'yonetici';
+    const templates = {
+      yonetici: {
+        heading: 'Yönetici Özeti — Kasım 2026',
+        body: `KONU: Kasım 2026 Elektrik Faturası Yönetici Özeti (Örnek veri)\nTESİS: Marmara Kalıp A.Ş. — Ana Üretim Tesisi\n\n1. DÖNEM FARKLARI (Ekim 2026 ↔ Kasım 2026)\n- Toplam fatura tutarı: 14.400 TL → 19.800 TL (+5.400 TL / +%37,5)\n- Toplam tüketim: 3.600 kWh → 4.290 kWh (+690 kWh)\n- Okuma süresi: 30 gün → 39 gün (+9 gün)\n- Günlük ortalama tüketim: 120 kWh → 110 kWh (-%8,3 düşüş)\n- Ortalama fatura maliyeti: 4,00 → 4,62 TL/kWh (Resmî tarife fiyatı değildir)\n\n2. ETKİLİ BULGULAR\n- Günlük tüketim düşmesine rağmen 39 günlük uzun okuma süresi toplam tüketimi yukarı çekmiştir.\n- Kasım faturası içinde 2.400 TL tutarında reaktif bedel yer almaktadır (Ekim: 0 TL).\n\n3. ÖNERİLEN KONTROLLER\n- Fatura karşılaştırmalarının gün bazında normalize edilerek değerlendirilmesi.\n- 2.400 TL reaktif bedel için teknik sorumlu ile sayaç kayıtlarının ve kompanzasyon sisteminin kontrol edilmesi.`
+      },
+      teknik: {
+        heading: 'Teknik Servis Kontrol Notu — Kasım 2026',
+        body: `KONU: Kasım 2026 Fatura Dönemi Reaktif Bedel Kontrol Talebi (Örnek veri)\nTESİS: Marmara Kalıp A.Ş. — Ana Üretim Tesisi\nFATURA DÖNEMİ: Kasım 2026 (39 günlük okuma)\n\nGÖZLENEN FATURA VERİSİ\n- Kasım 2026 faturasında 2.400 TL reaktif bedel görünmektedir (19.800 TL toplam faturanın içindedir).\n- Önceki dönem olan Ekim 2026 faturasında reaktif bedel 0 TL idi.\n\nKONTROL TALEBİ\n1. Kasım 2026 fatura dönemine ait ilgili sayaç kayıtlarının (endüktif ve kapasitif reaktif endeksler) incelenmesi.\n2. Kompanzasyon sisteminin (kondansatör grupları, kontaktörler ve röle ayarları) çalışma durumunun kontrol edilmesi.\n3. Kontrol sonrası tespit edilen durumun operasyon birimine raporlanması.`
+      }
+    };
+
+    function selectTemplate(key) {
+      currentTemplate = key;
+      document.getElementById('preview-heading').textContent = templates[key].heading;
+      document.getElementById('report-editor').value = templates[key].body;
+      document.getElementById('draft-badge').textContent = 'Düzenlenebilir taslak';
+      document.getElementById('draft-badge').className = 'font-label text-label-md px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-variant border border-outline-variant';
+
+      ['yonetici', 'teknik'].forEach(k => {
+        const el = document.getElementById('tpl-' + k);
+        const icon = el.querySelector('.material-symbols-outlined');
+        if (k === key) {
+          el.className = 'tpl-card bg-surface-container-lowest border-2 border-primary rounded-md p-gutter-md flex flex-col gap-1 cursor-pointer transition-colors duration-state-change';
+          icon.textContent = 'check_circle';
+          icon.className = 'material-symbols-outlined text-[18px] text-primary';
+        } else {
+          el.className = 'tpl-card bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1 cursor-pointer hover:border-primary transition-colors duration-state-change';
+          icon.textContent = 'radio_button_unchecked';
+          icon.className = 'material-symbols-outlined text-[18px] text-outline';
+        }
+      });
+    }
+
+    function generateAIDraft() {
+      const badge = document.getElementById('draft-badge');
+      badge.textContent = 'AI taslağı — düzenlenebilir';
+      badge.className = 'font-label text-label-md px-2 py-0.5 rounded-sm bg-ai-surface text-on-ai-surface border border-ai-border';
+    }
+
+    function copyDraft() {
+      const text = document.getElementById('report-editor').value;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      const lbl = document.getElementById('copy-label');
+      lbl.textContent = 'Kopyalandı';
+      setTimeout(() => { lbl.textContent = 'Kopyala'; }, 1500);
+    }
+  </script>
+
+
+</body></html>
