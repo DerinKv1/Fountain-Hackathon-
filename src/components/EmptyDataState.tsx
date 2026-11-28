@@ -7,7 +7,7 @@ interface EmptyDataStateProps {
 }
 
 export function EmptyDataState({ title = 'Henüz fatura kaydı bulunmuyor' }: EmptyDataStateProps) {
-  const { openAddModal, resetToSampleData } = useVoltShield();
+  const { openAddModal, openSampleData } = useVoltShield();
 
   return (
     <section className="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 flex flex-col items-start gap-4 max-w-2xl">
@@ -15,7 +15,7 @@ export function EmptyDataState({ title = 'Henüz fatura kaydı bulunmuyor' }: Em
         {title}
       </h2>
       <p className="font-body text-[14px] text-on-surface-variant leading-relaxed">
-        Bir fatura ekle veya örnek veriyi aç.
+        Bir fatura ekle veya yerleşik tesis kayıtlarını aç.
       </p>
       <div className="flex flex-wrap items-center gap-3 pt-1">
         <button
@@ -28,11 +28,11 @@ export function EmptyDataState({ title = 'Henüz fatura kaydı bulunmuyor' }: Em
         </button>
         <button
           type="button"
-          onClick={resetToSampleData}
+          onClick={openSampleData}
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-[14px] font-semibold hover:bg-surface-container-low transition-colors duration-120 cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" aria-hidden="true" />
-          <span>Örnek veriyi geri yükle</span>
+          <span>Yerleşik tesisleri aç</span>
         </button>
       </div>
     </section>

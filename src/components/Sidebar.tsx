@@ -3,13 +3,14 @@ import {
   AlertTriangle,
   BarChart3,
   Calendar,
+  ClipboardList,
   FileText,
   Settings,
   X,
-  Zap,
 } from 'lucide-react';
 import { useVoltShield } from '../context/VoltShieldContext';
 import { NavTab } from '../types/voltshield';
+import { BrandLogo } from './BrandLogo';
 
 interface SidebarProps {
   mobileOpen: boolean;
@@ -17,16 +18,16 @@ interface SidebarProps {
 }
 
 const NAV_ITEMS: { id: NavTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: 'bugun', label: 'Bugün', icon: Calendar },
+  { id: 'bugun', label: 'Enerji Panosu', icon: Calendar },
   { id: 'analiz', label: 'Analiz & Trendler', icon: BarChart3 },
   { id: 'kayip', label: 'Kayıp Kaynakları', icon: AlertTriangle },
+  { id: 'gorevler', label: 'Görevler', icon: ClipboardList },
   { id: 'raporlar', label: 'Raporlar', icon: FileText },
   { id: 'ayarlar', label: 'Ayarlar', icon: Settings },
 ];
 
 export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
-  const { activeTab, setActiveTab, comparison, settings } = useVoltShield();
-  const isSample = comparison ? Boolean(comparison.current.isSample) : settings.showSampleData;
+  const { activeTab, setActiveTab } = useVoltShield();
 
   const handleSelect = (tab: NavTab) => {
     setActiveTab(tab);
@@ -36,20 +37,8 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
   const sidebarContent = (
     <div className="flex flex-col justify-between h-full">
       <div className="flex flex-col gap-8">
-        <div className="flex items-center justify-between px-2 pt-2">
-          <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
-              <Zap className="w-5 h-5" aria-hidden="true" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-headline text-[16px] font-semibold text-on-surface leading-tight">
-                VoltShield
-              </span>
-              <span className="font-body text-[12px] text-on-surface-variant">
-                Enerji Karar Desteği
-              </span>
-            </div>
-          </div>
+        <div className="flex items-center justify-between gap-1 pt-1">
+          <BrandLogo className="h-auto w-[156px] md:w-full" />
           <button
             type="button"
             onClick={onCloseMobile}
@@ -84,17 +73,6 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
         </nav>
       </div>
 
-      <div className="border-t border-outline-variant pt-4 px-2 flex flex-col gap-1">
-        <span className="font-label text-[12px] font-semibold text-on-surface">
-          Veri kaynağı
-        </span>
-        <span className="font-body text-[12px] text-on-surface-variant">
-          Manuel fatura kaydı
-        </span>
-        <span className="inline-flex w-fit mt-1 px-2 py-0.5 rounded-[6px] bg-surface-container text-on-surface-variant border border-outline-variant font-label text-[12px] font-semibold">
-          {isSample ? 'Örnek veri' : 'Kullanıcı kaydı'}
-        </span>
-      </div>
     </div>
   );
 

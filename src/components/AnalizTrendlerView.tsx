@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useId, useState } from 'react';
+import React, { lazy, Suspense, useId, useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useVoltShield } from '../context/VoltShieldContext';
 import { MetricKey } from '../types/voltshield';
@@ -11,7 +11,11 @@ import {
 } from '../utils/calculations';
 import { EmptyDataState } from './EmptyDataState';
 import { InvoiceInsight } from './InvoiceInsight';
+import { InvoiceMonthlyAnalysis } from './InvoiceMonthlyAnalysis';
 import { describePeriodMetric } from '../utils/invoiceInsights';
+import { getInvoiceHistory, invoiceMetrics } from '../utils/invoiceHistory';
+
+const InvoiceTrendChart = lazy(async () => ({ default: (await import('./InvoiceTrendChart')).InvoiceTrendChart }));
 
 const PeriodComparisonChart = lazy(() =>
   import('./PeriodComparisonChart').then(({ PeriodComparisonChart }) => ({
@@ -37,6 +41,7 @@ export function AnalizTrendlerView() {
   const [metric, setMetric] = useState<MetricKey>('tutar');
   const metricTabId = useId();
   const chartPanelId = useId();
+  const history = useMemo(() => getInvoiceHistory(invoices, comparison?.current.id ?? ''), [invoices, comparison?.current.id]);
 
   if (!comparison) {
     return (
@@ -152,7 +157,7 @@ export function AnalizTrendlerView() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant">
+        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant">
           <span className="font-label text-[12px] font-semibold text-on-surface-variant">
             Karşılaştırılan dönemler:
           </span>
@@ -161,21 +166,14 @@ export function AnalizTrendlerView() {
               aria-label="Karşılaştırılacak dönem"
               value={selectedInvoiceId}
               onChange={(e) => setSelectedInvoiceId(e.target.value)}
-              className="font-mono text-[13px] font-medium text-on-surface bg-transparent border-0 p-0 pr-6 focus:ring-0 tabular-nums cursor-pointer"
+              className="min-w-0 max-w-full truncate font-mono text-[13px] font-medium text-on-surface bg-transparent border-0 p-0 pr-6 focus:ring-0 tabular-nums cursor-pointer"
             >
-              {invoices.map((inv, idx) => {
-                const prev = idx > 0 ? invoices[idx - 1] : null;
-                return (
-                  <option key={inv.id} value={inv.id}>
-                    {prev
-                      ? `${prev.period} (${prev.readingDays} gün) ↔ ${inv.period} (${inv.readingDays} gün)`
-                      : `${inv.period} (${inv.readingDays} gün)`}
-                  </option>
-                );
-              })}
+              {invoices.map(inv => (
+                <option key={inv.id} value={inv.id}>{inv.period} ({inv.readingDays} gün)</option>
+              ))}
             </select>
           ) : (
-            <span className="font-mono text-[13px] font-medium text-on-surface tabular-nums">
+            <span className="min-w-0 break-words font-mono text-[13px] font-medium text-on-surface tabular-nums">
               {previous
                 ? `${previous.period} (${previous.readingDays} gün) ↔ ${current.period} (${current.readingDays} gün)`
                 : `${current.period} (${current.readingDays} gün)`}
@@ -183,6 +181,9 @@ export function AnalizTrendlerView() {
           )}
         </div>
       </section>
+      {invoices.length > 2 && <p className="-mt-5 text-xs text-on-surface-variant">
+        {previous ? previous.period + ' → ' + current.period : 'Seçili fatura için karşılaştırılabilir dönem yok.'}
+      </p>}
 
       {/* Metrik seçimi */}
       <section className="flex flex-wrap items-center justify-between gap-4">
@@ -234,6 +235,17 @@ export function AnalizTrendlerView() {
 
       <InvoiceInsight title="Dönem bulgusu" text={describePeriodMetric(comparison, metric)} />
 
+      {metric !== 'tutar' && metric !== 'reaktif' && history.timeline.length >= 3 && (
+        <section aria-labelledby="analysis-history-title" className="min-w-0 rounded-xl border border-outline-variant bg-surface-container-lowest p-4 sm:p-6">
+          <h2 id="analysis-history-title" className="font-headline text-lg font-semibold">{invoiceMetrics[metric].label} geçmişi</h2>
+          <p className="text-sm text-on-surface-variant">{invoiceMetrics[metric].unit} · {history.timeline.length} fatura dönemi</p>
+          <Suspense fallback={<p role="status" className="min-h-52 text-sm text-on-surface-variant">Grafik yükleniyor…</p>}>
+            <InvoiceTrendChart timeline={history.timeline} metric={metric} selectedId={current.id} />
+          </Suspense>
+          {history.undatedCount > 0 && <p className="mt-2 text-xs text-on-surface-variant">{history.undatedCount} kaydın ayı okunamadı. Kayıtlar Enerji Panosu’ndaki fatura tablosunda.</p>}
+        </section>
+      )}
+
       {/* Ana Grid: Sol (Grafik + Tablo) ve Sağ (3 Bulgu Kartı) */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Sol 8 Sütun: Sütun Grafik + Fark Tablosu */}
@@ -251,23 +263,25 @@ export function AnalizTrendlerView() {
                   {chartConfig.title}
                 </h2>
                 <p className="font-body text-[12px] text-on-surface-variant">
-                  {chartConfig.subtitle}
+                  {metric === 'tutar' || metric === 'reaktif' ? 'Aylık tutarlar ve bir önceki takvim ayına göre farklar.' : chartConfig.subtitle}
                 </p>
               </div>
-              <span
+              {metric !== 'tutar' && metric !== 'reaktif' && <span
                 className={`font-label text-[12px] font-semibold px-2.5 py-1 rounded-[6px] tabular-nums whitespace-nowrap shrink-0 ${chartConfig.badgeClass}`}
               >
                 {chartConfig.badge}
-              </span>
+              </span>}
             </header>
 
-            <Suspense fallback={<p role="status" className="min-h-52 text-sm text-on-surface-variant sm:min-h-60">Grafik yükleniyor…</p>}>
+            {metric === 'tutar' || metric === 'reaktif'
+              ? <InvoiceMonthlyAnalysis timeline={history.timeline} metric={metric} comparison={comparison} onSelect={setSelectedInvoiceId} />
+              : <Suspense fallback={<p role="status" className="min-h-52 text-sm text-on-surface-variant sm:min-h-60">Grafik yükleniyor…</p>}>
               <PeriodComparisonChart
                 key={`${metric}:${previous?.id ?? ''}:${current.id}`}
                 comparison={comparison}
                 metric={metric}
               />
-            </Suspense>
+            </Suspense>}
           </article>
 
           {/* Mutlak ve Yüzdesel Fark Tablosu */}

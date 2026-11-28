@@ -1,4 +1,5 @@
 import { InvoiceRecord } from '../types/voltshield';
+import { parseInvoiceMonth } from './invoiceHistory';
 
 export interface ParsedCsvRow {
   rowNumber: number;
@@ -238,7 +239,9 @@ export function parseInvoiceCsv(content: string): CsvParseResult {
     let error: string | undefined;
     if (!rawPeriod) {
       error = 'Dönem bilgisi eksik.';
-    } else if (!Number.isFinite(readingDays) || readingDays <= 0) {
+    } else if (parseInvoiceMonth(rawPeriod) === null) {
+      error = 'Ay okunamadı. Örnek: Kasım 2026 veya 2026-11.';
+    } else if (!Number.isInteger(readingDays) || readingDays <= 0) {
       error = 'Okuma süresi 0’dan büyük olmalıdır.';
     } else if (!Number.isFinite(totalKwh) || totalKwh <= 0) {
       error = 'Toplam tüketim (kWh) 0’dan büyük olmalıdır.';
@@ -282,13 +285,17 @@ export function toInvoiceInput(
 }
 
 export function downloadSampleCsv(): void {
-  const blob = new Blob(['\uFEFF' + SAMPLE_CSV_CONTENT], {
+  downloadInvoiceCsv(SAMPLE_CSV_CONTENT, 'voltshield-ornek-faturalar.csv');
+}
+
+export function downloadInvoiceCsv(content: string, filename: string): void {
+  const blob = new Blob(['\uFEFF' + content], {
     type: 'text/csv;charset=utf-8;',
   });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'voltshield-ornek-faturalar.csv';
+  a.download = filename;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

@@ -2,8 +2,9 @@ import { useMemo } from 'react';
 import { useVoltShield } from '../context/VoltShieldContext';
 import { buildFindings } from '../utils/calculations';
 import { EmptyDataState } from './EmptyDataState';
-import { InvoiceInsight } from './InvoiceInsight';
+import { InvoiceMonthlyAnalysis } from './InvoiceMonthlyAnalysis';
 import { describeReactiveFee } from '../utils/invoiceInsights';
+import { getInvoiceHistory } from '../utils/invoiceHistory';
 
 export function KayipKaynaklariView() {
   const {
@@ -11,12 +12,16 @@ export function KayipKaynaklariView() {
     selectedFinding,
     setSelectedFinding,
     navigateToReport,
+    navigateToTask,
+    visibleInvoices,
+    setSelectedInvoiceId,
   } = useVoltShield();
 
   const findings = useMemo(
     () => (comparison ? buildFindings(comparison) : []),
     [comparison]
   );
+  const history = useMemo(() => getInvoiceHistory(visibleInvoices, comparison?.current.id ?? ''), [visibleInvoices, comparison?.current.id]);
 
   if (!comparison) {
     return (
@@ -51,6 +56,7 @@ export function KayipKaynaklariView() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={() => navigateToTask(activeFinding.key)} className="min-h-11 rounded-lg border border-outline-variant px-3 text-sm font-semibold text-primary">Kontrol görevi oluştur</button>
           <button
             type="button"
             onClick={() =>
@@ -65,8 +71,11 @@ export function KayipKaynaklariView() {
         </div>
       </section>
 
-      <InvoiceInsight title="Reaktif bedel" text={describeReactiveFee(comparison)}
-        chart={{ comparison, metric: 'reaktif' }} />
+      <section aria-labelledby="loss-reactive-analysis" className="min-w-0 rounded-xl border border-outline-variant bg-surface-container-lowest p-4 sm:p-5">
+        <h2 id="loss-reactive-analysis" className="font-headline text-xl font-semibold">Reaktif bedel analizi</h2>
+        <p className="mb-4 mt-1 text-sm text-on-surface-variant">{describeReactiveFee(comparison)}</p>
+        <InvoiceMonthlyAnalysis timeline={history.timeline} metric="reaktif" comparison={comparison} onSelect={setSelectedInvoiceId} />
+      </section>
 
       {/* Bulgular Tablosu */}
       <section className="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-x-auto">

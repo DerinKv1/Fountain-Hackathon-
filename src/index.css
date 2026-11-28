@@ -1,38 +1,38 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #0F766E;
+  --color-primary: #1552CC;
   --color-on-primary: #FFFFFF;
-  --color-primary-container: #CCFBF1;
-  --color-on-primary-container: #004D47;
-  --color-secondary: #102A43;
+  --color-primary-container: #DDE9FF;
+  --color-on-primary-container: #133680;
+  --color-secondary: #18244B;
   --color-on-secondary: #FFFFFF;
-  --color-secondary-container: #D9E2EC;
-  --color-on-secondary-container: #102A43;
+  --color-secondary-container: #E3E8FC;
+  --color-on-secondary-container: #18244B;
   --color-warning: #B45309;
   --color-on-warning: #FFFFFF;
-  --color-warning-container: #FEF3C7;
+  --color-warning-container: #FFEDC2;
   --color-on-warning-container: #78350F;
-  --color-success: #15803D;
+  --color-success: #08765B;
   --color-on-success: #FFFFFF;
-  --color-success-container: #DCFCE7;
+  --color-success-container: #CFF8E8;
   --color-on-success-container: #14532D;
   --color-error: #BA1A1A;
   --color-on-error: #FFFFFF;
   --color-error-container: #FFDAD6;
   --color-on-error-container: #93000A;
-  --color-surface: #FAF9F6;
-  --color-on-surface: #102A43;
+  --color-surface: #F5F7FF;
+  --color-on-surface: #152243;
   --color-surface-container-lowest: #FFFFFF;
-  --color-surface-container-low: #F4F3F0;
-  --color-surface-container: #EFEEEB;
-  --color-surface-container-high: #E6E4E0;
-  --color-on-surface-variant: #486581;
-  --color-outline: #829AB1;
-  --color-outline-variant: #D9E2EC;
-  --color-ai-surface: #F0FDFA;
-  --color-on-ai-surface: #134E4A;
-  --color-ai-border: #99F6E4;
+  --color-surface-container-low: #EEF2FF;
+  --color-surface-container: #E8EDFC;
+  --color-surface-container-high: #DAE4FA;
+  --color-on-surface-variant: #465784;
+  --color-outline: #7587AF;
+  --color-outline-variant: #D3DDF3;
+  --color-ai-surface: #F2EDFF;
+  --color-on-ai-surface: #4A2790;
+  --color-ai-border: #D9C8FF;
 
   --font-display: "Albert Sans", system-ui, sans-serif;
   --font-headline: "Albert Sans", system-ui, sans-serif;
@@ -71,10 +71,10 @@
 
 :root {
   --chart-1: var(--color-primary);
-  --chart-2: var(--color-secondary);
-  --chart-3: var(--color-success);
-  --chart-4: var(--color-warning);
-  --chart-5: var(--color-error);
+  --chart-2: #773AD1;
+  --chart-3: #089E77;
+  --chart-4: #E45119;
+  --chart-5: #D82E62;
   --chart-background: var(--color-surface-container-lowest);
   --chart-brush-border: var(--color-outline);
   --chart-crosshair: var(--color-outline);

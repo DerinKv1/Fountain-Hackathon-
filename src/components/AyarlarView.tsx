@@ -2,9 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { useVoltShield } from '../context/VoltShieldContext';
 import { ReportTemplateKey } from '../types/voltshield';
 import { InvoiceInsight } from './InvoiceInsight';
+import { SAMPLE_BUSINESS_NAME } from '../utils/sampleData';
 
 export function AyarlarView() {
-  const { settings, updateSettings, visibleInvoices } = useVoltShield();
+  const { settings, updateSettings, visibleInvoices, comparison, facilities, facilityId, addFacility,
+    isSampleFacility, openSampleData, setSampleDataVisible, setActiveTab } = useVoltShield();
+  const [newSite, setNewSite] = useState('');
+  const [siteMessage, setSiteMessage] = useState('');
 
   const [businessName, setBusinessName] = useState(settings.businessName);
   const [facilityName, setFacilityName] = useState(settings.facilityName);
@@ -14,7 +18,6 @@ export function AyarlarView() {
   const [defaultTemplate, setDefaultTemplate] = useState<ReportTemplateKey>(
     settings.defaultTemplate
   );
-  const [showSampleData, setShowSampleData] = useState(settings.showSampleData);
   const [savedBanner, setSavedBanner] = useState(false);
 
   useEffect(() => {
@@ -22,41 +25,30 @@ export function AyarlarView() {
     setFacilityName(settings.facilityName);
     setComparisonMode(settings.comparisonMode);
     setDefaultTemplate(settings.defaultTemplate);
-    setShowSampleData(settings.showSampleData);
   }, [settings]);
 
   const sampleCount = visibleInvoices.filter((invoice) => invoice.isSample).length;
   const manualCount = visibleInvoices.length - sampleCount;
-  const coverage = visibleInvoices.length >= 2
+  const coverage = comparison?.previous
     ? 'Dönem karşılaştırması hazır.'
-    : visibleInvoices.length === 1
-      ? 'Karşılaştırma için ikinci bir fatura ekle.'
-      : 'Analiz için bir fatura ekle.'
+    : visibleInvoices.length ? 'Seçili fatura için karşılaştırılabilir dönem yok.' : 'Analiz için bir fatura ekle.';
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
+    if (facilities.some(site => site.id !== facilityId && site.name.toLocaleLowerCase('tr') === facilityName.trim().toLocaleLowerCase('tr'))) {
+      setSiteMessage('Bu tesis adı zaten kullanılıyor.');
+      return;
+    }
+    setSiteMessage('');
     updateSettings({
       ...settings,
       businessName: businessName.trim() || settings.businessName,
       facilityName: facilityName.trim() || settings.facilityName,
       comparisonMode,
       defaultTemplate,
-      showSampleData,
     });
     setSavedBanner(true);
     setTimeout(() => setSavedBanner(false), 3000);
-  };
-
-  const handleToggleSample = (checked: boolean) => {
-    setShowSampleData(checked);
-    updateSettings({
-      ...settings,
-      businessName: businessName.trim() || settings.businessName,
-      facilityName: facilityName.trim() || settings.facilityName,
-      comparisonMode,
-      defaultTemplate,
-      showSampleData: checked,
-    });
   };
 
   return (
@@ -66,12 +58,26 @@ export function AyarlarView() {
           Ayarlar
         </h1>
         <p className="font-body text-[14px] text-on-surface-variant">
-          Tesis, rapor ve örnek veri tercihleri.
+          Tesis, rapor ve veri tercihleri.
         </p>
       </section>
 
       <InvoiceInsight title="Veri kapsamı"
-        text={manualCount + ' manuel kayıt · ' + sampleCount + ' örnek kayıt. ' + coverage} />
+        text={manualCount + ' kullanıcı kaydı · ' + sampleCount + ' sentetik kayıt. ' + coverage} />
+
+      <form className="rounded-xl border border-outline-variant bg-surface-container-lowest p-5" onSubmit={event => {
+        event.preventDefault();
+        if (addFacility(newSite)) { setNewSite(''); setSiteMessage('Tesis eklendi ve seçildi.'); }
+        else setSiteMessage('Farklı bir tesis adı gir.');
+      }}>
+        <h2 className="font-headline text-lg font-semibold">Tesisler</h2>
+        <p className="mt-1 text-sm text-on-surface-variant">{facilities.length} tesis · Aktif tesis: {settings.facilityName}</p>
+        <div className="mt-3 flex flex-wrap items-end gap-2">
+          <label className="grid min-w-0 flex-1 basis-44 gap-1 text-sm">Yeni tesis adı<input required maxLength={100} value={newSite} onChange={event => setNewSite(event.target.value)} className="min-h-11 rounded-lg border border-outline-variant px-3" /></label>
+          <button type="submit" className="min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-on-primary">Tesis ekle</button>
+        </div>
+        {siteMessage && <p role="status" className="mt-2 text-sm">{siteMessage}</p>}
+      </form>
 
       <form onSubmit={handleSave} className="flex flex-col gap-8">
         {/* İşletme ve Tesis Bilgileri */}
@@ -86,7 +92,8 @@ export function AyarlarView() {
               </span>
               <input
                 type="text"
-                value={businessName}
+                value={isSampleFacility ? SAMPLE_BUSINESS_NAME : businessName}
+                readOnly={isSampleFacility}
                 onChange={(e) => setBusinessName(e.target.value)}
                 className="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant font-body text-[14px] text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
               />
@@ -99,6 +106,7 @@ export function AyarlarView() {
               <input
                 type="text"
                 value={facilityName}
+                readOnly={isSampleFacility}
                 onChange={(e) => setFacilityName(e.target.value)}
                 className="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant font-body text-[14px] text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
               />
@@ -124,7 +132,7 @@ export function AyarlarView() {
                 className="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant font-body text-[14px] text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer"
               >
                 <option value="consecutive">
-                  Son iki fatura dönemi (Kasım ↔ Ekim 2026)
+                  Önceki kayıtlı fatura dönemi
                 </option>
                 <option value="yoy">Önceki yılın aynı dönemi</option>
               </select>
@@ -142,7 +150,8 @@ export function AyarlarView() {
                 className="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant font-body text-[14px] text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer"
               >
                 <option value="yonetici">Yönetici Özeti</option>
-                <option value="teknik">Teknik Servis Kontrol Notu</option>
+                <option value="teknik">Teknik Kontrol</option>
+                <option value="kayip">Kayıp Kaynakları</option>
               </select>
             </label>
           </div>
@@ -171,23 +180,27 @@ export function AyarlarView() {
           <div className="flex items-center justify-between gap-4 pt-1">
             <div className="flex flex-col gap-0.5">
               <span className="font-label text-[14px] font-semibold text-on-surface">
-                Örnek veriyi göster
+                Yerleşik tesis verilerini göster
               </span>
               <span className="font-body text-[12px] text-on-surface-variant">
-                Örnek faturaları analizlere dahil et.
+                Mayıs–Ekim 2026 için 3 tesisin sentetik faturaları, görevleri ve raporları.
               </span>
             </div>
             <label className="inline-flex items-center cursor-pointer shrink-0">
               <input
                 type="checkbox"
-                checked={showSampleData}
-                onChange={(e) => handleToggleSample(e.target.checked)}
+                checked={settings.showSampleData}
+                onChange={(e) => setSampleDataVisible(e.target.checked)}
                 className="sr-only peer"
-                aria-label="Örnek veriyi göster"
+                aria-label="Yerleşik tesis verilerini göster"
               />
               <div className="w-11 h-6 bg-outline-variant rounded-full peer peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-checked:bg-primary relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5" />
             </label>
           </div>
+          <button type="button" onClick={() => { openSampleData(); setActiveTab('bugun'); }}
+            className="min-h-11 w-fit rounded-lg border border-outline-variant px-4 text-sm font-semibold text-primary hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-primary">
+            Yerleşik tesisleri aç
+          </button>
         </section>
 
         {/* Kaydet Eylemi */}

@@ -10,7 +10,11 @@ import {
 } from 'lucide-react';
 import { useVoltShield } from '../context/VoltShieldContext';
 import { formatIntTR } from '../utils/calculations';
+import { parseInvoiceMonth } from '../utils/invoiceHistory';
+import { invoiceMonthGaps, invoicePeriodKey } from '../utils/operations';
+import { SAMPLE_INVALID_CSV } from '../utils/sampleData';
 import {
+  downloadInvoiceCsv,
   downloadSampleCsv,
   ParsedCsvRow,
   parseInvoiceCsv,
@@ -26,6 +30,8 @@ export function AddInvoiceModal() {
     addOrUpdateInvoice,
     addOrUpdateInvoices,
     invoices,
+    settings,
+    isSampleFacility,
   } = useVoltShield();
 
   const [mode, setMode] = useState<ModalMode>('single');
@@ -46,7 +52,7 @@ export function AddInvoiceModal() {
   const [isDragging, setIsDragging] = useState(false);
 
   const existingPeriodSet = useMemo(
-    () => new Set(invoices.map((inv) => inv.period.trim().toLowerCase())),
+    () => new Set(invoices.filter(inv => !inv.isSample).map(inv => invoicePeriodKey(inv.period))),
     [invoices]
   );
 
@@ -62,10 +68,18 @@ export function AddInvoiceModal() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isAddModalOpen, closeAddModal]);
 
-  const validCsvRows = useMemo(
-    () => csvRows.filter((row) => row.isValid),
-    [csvRows]
-  );
+  const reviewedCsvRows = useMemo(() => {
+    const seen = new Set<number | string>();
+    return csvRows.map(row => {
+      if (!row.isValid) return row;
+      const key = invoicePeriodKey(row.period);
+      if (seen.has(key)) return { ...row, isValid: false, error: 'Dosyada yinelenen ay.' };
+      seen.add(key);
+      return row;
+    });
+  }, [csvRows]);
+  const validCsvRows = reviewedCsvRows.filter(row => row.isValid);
+  const gaps = validCsvRows.length ? invoiceMonthGaps([...invoices, ...validCsvRows].map(row => row.period)) : null;
   const invalidCsvCount = csvRows.length - validCsvRows.length;
 
   if (!isAddModalOpen) return null;
@@ -97,7 +111,11 @@ export function AddInvoiceModal() {
       setError('Lütfen bir fatura dönemi girin (ör. Kasım 2026).');
       return;
     }
-    if (!Number.isFinite(days) || days <= 0) {
+    if (parseInvoiceMonth(trimmedPeriod) === null) {
+      setError('Dönemi ay ve yıl olarak gir. Örnek: Kasım 2026 veya 2026-11.');
+      return;
+    }
+    if (!Number.isInteger(days) || days <= 0) {
       setError('Okuma süresi 0’dan büyük olmalıdır.');
       return;
     }
@@ -122,8 +140,8 @@ export function AddInvoiceModal() {
       period: trimmedPeriod,
       readingDays: Math.round(days),
       totalKwh: Math.round(kwh),
-      totalAmount: Math.round(amount),
-      reactiveFee: Math.round(reactive),
+      totalAmount: Math.round(amount * 100) / 100,
+      reactiveFee: Math.round(reactive * 100) / 100,
     });
   };
 
@@ -365,6 +383,12 @@ export function AddInvoiceModal() {
                 <span>Örnek CSV indir</span>
               </button>
             </div>
+            {isSampleFacility && <button type="button"
+              onClick={() => downloadInvoiceCsv(SAMPLE_INVALID_CSV, 'voltshield-hatali-test.csv')}
+              className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-outline-variant px-3 py-2 text-xs font-semibold text-primary hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-primary">
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Hatalı test CSV’sini indir
+            </button>}
 
             {/* Dosya Yükleme Alanı */}
             <input
@@ -416,7 +440,10 @@ export function AddInvoiceModal() {
                   <span className="font-label font-semibold text-on-surface truncate max-w-[220px]">
                     {fileName}
                   </span>
-                  {csvRows.length > 0 && (
+                  {gaps && gaps.count > 0 && <p role="status" className="rounded-lg bg-warning-container px-3 py-2 text-sm text-on-warning-container">
+              {gaps.count} eksik ay: {gaps.labels.join(', ')}{gaps.count > gaps.labels.length ? ' ve diğerleri' : ''}.
+            </p>}
+            {csvRows.length > 0 && (
                     <span className="font-body text-on-surface-variant tabular-nums">
                       <span aria-hidden="true">· </span>
                       <span className="text-success font-medium">
@@ -494,10 +521,10 @@ export function AddInvoiceModal() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-outline-variant bg-surface-container-lowest">
-                      {csvRows.map((row) => {
+                      {reviewedCsvRows.map((row) => {
                         const willUpdate =
                           row.isValid &&
-                          existingPeriodSet.has(row.period.trim().toLowerCase());
+                          existingPeriodSet.has(invoicePeriodKey(row.period));
                         return (
                           <tr
                             key={row.rowNumber}
@@ -559,7 +586,7 @@ export function AddInvoiceModal() {
                 </div>
                 {invalidCsvCount > 0 && (
                   <div className="px-3 py-2 bg-surface-container-low border-t border-outline-variant text-[12px] font-body text-on-surface-variant">
-                    Hatalı satırlar aktarıma dahil edilmez; yalnızca geçerli kayıtlar eklenir.
+                  Geçerli satırlar aktarılır. Tesis: {settings.facilityName}.
                   </div>
                 )}
               </div>

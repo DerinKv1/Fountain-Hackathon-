@@ -39,7 +39,7 @@ export function PeriodComparisonChart({ comparison, metric, compact = false }: P
         <Grid horizontal numTicksRows={compact ? 3 : 4} fadeHorizontal={false} />
         <Bar
           dataKey="value"
-          fill="var(--chart-line-primary)"
+          fill={metric === 'reaktif' ? 'var(--chart-4)' : 'var(--chart-line-primary)'}
           lineCap={5}
           animate={!reduceMotion}
           minBarHeight={4}

@@ -1,8 +1,8 @@
-export type NavTab = 'bugun' | 'analiz' | 'kayip' | 'raporlar' | 'ayarlar';
+export type NavTab = 'bugun' | 'analiz' | 'kayip' | 'gorevler' | 'raporlar' | 'ayarlar';
 
 export type MetricKey = 'tutar' | 'kwh' | 'gunluk' | 'reaktif';
 
-export type ReportTemplateKey = 'yonetici' | 'teknik';
+export type ReportTemplateKey = 'yonetici' | 'teknik' | 'kayip';
 
 export type FindingKey = 'reaktif' | 'okuma' | 'maliyet';
 
@@ -14,6 +14,54 @@ export interface InvoiceRecord {
   totalAmount: number;
   reactiveFee: number;
   isSample?: boolean;
+  facilityId?: string;
+}
+
+export interface Facility {
+  id: string;
+  name: string;
+  isSample?: boolean;
+}
+
+export type ControlTaskStatus = 'todo' | 'doing' | 'done';
+export type ControlAgentId = 'reactive' | 'cost' | 'reading' | 'quality';
+export type ControlTaskStep = 'prepare' | 'analyze' | 'verify' | 'close';
+export type ReportFormat = 'summary' | 'detailed';
+
+export interface ControlTaskActivity {
+  id: string;
+  kind: 'event' | 'note';
+  text: string;
+  createdAt: string;
+}
+
+export interface ControlTask {
+  id: string;
+  facilityId: string;
+  invoiceId?: string;
+  period?: string;
+  title: string;
+  owner: string;
+  dueDate: string;
+  status: ControlTaskStatus;
+  agentId?: ControlAgentId;
+  agentResult?: string;
+  agentResultBy?: ControlAgentId;
+  completedSteps?: ControlTaskStep[];
+  activity?: ControlTaskActivity[];
+}
+
+export interface SavedReport {
+  id: string;
+  facilityId: string;
+  period: string;
+  template: ReportTemplateKey;
+  title: string;
+  body: string;
+  createdAt: string;
+  isSample: boolean;
+  invoice?: InvoiceRecord;
+  format?: ReportFormat;
 }
 
 export interface BusinessSettings {

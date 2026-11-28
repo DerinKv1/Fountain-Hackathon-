@@ -1,13 +1,15 @@
 import React from 'react';
 import { Factory, Menu, Plus } from 'lucide-react';
 import { useVoltShield } from '../context/VoltShieldContext';
+import { SAMPLE_BUSINESS_SHORT_NAME } from '../utils/sampleData';
+import { BrandLogo } from './BrandLogo';
 
 interface TopBarProps {
   onOpenMobileMenu: () => void;
 }
 
 export function TopBar({ onOpenMobileMenu }: TopBarProps) {
-  const { settings, comparison, openAddModal } = useVoltShield();
+  const { settings, comparison, openAddModal, facilities, facilityId, isSampleFacility, setFacilityId } = useVoltShield();
   const current = comparison?.current ?? null;
 
   return (
@@ -21,6 +23,7 @@ export function TopBar({ onOpenMobileMenu }: TopBarProps) {
         >
           <Menu className="w-5 h-5" aria-hidden="true" />
         </button>
+        <BrandLogo className="h-auto w-32 md:hidden" />
 
         <div className="flex items-center gap-2 min-w-0">
           <Factory
@@ -28,26 +31,31 @@ export function TopBar({ onOpenMobileMenu }: TopBarProps) {
             aria-hidden="true"
           />
           <span className="font-label text-[14px] font-semibold text-on-surface truncate">
-            {settings.businessShortName} — {settings.facilityShortName}
+            {isSampleFacility ? SAMPLE_BUSINESS_SHORT_NAME : settings.businessShortName}
           </span>
         </div>
+
+        <label className="flex min-w-0 max-w-full items-center gap-2 text-xs font-semibold">
+          Tesis
+          <select aria-label="Aktif tesis" value={facilityId} onChange={event => setFacilityId(event.target.value)}
+            className="min-h-10 min-w-0 max-w-[220px] truncate rounded-lg border border-outline-variant bg-surface-container-lowest px-2 text-sm focus-visible:outline-2 focus-visible:outline-primary">
+            {facilities.map(site => <option key={site.id} value={site.id}>{site.name}</option>)}
+          </select>
+        </label>
 
         {current && (
           <>
             <span className="hidden sm:inline text-outline-variant" aria-hidden="true">
               |
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2">
               <span className="font-body text-[12px] text-on-surface-variant whitespace-nowrap">
                 Son incelenen dönem:
               </span>
-              <span className="font-mono text-[13px] font-medium text-on-surface tabular-nums whitespace-nowrap">
+              <span className="font-mono text-[13px] font-medium text-on-surface tabular-nums break-words">
                 {current.period} ({current.readingDays} gün)
               </span>
             </div>
-            <span className="font-label text-[12px] font-semibold px-2 py-0.5 rounded-[6px] bg-surface-container text-on-surface-variant border border-outline-variant whitespace-nowrap shrink-0">
-              {current.isSample ? 'Örnek veri' : 'Manuel kayıt'}
-            </span>
           </>
         )}
       </div>

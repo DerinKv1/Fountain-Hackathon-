@@ -227,7 +227,7 @@ export function generateReportDraft(
   isAI = false
 ): { heading: string; body: string } {
   const { current, previous } = comp;
-  const sampleTag = current.isSample ? ' (Örnek veri)' : '';
+  const sampleTag = current.isSample ? ' (Sentetik veri)' : '';
   const facilityLine = `${settings.businessShortName} — ${settings.facilityShortName}`;
 
   if (template === 'teknik') {

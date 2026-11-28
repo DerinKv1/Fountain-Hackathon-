@@ -8,6 +8,7 @@ import { AddInvoiceModal } from './components/AddInvoiceModal';
 import { AnalizTrendlerView } from './components/AnalizTrendlerView';
 import { AyarlarView } from './components/AyarlarView';
 import { BugunView } from './components/BugunView';
+import { GorevlerView } from './components/GorevlerView';
 import { KayipKaynaklariView } from './components/KayipKaynaklariView';
 import { RaporlarView } from './components/RaporlarView';
 import { Sidebar } from './components/Sidebar';
@@ -15,7 +16,7 @@ import { TopBar } from './components/TopBar';
 import { VoltShieldProvider, useVoltShield } from './context/VoltShieldContext';
 
 function VoltShieldShell() {
-  const { activeTab } = useVoltShield();
+  const { activeTab, facilityId } = useVoltShield();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -31,11 +32,12 @@ function VoltShieldShell() {
         {activeTab === 'bugun' && <BugunView />}
         {activeTab === 'analiz' && <AnalizTrendlerView />}
         {activeTab === 'kayip' && <KayipKaynaklariView />}
-        {activeTab === 'raporlar' && <RaporlarView />}
+        {activeTab === 'gorevler' && <GorevlerView key={facilityId} />}
+        {activeTab === 'raporlar' && <RaporlarView key={facilityId} />}
         {activeTab === 'ayarlar' && <AyarlarView />}
       </div>
 
-      <AddInvoiceModal />
+      <AddInvoiceModal key={facilityId} />
     </div>
   );
 }

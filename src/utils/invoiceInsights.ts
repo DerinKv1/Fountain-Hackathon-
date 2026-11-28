@@ -13,7 +13,7 @@ export function describePeriodMetric(comparison: PeriodComparison, metric: Metri
   const label = labels[metric];
   const current = rows[rows.length - 1];
   const previous = rows.length > 1 ? rows[0] : null;
-  if (!previous) return `${label} ${formatIntTR(current.value)} ${unit}. Karşılaştırma için ikinci bir fatura ekle.`;
+  if (!previous) return `${label} ${formatIntTR(current.value)} ${unit}. Karşılaştırılabilir dönem yok.`;
 
   const difference = Math.round(current.value) - Math.round(previous.value);
   if (difference === 0) return `${label} iki dönemde de ${formatIntTR(current.value)} ${unit}.`;
