@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef } from 'react';
 import { useVoltShield } from '../context/VoltShieldContext';
 import { buildFindings } from '../utils/calculations';
 import { EmptyDataState } from './EmptyDataState';
@@ -15,6 +15,7 @@ export function KayipKaynaklariView() {
     setSelectedFinding,
     navigateToReport,
     navigateToTask,
+    takeFindingDetailFocus,
     visibleInvoices,
     setSelectedInvoiceId,
   } = useVoltShield();
@@ -24,10 +25,16 @@ export function KayipKaynaklariView() {
     [comparison]
   );
   const history = useMemo(() => getInvoiceHistory(visibleInvoices, comparison?.current.id ?? ''), [visibleInvoices, comparison?.current.id]);
+  const detailHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (!takeFindingDetailFocus()) return;
+    detailHeading.current?.focus({ preventScroll: true });
+    detailHeading.current?.scrollIntoView({ block: 'start' });
+  }, [takeFindingDetailFocus]);
 
   if (!comparison) {
     return (
-      <main className="flex-1 p-4 md:p-8 max-w-6xl w-full flex flex-col gap-8">
+      <main className="min-w-0 flex-1 p-4 md:p-8 max-w-6xl w-full flex flex-col gap-8">
         <section className="flex flex-col gap-1">
           <h1 className="font-headline text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-on-surface">
             Kayıp Kaynakları
@@ -45,8 +52,7 @@ export function KayipKaynaklariView() {
     findings.find((f) => f.key === selectedFinding) ?? findings[0];
 
   return (
-    <main className="flex-1 p-4 md:p-8 max-w-6xl w-full flex flex-col gap-8">
-      {/* Başlık ve rapor eylemi */}
+    <main className="min-w-0 flex-1 p-4 md:p-8 max-w-6xl w-full flex flex-col gap-8">
       <section className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="font-headline text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-on-surface">
@@ -55,21 +61,6 @@ export function KayipKaynaklariView() {
           <p className="font-body text-[14px] text-on-surface-variant">
             Fatura bulguları ve önerilen kontroller.
           </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={() => navigateToTask(activeFinding.key)} className="min-h-11 rounded-lg border border-outline-variant px-3 text-sm font-semibold text-primary">Kontrol görevi oluştur</button>
-          <button
-            type="button"
-            onClick={() =>
-              navigateToReport(
-                selectedFinding === 'reaktif' ? 'teknik' : 'yonetici'
-              )
-            }
-            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-primary text-on-primary font-label text-[14px] font-semibold hover:bg-on-primary-container transition-colors duration-120 whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <span>Rapor hazırla</span>
-          </button>
         </div>
       </section>
 
@@ -182,13 +173,13 @@ export function KayipKaynaklariView() {
       </section>
 
       {/* Açılan Bulgu Detayı (3 Zorunlu Alan) */}
-      <section className="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+      <section aria-labelledby="finding-detail" className="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 sm:p-6 flex flex-col gap-4">
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant pb-2">
           <div>
             <span className="font-label text-[12px] font-semibold text-primary">
               Seçili bulgu detayı
             </span>
-            <h2 className="font-headline text-[18px] font-semibold text-on-surface mt-0.5">
+            <h2 id="finding-detail" ref={detailHeading} tabIndex={-1} className="scroll-mt-60 font-headline text-[18px] font-semibold text-on-surface mt-0.5 md:scroll-mt-28">
               {activeFinding.detailTitle}
             </h2>
           </div>
@@ -228,6 +219,16 @@ export function KayipKaynaklariView() {
               {activeFinding.controlDetail}
             </p>
           </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 border-t border-outline-variant pt-3">
+          <button type="button" onClick={() => navigateToTask(activeFinding.key)}
+            className="min-h-11 rounded-lg border border-outline-variant px-3 text-sm font-semibold text-primary focus-visible:outline-2 focus-visible:outline-primary">
+            Kontrol görevi oluştur
+          </button>
+          <button type="button" onClick={() => navigateToReport(activeFinding.key === 'reaktif' ? 'teknik' : 'yonetici', comparison.current.id)}
+            className="min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            Rapor hazırla
+          </button>
         </div>
       </section>
     </main>

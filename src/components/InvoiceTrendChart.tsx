@@ -14,8 +14,8 @@ import { YAxis } from './charts/y-axis';
 type Timeline = ReturnType<typeof getInvoiceHistory>['timeline'];
 
 export function InvoiceTrendChart({
-  timeline, metric, selectedId, area = false, showValues = true,
-}: { timeline: Timeline; metric: MetricKey; selectedId: string; area?: boolean; showValues?: boolean }) {
+  timeline, metric, selectedId, area = false, showValues = true, compact = false,
+}: { timeline: Timeline; metric: MetricKey; selectedId: string; area?: boolean; showValues?: boolean; compact?: boolean }) {
   const reduceMotion = useReducedMotion();
   const config = invoiceMetrics[metric];
   const points = timeline.map(({ date, invoice }) => ({
@@ -24,7 +24,7 @@ export function InvoiceTrendChart({
   }));
   return (
     <div data-invoice-trend={area ? 'area' : 'line'}>
-      <LineChart data={points} aspectRatio="auto" className="h-52 sm:h-64"
+      <LineChart data={points} aspectRatio="auto" className={compact ? 'h-44 sm:h-48' : 'h-52 sm:h-64'}
         margin={{ top: 12, right: 20, bottom: 30, left: 55 }}
         animationDuration={reduceMotion ? 0 : 420} yDomainTween={!reduceMotion}>
         <Grid horizontal numTicksRows={4} fadeHorizontal={false} />

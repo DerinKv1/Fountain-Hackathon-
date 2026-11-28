@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BusinessSettings,
   ControlAgentId,
@@ -10,6 +10,7 @@ import {
   SavedReport,
   FindingKey,
   InvoiceRecord,
+  MetricKey,
   NavTab,
   PeriodComparison,
   ReportTemplateKey,
@@ -36,6 +37,8 @@ export const DEFAULT_SETTINGS: BusinessSettings = {
 interface VoltShieldContextValue {
   activeTab: NavTab;
   setActiveTab: (tab: NavTab) => void;
+  analysisMetric: MetricKey;
+  setAnalysisMetric: (metric: MetricKey) => void;
   invoices: InvoiceRecord[];
   companyInvoices: InvoiceRecord[];
   facilities: Facility[];
@@ -72,7 +75,8 @@ interface VoltShieldContextValue {
   addOrUpdateInvoices: (inputs: Omit<InvoiceRecord, 'id' | 'isSample'>[]) => void;
   openSampleData: () => void;
   setSampleDataVisible: (visible: boolean) => void;
-  navigateToFinding: (key: FindingKey) => void;
+  navigateToFinding: (key: FindingKey, options?: { focusDetail?: boolean }) => void;
+  takeFindingDetailFocus: () => boolean;
   navigateToReport: (template?: ReportTemplateKey, periodId?: string) => void;
 }
 
@@ -111,6 +115,7 @@ function extractShortBusiness(full: string): string {
 
 export function VoltShieldProvider({ children }: { children: React.ReactNode }) {
   const [activeTab, setActiveTab] = useState<NavTab>('genel');
+  const [analysisMetric, setAnalysisMetric] = useState<MetricKey>('tutar');
   const [userInvoices, setUserInvoices] = useState<InvoiceRecord[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY_INVOICES);
@@ -131,6 +136,12 @@ export function VoltShieldProvider({ children }: { children: React.ReactNode }) 
   });
 
   const [selectedFinding, setSelectedFinding] = useState<FindingKey>('reaktif');
+  const findingDetailFocus = useRef(false);
+  const takeFindingDetailFocus = useCallback(() => {
+    const requested = findingDetailFocus.current;
+    findingDetailFocus.current = false;
+    return requested;
+  }, []);
   const [selectedTemplate, setSelectedTemplate] = useState<ReportTemplateKey>(
     settings.defaultTemplate
   );
@@ -369,7 +380,8 @@ export function VoltShieldProvider({ children }: { children: React.ReactNode }) 
     selectFacility(FIRST_SAMPLE_FACILITY);
   };
 
-  const navigateToFinding = (key: FindingKey) => {
+  const navigateToFinding: VoltShieldContextValue['navigateToFinding'] = (key, options) => {
+    findingDetailFocus.current = options?.focusDetail ?? false;
     setSelectedFinding(key);
     setActiveTab('kayip');
   };
@@ -385,6 +397,8 @@ export function VoltShieldProvider({ children }: { children: React.ReactNode }) 
       value={{
         activeTab,
         setActiveTab,
+        analysisMetric,
+        setAnalysisMetric,
         invoices: visibleInvoices,
         companyInvoices, facilities, facilityId, isSampleFacility, setFacilityId, addFacility,
         tasks,
@@ -408,6 +422,7 @@ export function VoltShieldProvider({ children }: { children: React.ReactNode }) 
         openSampleData,
         setSampleDataVisible,
         navigateToFinding,
+        takeFindingDetailFocus,
         navigateToReport,
       }}
     >

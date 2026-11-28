@@ -32,25 +32,25 @@ function SelectableColumns({ rows, selectedId, onSelect }: {
   })}</g>;
 }
 
-export function DashboardBarChart({ rows, selectedId, unit, primary, secondary, missing, onSelect }: {
-  rows: DashboardBarRow[]; selectedId: string; unit: string; primary: string; secondary?: string;
-  missing: string; onSelect: (id: string) => void;
+export function DashboardBarChart({ rows, selectedId, unit, primary, secondary, missing, onSelect, compact = false }: {
+  rows: DashboardBarRow[]; selectedId?: string; unit: string; primary: string; secondary?: string;
+  missing?: string; onSelect?: (id: string) => void; compact?: boolean;
 }) {
   const reduceMotion = useReducedMotion();
   return <>
-    <div className="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-on-surface-variant">
+    {!compact && <div className="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-on-surface-variant">
       <span className="inline-flex items-center gap-1.5"><i aria-hidden="true" className="size-2 rounded-sm bg-[var(--chart-1)]" />{primary} ({unit})</span>
       {secondary && <span className="inline-flex items-center gap-1.5"><i aria-hidden="true" className="size-2 rounded-sm bg-[var(--chart-4)]" />{secondary} ({unit})</span>}
-    </div>
+    </div>}
     <div className="w-full overflow-x-auto rounded focus-visible:outline-2 focus-visible:outline-primary" role="region" aria-label={primary + ' grafiği'} tabIndex={0}>
-      <div style={{ minWidth: Math.max(280, 64 + rows.length * 47) }}>
-        <BarChart data={rows} xDataKey="category" aspectRatio="auto" className="h-52 sm:h-64"
+      <div style={{ minWidth: Math.max(compact ? 218 : 280, 64 + rows.length * 47) }}>
+        <BarChart data={rows} xDataKey="category" aspectRatio="auto" className={compact ? 'h-36' : 'h-52 sm:h-64'}
           margin={{ top: 10, right: 14, bottom: 28, left: 58 }} barGap={0.32}
           animationDuration={reduceMotion ? 0 : 380}>
           <Grid horizontal numTicksRows={4} highlightRowValues={[0]} fadeHorizontal={false} />
           <Bar dataKey="primary" fill="var(--chart-1)" lineCap={3} animate={!reduceMotion} />
           {secondary && <Bar dataKey="secondary" fill="var(--chart-4)" lineCap={3} animate={!reduceMotion} />}
-          <SelectableColumns rows={rows} selectedId={selectedId} onSelect={onSelect} />
+          {onSelect && <SelectableColumns rows={rows} selectedId={selectedId ?? ''} onSelect={onSelect} />}
           <YAxis orientation="left" numTicks={4} formatValue={value => axisNumber.format(value)} />
           <BarXAxis showAllLabels />
           <ChartTooltip showDatePill={false} showDots={false} exit={!reduceMotion} content={({ index }) => {

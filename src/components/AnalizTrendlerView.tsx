@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useId, useMemo, useState } from 'react';
+import React, { lazy, Suspense, useId, useMemo } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useVoltShield } from '../context/VoltShieldContext';
 import { MetricKey } from '../types/voltshield';
@@ -37,8 +37,9 @@ export function AnalizTrendlerView() {
     selectedInvoiceId,
     setSelectedInvoiceId,
     navigateToFinding,
+    analysisMetric: metric,
+    setAnalysisMetric: setMetric,
   } = useVoltShield();
-  const [metric, setMetric] = useState<MetricKey>('tutar');
   const metricTabId = useId();
   const chartPanelId = useId();
   const history = useMemo(() => getInvoiceHistory(invoices, comparison?.current.id ?? ''), [invoices, comparison?.current.id]);

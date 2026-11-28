@@ -69,7 +69,7 @@ export function InvoiceKpiCard({ metric, timeline, selected, previous }: Invoice
             setInspection(Math.min(points.length - 1, Math.max(0, index)));
           }}
           onPointerLeave={event => { if (event.pointerType === 'mouse') setInspection(null); }}>
-          <div aria-hidden="true">
+          <div aria-hidden="true" className="overflow-hidden">
             {metric === 'reaktif' ? <BarSparkline {...sparklineProps} barRadius={2} />
               : metric === 'gunluk' ? <LineSparkline {...sparklineProps} curve="linear" endDot />
                 : <AreaSparkline {...sparklineProps} curve="linear" fill="gradient" fillOpacity={0.28} endDot />}
