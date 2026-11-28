@@ -1,13 +1,9 @@
-import React, { useMemo, useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import { useMemo } from 'react';
 import { useVoltShield } from '../context/VoltShieldContext';
-import {
-  buildFindings,
-  formatDecimalTR,
-  formatIntTR,
-  formatSignedIntTR,
-} from '../utils/calculations';
+import { buildFindings } from '../utils/calculations';
 import { EmptyDataState } from './EmptyDataState';
+import { InvoiceInsight } from './InvoiceInsight';
+import { describeReactiveFee } from '../utils/invoiceInsights';
 
 export function KayipKaynaklariView() {
   const {
@@ -16,7 +12,6 @@ export function KayipKaynaklariView() {
     setSelectedFinding,
     navigateToReport,
   } = useVoltShield();
-  const [showAI, setShowAI] = useState(true);
 
   const findings = useMemo(
     () => (comparison ? buildFindings(comparison) : []),
@@ -31,7 +26,7 @@ export function KayipKaynaklariView() {
             Kayıp Kaynakları
           </h1>
           <p className="font-body text-[14px] text-on-surface-variant">
-            Hangi kaleme önce bakmalıyım? Yalnızca fatura verisinde gözlenen bulgular ve önerilen kontroller.
+            Fatura bulguları ve önerilen kontroller.
           </p>
         </section>
         <EmptyDataState />
@@ -41,31 +36,21 @@ export function KayipKaynaklariView() {
 
   const activeFinding =
     findings.find((f) => f.key === selectedFinding) ?? findings[0];
-  const { current, previous } = comparison;
 
   return (
     <main className="flex-1 p-4 md:p-8 max-w-6xl w-full flex flex-col gap-8">
-      {/* Başlık ve AI Eylemi */}
+      {/* Başlık ve rapor eylemi */}
       <section className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="font-headline text-[28px] font-bold leading-[34px] tracking-[-0.25px] text-on-surface">
             Kayıp Kaynakları
           </h1>
           <p className="font-body text-[14px] text-on-surface-variant">
-            Hangi kaleme önce bakmalıyım? Yalnızca fatura verisinde gözlenen bulgular ve önerilen kontroller.
+            Fatura bulguları ve önerilen kontroller.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setShowAI((s) => !s)}
-            aria-expanded={showAI}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-ai-surface text-on-ai-surface border border-ai-border font-label text-[14px] font-semibold hover:bg-primary-container transition-colors duration-120 whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <Sparkles className="w-[18px] h-[18px]" aria-hidden="true" />
-            <span>AI ile kontrol adımlarını sırala</span>
-          </button>
           <button
             type="button"
             onClick={() =>
@@ -79,6 +64,9 @@ export function KayipKaynaklariView() {
           </button>
         </div>
       </section>
+
+      <InvoiceInsight title="Reaktif bedel" text={describeReactiveFee(comparison)}
+        chart={{ comparison, metric: 'reaktif' }} />
 
       {/* Bulgular Tablosu */}
       <section className="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-x-auto">
@@ -223,76 +211,6 @@ export function KayipKaynaklariView() {
           </div>
         </div>
       </section>
-
-      {/* AI Kontrol Adımları Önerisi */}
-      {showAI && (
-        <section className="bg-ai-surface border border-ai-border rounded-xl p-6 flex flex-col gap-4">
-          <header className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-on-ai-surface shrink-0" aria-hidden="true" />
-              <h2 className="font-headline text-[16px] font-semibold text-on-ai-surface">
-                AI Kontrol Sıralaması (En fazla 3 adım)
-              </h2>
-            </div>
-            <span className="font-label text-[12px] font-semibold px-2 py-0.5 rounded-[6px] bg-surface-container-lowest text-on-ai-surface border border-ai-border whitespace-nowrap">
-              Arıza teşhisi veya tasarruf garantisi içermez
-            </span>
-          </header>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-surface-container-lowest rounded-lg p-4 border border-ai-border flex flex-col justify-between gap-2">
-              <div className="flex flex-col gap-1">
-                <span className="font-label text-[12px] font-semibold text-on-ai-surface">
-                  1. Önerilen kontrol
-                </span>
-                <p className="font-body text-[14px] text-on-surface">
-                  Kompanzasyon panosu ve sayaç reaktif endekslerini teknik ekiple doğrulayın.
-                </p>
-              </div>
-              <span className="font-mono text-[13px] font-medium text-on-surface-variant pt-2 border-t border-outline-variant tabular-nums">
-                Dayanak:{' '}
-                {previous
-                  ? `${formatIntTR(previous.reactiveFee)} → ${formatIntTR(current.reactiveFee)} TL`
-                  : `${formatIntTR(current.reactiveFee)} TL`}
-              </span>
-            </div>
-
-            <div className="bg-surface-container-lowest rounded-lg p-4 border border-ai-border flex flex-col justify-between gap-2">
-              <div className="flex flex-col gap-1">
-                <span className="font-label text-[12px] font-semibold text-on-ai-surface">
-                  2. Önerilen kontrol
-                </span>
-                <p className="font-body text-[14px] text-on-surface">
-                  Okuma günü farkını aylık bütçe karşılaştırmalarından ayırın.
-                </p>
-              </div>
-              <span className="font-mono text-[13px] font-medium text-on-surface-variant pt-2 border-t border-outline-variant tabular-nums">
-                Dayanak:{' '}
-                {previous
-                  ? `${previous.readingDays} → ${current.readingDays} gün (${formatSignedIntTR(comparison.daysDiff ?? 0, 'gün')})`
-                  : `${current.readingDays} gün`}
-              </span>
-            </div>
-
-            <div className="bg-surface-container-lowest rounded-lg p-4 border border-ai-border flex flex-col justify-between gap-2">
-              <div className="flex flex-col gap-1">
-                <span className="font-label text-[12px] font-semibold text-on-ai-surface">
-                  3. Önerilen kontrol
-                </span>
-                <p className="font-body text-[14px] text-on-surface">
-                  Resmî tarife birim fiyatını faturadaki alt kalemlerden teyit edin.
-                </p>
-              </div>
-              <span className="font-mono text-[13px] font-medium text-on-surface-variant pt-2 border-t border-outline-variant tabular-nums">
-                Dayanak:{' '}
-                {previous
-                  ? `${formatDecimalTR(comparison.previousUnitCost ?? 0)} → ${formatDecimalTR(comparison.currentUnitCost)} TL/kWh`
-                  : `${formatDecimalTR(comparison.currentUnitCost)} TL/kWh`}
-              </span>
-            </div>
-          </div>
-        </section>
-      )}
     </main>
   );
 }

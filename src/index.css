@@ -68,3 +68,39 @@
     overflow: visible !important;
   }
 }
+
+:root {
+  --chart-1: var(--color-primary);
+  --chart-2: var(--color-secondary);
+  --chart-3: var(--color-success);
+  --chart-4: var(--color-warning);
+  --chart-5: var(--color-error);
+  --chart-background: var(--color-surface-container-lowest);
+  --chart-brush-border: var(--color-outline);
+  --chart-crosshair: var(--color-outline);
+  --chart-foreground: var(--color-on-surface);
+  --chart-foreground-muted: var(--color-on-surface-variant);
+  --chart-grid: var(--color-outline-variant);
+  --chart-indicator-color: var(--color-primary);
+  --chart-indicator-secondary-color: var(--color-secondary);
+  --chart-label: var(--color-on-surface-variant);
+  --chart-line-primary: var(--chart-1);
+  --chart-line-secondary: var(--chart-2);
+  --chart-marker-background: var(--chart-background);
+  --chart-marker-badge-background: var(--color-secondary);
+  --chart-marker-badge-foreground: var(--color-on-secondary);
+  --chart-marker-border: var(--color-primary);
+  --chart-marker-foreground: var(--color-on-surface);
+  --chart-segment-background: var(--color-primary-container);
+  --chart-segment-line: var(--color-primary);
+  --chart-tooltip-background: var(--color-secondary);
+  --chart-tooltip-foreground: var(--color-on-secondary);
+  --chart-tooltip-muted: var(--color-secondary-container);
+}
+
+@theme inline {
+  --color-chart-label: var(--chart-label);
+  --color-chart-tooltip-background: var(--chart-tooltip-background);
+  --color-chart-tooltip-foreground: var(--chart-tooltip-foreground);
+  --color-chart-tooltip-muted: var(--chart-tooltip-muted);
+}

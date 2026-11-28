@@ -10,6 +10,8 @@ import { useVoltShield } from '../context/VoltShieldContext';
 import { ReportTemplateKey } from '../types/voltshield';
 import { formatIntTR, generateReportDraft } from '../utils/calculations';
 import { EmptyDataState } from './EmptyDataState';
+import { InvoiceInsight } from './InvoiceInsight';
+import { describePeriodMetric, describeReactiveFee } from '../utils/invoiceInsights';
 
 export function RaporlarView() {
   const {
@@ -22,12 +24,12 @@ export function RaporlarView() {
     settings,
   } = useVoltShield();
 
-  const [isAIDraft, setIsAIDraft] = useState(false);
+  const [isDetailedDraft, setIsDetailedDraft] = useState(false);
   const [draftText, setDraftText] = useState('');
   const [copied, setCopied] = useState(false);
 
   const generated = comparison
-    ? generateReportDraft(selectedTemplate, comparison, settings, isAIDraft)
+    ? generateReportDraft(selectedTemplate, comparison, settings, isDetailedDraft)
     : null;
 
   useEffect(() => {
@@ -39,7 +41,7 @@ export function RaporlarView() {
       selectedTemplate,
       comparison,
       settings,
-      isAIDraft
+      isDetailedDraft
     );
     setDraftText(next.body);
   }, [
@@ -47,7 +49,7 @@ export function RaporlarView() {
     selectedTemplate,
     settings.businessShortName,
     settings.facilityShortName,
-    isAIDraft,
+    isDetailedDraft,
   ]);
 
   if (!comparison || !generated) {
@@ -58,7 +60,7 @@ export function RaporlarView() {
             Raporlar
           </h1>
           <p className="font-body text-[14px] text-on-surface-variant">
-            Kararı paylaş: Dönem farklarını ve kontrol taleplerini düzenlenebilir taslak olarak hazırlayın.
+            Dönemi seç ve rapor taslağını düzenle.
           </p>
         </section>
         <EmptyDataState />
@@ -69,12 +71,12 @@ export function RaporlarView() {
   const { current } = comparison;
 
   const handleSelectTemplate = (tpl: ReportTemplateKey) => {
-    setIsAIDraft(false);
+    setIsDetailedDraft(false);
     setSelectedTemplate(tpl);
   };
 
-  const handleGenerateAI = () => {
-    setIsAIDraft(true);
+  const handleGenerateDetailedDraft = () => {
+    setIsDetailedDraft(true);
     const next = generateReportDraft(selectedTemplate, comparison, settings, true);
     setDraftText(next.body);
   };
@@ -98,9 +100,14 @@ export function RaporlarView() {
           Raporlar
         </h1>
         <p className="font-body text-[14px] text-on-surface-variant">
-          Kararı paylaş: Dönem farklarını ve kontrol taleplerini düzenlenebilir taslak olarak hazırlayın.
+          Dönemi seç ve rapor taslağını düzenle.
         </p>
       </section>
+
+      <InvoiceInsight title="Raporun dayanağı"
+        text={selectedTemplate === 'teknik' ? describeReactiveFee(comparison) : describePeriodMetric(comparison, 'tutar')}
+        chart={{ comparison, metric: selectedTemplate === 'teknik' ? 'reaktif' : 'tutar' }}
+        className="no-print" />
 
       {/* İki Sütunlu Rapor Çalışma Alanı */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -114,7 +121,7 @@ export function RaporlarView() {
               <select
                 value={current.id}
                 onChange={(e) => {
-                  setIsAIDraft(false);
+                  setIsDetailedDraft(false);
                   setSelectedInvoiceId(e.target.value);
                 }}
                 className="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant font-body text-[14px] text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer"
@@ -158,7 +165,7 @@ export function RaporlarView() {
                   )}
                 </div>
                 <p className="font-body text-[12px] text-on-surface-variant">
-                  Dönem farkları, etkili bulgular ve önerilen kontroller.
+                  Dönem farkları ve önerilen kontroller.
                 </p>
               </button>
 
@@ -182,7 +189,7 @@ export function RaporlarView() {
                   )}
                 </div>
                 <p className="font-body text-[12px] text-on-surface-variant">
-                  {formatIntTR(current.reactiveFee)} TL reaktif bedel, sayaç kayıtları ve kompanzasyon kontrol talebi.
+                  {formatIntTR(current.reactiveFee)} TL reaktif bedel · Sayaç ve pano kontrolü.
                 </p>
               </button>
             </div>
@@ -198,23 +205,23 @@ export function RaporlarView() {
               </h2>
               <span
                 className={`font-label text-[12px] font-semibold px-2 py-0.5 rounded-[6px] border whitespace-nowrap ${
-                  isAIDraft
+                  isDetailedDraft
                     ? 'bg-ai-surface text-on-ai-surface border-ai-border'
                     : 'bg-surface-container text-on-surface-variant border-outline-variant'
                 }`}
               >
-                {isAIDraft ? 'AI taslağı — düzenlenebilir' : 'Düzenlenebilir taslak'}
+                {isDetailedDraft ? 'Ayrıntılı taslak' : 'Düzenlenebilir taslak'}
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 no-print">
               <button
                 type="button"
-                onClick={handleGenerateAI}
+                onClick={handleGenerateDetailedDraft}
                 className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-ai-surface text-on-ai-surface border border-ai-border font-label text-[14px] font-semibold hover:bg-primary-container transition-colors duration-120 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Sparkles className="w-[18px] h-[18px]" aria-hidden="true" />
-                <span>AI ile taslak hazırla</span>
+                <span>Ayrıntılı taslak hazırla</span>
               </button>
 
               <button
@@ -246,7 +253,7 @@ export function RaporlarView() {
           />
 
           <p className="font-body text-[12px] text-on-surface-variant no-print">
-            Not: Bu alan yalnızca sizin düzenlemeniz için bir taslaktır; sistem sizin adınıza otomatik e-posta veya mesaj gönderimi yapmaz.
+            Paylaşmadan önce taslağı gözden geçir.
           </p>
         </div>
       </section>

@@ -15,9 +15,7 @@ export function EmptyDataState({ title = 'Henüz fatura kaydı bulunmuyor' }: Em
         {title}
       </h2>
       <p className="font-body text-[14px] text-on-surface-variant leading-relaxed">
-        Örnek veriler kapatıldı ve henüz manuel fatura kaydı eklenmedi. Dönem
-        karşılaştırması, kayıp kaynağı tespiti ve rapor taslaklarını görmek için
-        ilk faturanızı ekleyebilir veya örnek veriyi yeniden açabilirsiniz.
+        Bir fatura ekle veya örnek veriyi aç.
       </p>
       <div className="flex flex-wrap items-center gap-3 pt-1">
         <button

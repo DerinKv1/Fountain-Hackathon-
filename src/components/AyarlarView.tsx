@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useVoltShield } from '../context/VoltShieldContext';
 import { ReportTemplateKey } from '../types/voltshield';
+import { InvoiceInsight } from './InvoiceInsight';
 
 export function AyarlarView() {
-  const { settings, updateSettings } = useVoltShield();
+  const { settings, updateSettings, visibleInvoices } = useVoltShield();
 
   const [businessName, setBusinessName] = useState(settings.businessName);
   const [facilityName, setFacilityName] = useState(settings.facilityName);
@@ -23,6 +24,14 @@ export function AyarlarView() {
     setDefaultTemplate(settings.defaultTemplate);
     setShowSampleData(settings.showSampleData);
   }, [settings]);
+
+  const sampleCount = visibleInvoices.filter((invoice) => invoice.isSample).length;
+  const manualCount = visibleInvoices.length - sampleCount;
+  const coverage = visibleInvoices.length >= 2
+    ? 'Dönem karşılaştırması hazır.'
+    : visibleInvoices.length === 1
+      ? 'Karşılaştırma için ikinci bir fatura ekle.'
+      : 'Analiz için bir fatura ekle.'
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,9 +66,12 @@ export function AyarlarView() {
           Ayarlar
         </h1>
         <p className="font-body text-[14px] text-on-surface-variant">
-          İşletme tercihleri, varsayılan raporlama ayarları ve örnek veri yönetimi.
+          Tesis, rapor ve örnek veri tercihleri.
         </p>
       </section>
+
+      <InvoiceInsight title="Veri kapsamı"
+        text={manualCount + ' manuel kayıt · ' + sampleCount + ' örnek kayıt. ' + coverage} />
 
       <form onSubmit={handleSave} className="flex flex-col gap-8">
         {/* İşletme ve Tesis Bilgileri */}
@@ -145,10 +157,10 @@ export function AyarlarView() {
           <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-lg bg-surface-container-low border border-outline-variant">
             <div className="flex flex-col gap-0.5">
               <span className="font-label text-[14px] font-semibold text-on-surface">
-                Aktif veri girişi: Manuel fatura kaydı
+                Manuel fatura kaydı
               </span>
               <span className="font-body text-[12px] text-on-surface-variant">
-                Fatura kalemleri kullanıcı tarafından girilir. Canlı sayaç veya ERP entegrasyonu aktif değildir.
+                Analizler girilen fatura dönemlerini kullanır.
               </span>
             </div>
             <span className="font-label text-[12px] font-semibold px-2.5 py-1 rounded-[6px] bg-surface-container text-on-surface-variant border border-outline-variant whitespace-nowrap">
@@ -162,7 +174,7 @@ export function AyarlarView() {
                 Örnek veriyi göster
               </span>
               <span className="font-body text-[12px] text-on-surface-variant">
-                Ekim ve Kasım 2026 örnek imalat tesisi faturalarını tüm ekranlarda gösterir.
+                Örnek faturaları analizlere dahil et.
               </span>
             </div>
             <label className="inline-flex items-center cursor-pointer shrink-0">
@@ -173,7 +185,7 @@ export function AyarlarView() {
                 className="sr-only peer"
                 aria-label="Örnek veriyi göster"
               />
-              <div className="w-11 h-6 bg-outline-variant rounded-full peer peer-checked:bg-primary relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5" />
+              <div className="w-11 h-6 bg-outline-variant rounded-full peer peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-checked:bg-primary relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5" />
             </label>
           </div>
         </section>
