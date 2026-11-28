@@ -8,11 +8,12 @@ const Trend = lazy(async () => ({ default: (await import('./InvoiceTrendChart'))
 const Pair = lazy(async () => ({ default: (await import('./PeriodComparisonChart')).PeriodComparisonChart }));
 const modeButton = 'min-h-11 rounded-lg px-3 text-sm font-semibold text-on-surface-variant aria-pressed:bg-primary-container aria-pressed:text-on-primary-container focus-visible:outline-2 focus-visible:outline-primary';
 
-export function InvoiceMonthlyAnalysis({ timeline, metric, comparison, onSelect }: {
+export function InvoiceMonthlyAnalysis({ timeline, metric, comparison, onSelect, area = false }: {
   timeline: ReturnType<typeof getInvoiceHistory>['timeline'];
   metric: Extract<MetricKey, 'tutar' | 'reaktif'>;
   comparison: PeriodComparison;
   onSelect: (id: string) => void;
+  area?: boolean;
 }) {
   const [mode, setMode] = useState<'all' | 'adjacent'>('all');
   const selected = comparison.current;
@@ -41,7 +42,7 @@ export function InvoiceMonthlyAnalysis({ timeline, metric, comparison, onSelect 
     </p>}
     <Suspense fallback={<p role="status" className="min-h-52 text-sm">Grafik yükleniyor…</p>}>
       {mode === 'all' && timeline.length > 1
-        ? <Trend timeline={timeline} metric={metric} selectedId={selected.id} showValues={false} />
+        ? <Trend timeline={timeline} metric={metric} selectedId={selected.id} showValues={false} area={area} />
         : <Pair comparison={mode === 'adjacent' ? adjacent : getAdjacentInvoiceComparison(selected, undefined)} metric={metric} />}
     </Suspense>
     {timeline.length > 0 && <ul aria-label="Aylık tutarlar" className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">

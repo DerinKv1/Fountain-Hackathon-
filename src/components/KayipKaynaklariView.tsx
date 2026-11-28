@@ -1,10 +1,12 @@
-import { useMemo } from 'react';
+import { lazy, Suspense, useMemo } from 'react';
 import { useVoltShield } from '../context/VoltShieldContext';
 import { buildFindings } from '../utils/calculations';
 import { EmptyDataState } from './EmptyDataState';
 import { InvoiceMonthlyAnalysis } from './InvoiceMonthlyAnalysis';
 import { describeReactiveFee } from '../utils/invoiceInsights';
 import { getInvoiceHistory } from '../utils/invoiceHistory';
+
+const InvoiceCostDonut = lazy(async () => ({ default: (await import('./InvoiceCostDonut')).InvoiceCostDonut }));
 
 export function KayipKaynaklariView() {
   const {
@@ -71,11 +73,19 @@ export function KayipKaynaklariView() {
         </div>
       </section>
 
+      <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
       <section aria-labelledby="loss-reactive-analysis" className="min-w-0 rounded-xl border border-outline-variant bg-surface-container-lowest p-4 sm:p-5">
         <h2 id="loss-reactive-analysis" className="font-headline text-xl font-semibold">Reaktif bedel analizi</h2>
         <p className="mb-4 mt-1 text-sm text-on-surface-variant">{describeReactiveFee(comparison)}</p>
         <InvoiceMonthlyAnalysis timeline={history.timeline} metric="reaktif" comparison={comparison} onSelect={setSelectedInvoiceId} />
       </section>
+      <section aria-labelledby="loss-invoice-distribution" className="min-w-0 rounded-xl border border-outline-variant bg-surface-container-lowest p-4 sm:p-5">
+        <h2 id="loss-invoice-distribution" className="font-headline text-xl font-semibold">Fatura dağılımı</h2>
+        <Suspense fallback={<p role="status" className="text-sm text-on-surface-variant">Dağılım yükleniyor…</p>}>
+          <InvoiceCostDonut invoice={comparison.current} />
+        </Suspense>
+      </section>
+      </div>
 
       {/* Bulgular Tablosu */}
       <section className="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-x-auto">

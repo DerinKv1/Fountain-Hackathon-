@@ -110,7 +110,7 @@ function extractShortBusiness(full: string): string {
 }
 
 export function VoltShieldProvider({ children }: { children: React.ReactNode }) {
-  const [activeTab, setActiveTab] = useState<NavTab>('bugun');
+  const [activeTab, setActiveTab] = useState<NavTab>('genel');
   const [userInvoices, setUserInvoices] = useState<InvoiceRecord[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY_INVOICES);

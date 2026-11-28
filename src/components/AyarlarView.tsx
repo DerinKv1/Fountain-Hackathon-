@@ -197,7 +197,7 @@ export function AyarlarView() {
               <div className="w-11 h-6 bg-outline-variant rounded-full peer peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-checked:bg-primary relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5" />
             </label>
           </div>
-          <button type="button" onClick={() => { openSampleData(); setActiveTab('bugun'); }}
+          <button type="button" onClick={() => { openSampleData(); setActiveTab('genel'); }}
             className="min-h-11 w-fit rounded-lg border border-outline-variant px-4 text-sm font-semibold text-primary hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-primary">
             Yerleşik tesisleri aç
           </button>

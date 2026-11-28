@@ -240,7 +240,7 @@ export function AnalizTrendlerView() {
           <h2 id="analysis-history-title" className="font-headline text-lg font-semibold">{invoiceMetrics[metric].label} geçmişi</h2>
           <p className="text-sm text-on-surface-variant">{invoiceMetrics[metric].unit} · {history.timeline.length} fatura dönemi</p>
           <Suspense fallback={<p role="status" className="min-h-52 text-sm text-on-surface-variant">Grafik yükleniyor…</p>}>
-            <InvoiceTrendChart timeline={history.timeline} metric={metric} selectedId={current.id} />
+            <InvoiceTrendChart timeline={history.timeline} metric={metric} selectedId={current.id} area />
           </Suspense>
           {history.undatedCount > 0 && <p className="mt-2 text-xs text-on-surface-variant">{history.undatedCount} kaydın ayı okunamadı. Kayıtlar Enerji Panosu’ndaki fatura tablosunda.</p>}
         </section>
@@ -274,7 +274,7 @@ export function AnalizTrendlerView() {
             </header>
 
             {metric === 'tutar' || metric === 'reaktif'
-              ? <InvoiceMonthlyAnalysis timeline={history.timeline} metric={metric} comparison={comparison} onSelect={setSelectedInvoiceId} />
+              ? <InvoiceMonthlyAnalysis timeline={history.timeline} metric={metric} comparison={comparison} onSelect={setSelectedInvoiceId} area={metric === 'tutar'} />
               : <Suspense fallback={<p role="status" className="min-h-52 text-sm text-on-surface-variant sm:min-h-60">Grafik yükleniyor…</p>}>
               <PeriodComparisonChart
                 key={`${metric}:${previous?.id ?? ''}:${current.id}`}

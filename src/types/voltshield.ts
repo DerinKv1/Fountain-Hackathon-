@@ -1,4 +1,4 @@
-export type NavTab = 'bugun' | 'analiz' | 'kayip' | 'gorevler' | 'raporlar' | 'ayarlar';
+export type NavTab = 'genel' | 'bugun' | 'analiz' | 'kayip' | 'gorevler' | 'raporlar' | 'ayarlar';
 
 export type MetricKey = 'tutar' | 'kwh' | 'gunluk' | 'reaktif';
 

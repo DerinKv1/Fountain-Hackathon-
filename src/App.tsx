@@ -8,6 +8,7 @@ import { AddInvoiceModal } from './components/AddInvoiceModal';
 import { AnalizTrendlerView } from './components/AnalizTrendlerView';
 import { AyarlarView } from './components/AyarlarView';
 import { BugunView } from './components/BugunView';
+import { GenelBakisView } from './components/GenelBakisView';
 import { GorevlerView } from './components/GorevlerView';
 import { KayipKaynaklariView } from './components/KayipKaynaklariView';
 import { RaporlarView } from './components/RaporlarView';
@@ -29,6 +30,7 @@ function VoltShieldShell() {
       <div className="flex-1 flex flex-col min-w-0">
         <TopBar onOpenMobileMenu={() => setMobileMenuOpen(true)} />
 
+        {activeTab === 'genel' && <GenelBakisView />}
         {activeTab === 'bugun' && <BugunView />}
         {activeTab === 'analiz' && <AnalizTrendlerView />}
         {activeTab === 'kayip' && <KayipKaynaklariView />}

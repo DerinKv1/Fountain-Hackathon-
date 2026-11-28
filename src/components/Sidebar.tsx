@@ -5,6 +5,7 @@ import {
   Calendar,
   ClipboardList,
   FileText,
+  LayoutDashboard,
   Settings,
   X,
 } from 'lucide-react';
@@ -18,6 +19,7 @@ interface SidebarProps {
 }
 
 const NAV_ITEMS: { id: NavTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { id: 'genel', label: 'Genel Bakış', icon: LayoutDashboard },
   { id: 'bugun', label: 'Enerji Panosu', icon: Calendar },
   { id: 'analiz', label: 'Analiz & Trendler', icon: BarChart3 },
   { id: 'kayip', label: 'Kayıp Kaynakları', icon: AlertTriangle },
