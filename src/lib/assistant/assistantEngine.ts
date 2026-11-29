@@ -29,7 +29,43 @@ function fallback(): AssistantAnswer {
   };
 }
 
-/** Önce canlı hesaplar (seçili tesis/dönem), sonra 500 soruluk bilgi bankası. */
+function smallTalk(nq: string, ctx: AssistantContext): AssistantAnswer | null {
+  const facility = ctx.facilities.find(f => f.id === ctx.facilityId)?.name ?? 'seçili tesis';
+  const period = ctx.selectedInvoice?.period;
+  const scope = period ? `${facility} (${period})` : facility;
+
+  if (/^(merhaba|selam|slm|gunaydin|iyi gunler|iyi aksamlar|hey|hi|hello)\b/.test(nq) || /\b(nasilsin|naber|ne haber)\b/.test(nq)) {
+    return {
+      kind: 'kb',
+      text: `Merhaba! Ben VoltShield Asistanı. Şu an ${scope} verileri üzerinden inceleme yapmaya hazırım. Fatura artışlarını, reaktif bedel payını, tüketim trendini, tesis karşılaştırmalarını veya öncelikli görevleri sorabilirsiniz.`,
+      evidence: [],
+    };
+  }
+
+  if (/\b(sen nesin|nesin|kimsin|ne yaparsin|neler yaparsin|ne ise yararsin|amacin ne|gorevin ne|nasil yardimci|yardim|ozelliklerin)\b/.test(nq)) {
+    return {
+      kind: 'kb',
+      text: `Ben VoltShield Asistanı'yım; amacım tesislerinizin elektrik faturalarındaki maliyet artışlarını ve reaktif enerji kayıplarını anlaşılır hale getirmek. Seçili tesis ve döneme göre canlı fatura farklarını hesaplar, reaktif bedel oranını çıkarır, 6 aylık tüketim trendini özetler, tesisleri kıyaslar ve öncelikli bakım/kontrol görevlerini listelerim. Ayrıca 500 soruluk enerji bilgi bankasından genel sorularınızı da yanıtlarım.`,
+      evidence: [
+        { label: 'Aktif kapsam', value: scope },
+        { label: 'Bilgi bankası', value: '500 soru-cevap' },
+      ],
+      target: SCREEN_LABELS.genel,
+    };
+  }
+
+  if (/^(tesekkur|tesekkurler|sag ol|sagol|eyvallah|gorusuruz|hosca kal|bye|tamam|harika|super)\b/.test(nq)) {
+    return {
+      kind: 'kb',
+      text: 'Rica ederim! Fatura, reaktif bedel veya tesis karşılaştırmasıyla ilgili başka bir sorunuz olursa buradayım.',
+      evidence: [],
+    };
+  }
+
+  return null;
+}
+
+/** Önce canlı hesaplar (seçili tesis/dönem), sonra sohbet ve 500 soruluk bilgi bankası. */
 export function askVoltShieldAssistant(query: string, ctx: AssistantContext): AssistantAnswer {
   const nq = normalize(query);
   if (!nq) return fallback();
@@ -53,6 +89,11 @@ export function askVoltShieldAssistant(query: string, ctx: AssistantContext): As
     if (has('gorev') && has('once', 'oncelik', 'hangi') && (!facilityMention || facilityMention === ctx.facilityId)) {
       return taskPriorities(ctx);
     }
+  }
+
+  if (!has('fatura', 'reaktif', 'tuketim', 'kwh', 'rapor', 'kompanzasyon', 'sayac')) {
+    const chat = smallTalk(nq, ctx);
+    if (chat) return chat;
   }
 
   const exact = findExact(query);

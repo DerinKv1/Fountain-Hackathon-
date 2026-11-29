@@ -39,6 +39,12 @@ a = askVoltShieldAssistant('Ankara Ağustos 2026 neden 39 günlük okuma var?', 
 check('KB Ankara 39 gün', a.kind === 'kb' && a.text.includes('10.140'), a.text);
 a = askVoltShieldAssistant('Bursa Ağustos 2026 reaktif bedeli kaç TL?', ctx);
 check('Bursa Ağustos reaktif kaç TL', a.text.includes('29.800'), a.text);
+a = askVoltShieldAssistant('Merhaba', ctx);
+check('smalltalk: Merhaba', a.kind === 'kb' && a.text.includes('Merhaba'), a.text);
+a = askVoltShieldAssistant('Sen nesin, amacın ne, ne yaparsın?', ctx);
+check('smalltalk: kimlik/amac', a.kind === 'kb' && a.text.includes('VoltShield Asistanı'), a.text);
+a = askVoltShieldAssistant('Teşekkürler', ctx);
+check('smalltalk: tesekkur', a.kind === 'kb' && a.text.includes('Rica ederim'), a.text);
 a = askVoltShieldAssistant('asdf qwer', ctx);
 check('fallback', a.kind === 'fallback', a.text);
 // tüm 500 soru: kendi sorusuyla eşleşmeli ve boş olmamalı
