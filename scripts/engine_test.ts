@@ -1,5 +1,6 @@
 import { askVoltShieldAssistant } from '../src/lib/assistant/assistantEngine';
 import { KNOWLEDGE_BASE } from '../src/lib/assistant/knowledgeMatcher';
+import { parseInvoiceText } from '../src/utils/invoiceFileParser';
 import { SAMPLE_FACILITIES, SAMPLE_INVOICES, SAMPLE_TASKS } from '../src/utils/sampleData';
 import { orderInvoices } from '../src/utils/operations';
 
@@ -14,7 +15,9 @@ let fail = 0;
 const check = (name: string, cond: boolean, detail: unknown) => { if (!cond) fail++; console.log(cond ? 'PASS' : 'FAIL', name, '\n   ', JSON.stringify(detail)); };
 const ctx = mk(bursa, 'Ağustos 2026');
 let a = askVoltShieldAssistant('Faturam neden arttı?', ctx);
-check('1 Bursa Ağustos neden arttı', a.kind === 'live' && a.text.includes('8.900') && a.text.includes('15.500') && a.text.includes('6.600'), a.text);
+check('1 Bursa Ağustos neden arttı', a.kind === 'live' && a.text.includes('8.900') && a.text.includes('15.500') && a.text.includes('6.600') && Boolean(a.suggestedTask) && Boolean(a.suggestedReport), a.text);
+const parsedInv = parseInvoiceText('Fatura Dönemi: Kasım 2026\nOkuma Süresi: 31 gün\nToplam Tüketim: 18.400 kWh\nÖdenecek Tutar: 76.200,50 TL\nReaktif Bedel: 4.500 TL');
+check('PDF/Metin fatura ayrıştırma', parsedInv.period === 'Kasım 2026' && parsedInv.readingDays === 31 && parsedInv.totalKwh === 18400 && parsedInv.totalAmount === 76200.5 && parsedInv.reactiveFee === 4500 && parsedInv.detectedCount === 5, parsedInv);
 a = askVoltShieldAssistant('Reaktif bedel faturamın yüzde kaçı?', ctx);
 check('2 reaktif pay', a.kind === 'live' && a.text.includes('29.800') && a.text.includes('%28,5'), a.text);
 a = askVoltShieldAssistant('Son altı ayda tüketim nasıl değişti?', mk(bursa, 'Ekim 2026'));

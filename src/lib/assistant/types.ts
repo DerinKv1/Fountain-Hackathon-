@@ -1,4 +1,4 @@
-import type { ControlTask, Facility, InvoiceRecord, MetricKey, NavTab } from '../../types/voltshield';
+import type { ControlAgentId, ControlTask, Facility, InvoiceRecord, MetricKey, NavTab, ReportTemplateKey } from '../../types/voltshield';
 
 export interface AssistantContext {
   facilities: Facility[];
@@ -21,10 +21,23 @@ export interface AssistantTarget {
 
 export type AnswerKind = 'live' | 'kb' | 'missing' | 'fallback';
 
+export interface SuggestedTask {
+  title: string;
+  agentId?: ControlAgentId;
+  invoiceId?: string;
+}
+
+export interface SuggestedReport {
+  template: ReportTemplateKey;
+  invoiceId?: string;
+}
+
 export interface AssistantAnswer {
   text: string;
   evidence: Evidence[];
   target?: AssistantTarget;
+  suggestedTask?: SuggestedTask;
+  suggestedReport?: SuggestedReport;
   kind: AnswerKind;
 }
 

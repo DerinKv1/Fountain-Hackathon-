@@ -1,14 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useVoltShield } from '../context/VoltShieldContext';
 import { ReportTemplateKey } from '../types/voltshield';
 import { InvoiceInsight } from './InvoiceInsight';
+import { downloadInvoicesXlsx, exportVoltShieldBackup, restoreVoltShieldBackup } from '../utils/exportUtils';
 import { SAMPLE_BUSINESS_NAME } from '../utils/sampleData';
 
 export function AyarlarView() {
-  const { settings, updateSettings, visibleInvoices, comparison, facilities, facilityId, addFacility,
+  const { settings, updateSettings, visibleInvoices, companyInvoices, comparison, facilities, facilityId, addFacility,
     isSampleFacility, openSampleData, setSampleDataVisible, setActiveTab } = useVoltShield();
   const [newSite, setNewSite] = useState('');
   const [siteMessage, setSiteMessage] = useState('');
+  const [backupMessage, setBackupMessage] = useState('');
+  const backupInputRef = useRef<HTMLInputElement | null>(null);
 
   const [businessName, setBusinessName] = useState(settings.businessName);
   const [facilityName, setFacilityName] = useState(settings.facilityName);
@@ -201,6 +204,42 @@ export function AyarlarView() {
             className="min-h-11 w-fit rounded-lg border border-outline-variant px-4 text-sm font-semibold text-primary hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-primary">
             Yerleşik tesisleri aç
           </button>
+        </section>
+
+        {/* Yedekleme ve Dışa Aktarım */}
+        <section className="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+          <h2 className="font-headline text-[18px] font-semibold text-on-surface border-b border-outline-variant pb-2">
+            Yedekleme ve Dışa Aktarım
+          </h2>
+          <p className="font-body text-[13px] text-on-surface-variant">
+            Tarayıcıda tutulan fatura, görev, rapor ve sohbet verilerinizi yedekleyin veya tüm faturaları Excel (.xlsx) olarak indirin.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={() => downloadInvoicesXlsx(companyInvoices, facilities)}
+              className="min-h-11 rounded-lg border border-outline-variant px-4 text-sm font-semibold hover:bg-surface-container cursor-pointer">
+              Tüm Faturaları Excel İndir (.xlsx)
+            </button>
+            <button type="button" onClick={() => { exportVoltShieldBackup(); setBackupMessage('Yedek dosyası (.json) indirildi.'); }}
+              className="min-h-11 rounded-lg border border-outline-variant px-4 text-sm font-semibold hover:bg-surface-container cursor-pointer">
+              Tüm Verileri Yedekle (.json)
+            </button>
+            <input ref={backupInputRef} type="file" accept=".json" className="sr-only" onChange={async e => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+              const res = restoreVoltShieldBackup(await file.text());
+              if (res.ok) {
+                setBackupMessage(`Yedek geri yüklendi (${res.restoredKeys} bölüm). Sayfa yenileniyor…`);
+                window.setTimeout(() => window.location.reload(), 900);
+              } else {
+                setBackupMessage(res.error ?? 'Yedek geri yüklenemedi.');
+              }
+            }} />
+            <button type="button" onClick={() => backupInputRef.current?.click()}
+              className="min-h-11 rounded-lg border border-outline-variant px-4 text-sm font-semibold hover:bg-surface-container cursor-pointer">
+              Yedekten Geri Yükle (.json)
+            </button>
+          </div>
+          {backupMessage && <p role="status" className="text-sm text-on-surface-variant">{backupMessage}</p>}
         </section>
 
         {/* Kaydet Eylemi */}

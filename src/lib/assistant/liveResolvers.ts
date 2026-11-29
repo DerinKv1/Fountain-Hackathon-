@@ -109,6 +109,12 @@ export function explainIncrease(ctx: AssistantContext, nq: string): AssistantAns
     text: `${shortName(facilityName(ctx, r.facilityId))} ${cur.period} faturası ${prev.period} ayına göre ${sTl(ch.total).replace(/^\+/, '')} ${dir}. Değişimde ağırlık ${main}; reaktif bedel ${sTl(ch.reactive)}, diğer kalemler ${sTl(ch.other)} oynadı.`,
     evidence,
     target: go('bugun', 'Enerji Panosu · Aylık fark'),
+    suggestedTask: {
+      title: `${cur.period} fatura farkı ve ${Math.abs(ch.reactive) >= Math.abs(ch.other) ? 'reaktif bedel' : 'maliyet'} kontrolü`,
+      agentId: Math.abs(ch.reactive) >= Math.abs(ch.other) ? 'reactive' : 'cost',
+      invoiceId: cur.id,
+    },
+    suggestedReport: { template: 'yonetici', invoiceId: cur.id },
   };
 }
 
@@ -127,6 +133,12 @@ export function reactiveShare(ctx: AssistantContext, nq: string): AssistantAnswe
       { label: 'Reaktif pay', value: `%${formatDecimalTR(share, 1)}` },
     ],
     target: go('kayip', 'Kayıp Kaynakları'),
+    suggestedTask: inv.reactiveFee > 0 ? {
+      title: `${inv.period} reaktif bedel (${tl(inv.reactiveFee)}) ve kompanzasyon kontrolü`,
+      agentId: 'reactive',
+      invoiceId: inv.id,
+    } : undefined,
+    suggestedReport: { template: 'kayip', invoiceId: inv.id },
   };
 }
 
@@ -165,6 +177,12 @@ export function consumptionTrend(ctx: AssistantContext, nq: string): AssistantAn
       { label: 'Günlük kWh', value: `${formatIntTR(dailyFirst)} → ${formatIntTR(dailyLast)}` },
     ],
     target: go('analiz', 'Analiz & Trendler · Tüketim', 'kwh'),
+    suggestedTask: {
+      title: `${last.period} tüketim ve sayaç okuma kontrolü`,
+      agentId: 'reading',
+      invoiceId: last.id,
+    },
+    suggestedReport: { template: 'teknik', invoiceId: last.id },
   };
 }
 
@@ -190,6 +208,7 @@ export function facilityCompare(ctx: AssistantContext, nq: string): AssistantAns
     text: `${monthLabel(month)} döneminde toplam fatura en yüksek ${shortName(byAmount[0].f.name)} (${tl(byAmount[0].inv.totalAmount)}); birim maliyet (TL/kWh) en yüksek ${shortName(byUnit[0].f.name)} (${formatDecimalTR(byUnit[0].unit)} TL/kWh).${note}`,
     evidence: byAmount.map(r => ({ label: shortName(r.f.name), value: `${tl(r.inv.totalAmount)} · ${formatDecimalTR(r.unit)} TL/kWh` })),
     target: go('bugun', 'Enerji Panosu · Tesis Karşılaştırması'),
+    suggestedReport: { template: 'yonetici', invoiceId: byAmount[0].inv.id },
   };
 }
 

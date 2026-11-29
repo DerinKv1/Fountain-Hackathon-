@@ -7,6 +7,7 @@ import { describeReactiveFee } from '../utils/invoiceInsights';
 import { makeReport, templates } from '../utils/operations';
 import { SAMPLE_BUSINESS_NAME, SAMPLE_BUSINESS_SHORT_NAME } from '../utils/sampleData';
 import { makeDetailedReport } from '../utils/detailedReport';
+import { downloadInvoicesXlsx, downloadTextReport } from '../utils/exportUtils';
 
 const Donut = lazy(async () => ({ default: (await import('./InvoiceCostDonut')).InvoiceCostDonut }));
 const icons = { yonetici: FileText, kayip: ChartPie, teknik: ClipboardList };
@@ -17,7 +18,7 @@ const action = 'min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-o
 const dateFormat = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'short', timeStyle: 'short' });
 
 export function RaporlarView() {
-  const { invoices, comparison, settings, selectedInvoiceId, setSelectedInvoiceId, selectedTemplate, setSelectedTemplate, reports, saveReport, isSampleFacility, tasks } = useVoltShield();
+  const { invoices, facilities, comparison, settings, selectedInvoiceId, setSelectedInvoiceId, selectedTemplate, setSelectedTemplate, reports, saveReport, isSampleFacility, tasks } = useVoltShield();
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [format, setFormat] = useState<ReportFormat>('summary');
   const [savedId, setSavedId] = useState<string | null>(null);
@@ -113,7 +114,11 @@ export function RaporlarView() {
         </label>}
         {body && <div className="mt-3 flex flex-wrap items-center gap-2">
           <button className={control} type="button" onClick={copy}>Kopyala</button>
-          <button className={control} type="button" onClick={() => window.print()}>Yazdır</button>
+          <button className={control} type="button" onClick={() => window.print()}>PDF / Yazdır</button>
+          <button className={control} type="button" onClick={() => downloadTextReport(heading || 'voltshield-rapor', body)}>Raporu İndir (.txt)</button>
+          {invoices.length > 0 && (
+            <button className={control} type="button" onClick={() => downloadInvoicesXlsx(invoices, facilities)}>Faturaları Excel İndir (.xlsx)</button>
+          )}
         </div>}
         {message && <p role="status" className="mt-2 text-sm text-on-surface-variant">{message}</p>}
       </section>

@@ -21,7 +21,7 @@ export function AsistanView() {
   const { pending, clearPending } = useAssistantUi();
   const {
     companyInvoices, facilities, facilityId, comparison, tasks, settings, visibleInvoices,
-    setActiveTab, setAnalysisMetric, openAddModal, setSelectedInvoiceId,
+    setActiveTab, setAnalysisMetric, openAddModal, setSelectedInvoiceId, addTask, navigateToReport,
   } = useVoltShield();
   const [messages, setMessages] = useState<ChatMessage[]>(loadChat);
   const [draft, setDraft] = useState('');
@@ -91,6 +91,24 @@ export function AsistanView() {
     window.scrollTo(0, 0);
   };
 
+  const onCreateTask = (m: ChatMessage) => {
+    if (!m.suggestedTask) return false;
+    const due = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+    return addTask({
+      title: m.suggestedTask.title,
+      owner: 'Enerji yöneticisi',
+      dueDate: due,
+      invoiceId: m.suggestedTask.invoiceId ?? selected?.id,
+      agentId: m.suggestedTask.agentId,
+    });
+  };
+
+  const onCreateReport = (m: ChatMessage) => {
+    if (!m.suggestedReport) return;
+    navigateToReport(m.suggestedReport.template, m.suggestedReport.invoiceId);
+    window.scrollTo(0, 0);
+  };
+
   return (
     <main className="flex w-full min-w-0 max-w-7xl flex-1 flex-col gap-5 p-4 md:p-8">
       <header className="flex flex-wrap items-end justify-between gap-3">
@@ -122,7 +140,7 @@ export function AsistanView() {
             const settledAnswer = hasSettledAnswer ? messages[messages.length - 1] : null;
             return (
               <>
-                {beforeThought.map(m => <AssistantMessageCard key={m.id} message={m} onGo={onGo} />)}
+                {beforeThought.map(m => <AssistantMessageCard key={m.id} message={m} onGo={onGo} onCreateTask={onCreateTask} onCreateReport={onCreateReport} />)}
                 {showThought && (
                   <ThoughtLine
                     key="active-thought"
@@ -142,7 +160,7 @@ export function AsistanView() {
                     onSettle={seconds => console.log(`thought for ${seconds}s`)}
                   />
                 )}
-                {settledAnswer && <AssistantMessageCard key={settledAnswer.id} message={settledAnswer} onGo={onGo} />}
+                {settledAnswer && <AssistantMessageCard key={settledAnswer.id} message={settledAnswer} onGo={onGo} onCreateTask={onCreateTask} onCreateReport={onCreateReport} />}
               </>
             );
           })()}
