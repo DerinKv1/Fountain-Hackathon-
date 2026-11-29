@@ -6,7 +6,6 @@ import type {
   ExternalEvidenceRecord,
   ExternalRecordType,
   InvoiceRecord,
-  MachineMeasurementRecord,
   ManagerRun,
 } from '../types/voltshield';
 
@@ -16,7 +15,6 @@ export interface AutonomousFacilityState {
   tasks: ControlTask[];
   runs: ManagerRun[];
   externalRecords: ExternalEvidenceRecord[];
-  machineMeasurements?: MachineMeasurementRecord[];
 }
 
 export interface AddExternalRecordPayload {
@@ -56,50 +54,12 @@ export function runAutonomousManager(payload: {
   facilityId: string;
   invoice: InvoiceRecord;
   invoices: InvoiceRecord[];
-  machineMeasurements?: MachineMeasurementRecord[];
 }): Promise<{
   run: ManagerRun;
   tasks: ControlTask[];
   externalRecords: ExternalEvidenceRecord[];
 }> {
   return requestJson('/api/autonomous/run', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
-}
-
-export function saveMachineMeasurement(payload: {
-  facilityId: string;
-  machineId: string;
-  machineName: string;
-  period: string;
-  operatingCondition: string;
-  measuredPowerW?: number | null;
-  referencePowerW?: number | null;
-  operatingHours?: number | null;
-  unitCostOverrideTlPerKwh?: number | null;
-  isSynthetic?: boolean;
-  notes?: string;
-}): Promise<{
-  measurement: MachineMeasurementRecord;
-  machineMeasurements: MachineMeasurementRecord[];
-}> {
-  return requestJson('/api/autonomous/machine-measurements', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
-}
-
-export function triggerMachineLossTask(payload: {
-  facilityId: string;
-  invoice: InvoiceRecord;
-  measurement: MachineMeasurementRecord;
-}): Promise<{
-  task: ControlTask;
-  outcome: 'created' | 'refreshed' | 'unchanged';
-  tasks: ControlTask[];
-}> {
-  return requestJson('/api/autonomous/machine-task', {
     method: 'POST',
     body: JSON.stringify(payload),
   });

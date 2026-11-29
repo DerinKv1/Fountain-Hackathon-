@@ -5,14 +5,12 @@ import type {
   ControlTaskStep,
   ExternalRecordType,
   InvoiceRecord,
-  MachineMeasurementRecord,
 } from '../src/types/voltshield.ts';
 import {
   AutonomousExecutor,
   type AddExternalRecordInput,
   type CreateManualTaskInput,
   type PatchTaskInput,
-  type UpsertMachineMeasurementInput,
 } from './autonomousExecutor.ts';
 
 const PREFIX = '/api/autonomous';
@@ -113,65 +111,11 @@ export function createAutonomousMiddleware(
           return json(res, 400, { error: 'invalid_run_payload' });
         }
         const invoices = body.invoices.filter(isInvoice);
-        const machineMeasurements = Array.isArray(body.machineMeasurements)
-          ? (body.machineMeasurements as MachineMeasurementRecord[])
-          : undefined;
         const result = await executor.runManager({
           facilityId,
           invoice: body.invoice,
           invoices,
-          machineMeasurements,
         });
-        return json(res, 200, result);
-      }
-
-      // POST /api/autonomous/machine-measurements
-      if (method === 'POST' && pathname === `${PREFIX}/machine-measurements`) {
-        const body = await readJsonBody(req);
-        if (!isRecord(body)) return json(res, 400, { error: 'invalid_body' });
-        const facilityId = typeof body.facilityId === 'string' ? body.facilityId.trim() : '';
-        const machineId = typeof body.machineId === 'string' ? body.machineId.trim() : '';
-        const machineName = typeof body.machineName === 'string' ? body.machineName.trim() : '';
-        const period = typeof body.period === 'string' ? body.period.trim() : '';
-        if (!facilityId || !machineId || !machineName || !period) {
-          return json(res, 400, { error: 'invalid_machine_measurement' });
-        }
-        const numOrNull = (val: unknown) =>
-          typeof val === 'number' && Number.isFinite(val) ? val : null;
-        const payload: UpsertMachineMeasurementInput = {
-          facilityId,
-          machineId,
-          machineName,
-          period,
-          operatingCondition:
-            typeof body.operatingCondition === 'string' ? body.operatingCondition : '',
-          measuredPowerW: numOrNull(body.measuredPowerW),
-          referencePowerW: numOrNull(body.referencePowerW),
-          operatingHours: numOrNull(body.operatingHours),
-          unitCostOverrideTlPerKwh: numOrNull(body.unitCostOverrideTlPerKwh),
-          isSynthetic: Boolean(body.isSynthetic),
-          notes: typeof body.notes === 'string' ? body.notes : undefined,
-        };
-        const result = executor.upsertMachineMeasurement(payload);
-        return json(res, 200, result);
-      }
-
-      // POST /api/autonomous/machine-task
-      if (method === 'POST' && pathname === `${PREFIX}/machine-task`) {
-        const body = await readJsonBody(req);
-        if (!isRecord(body)) return json(res, 400, { error: 'invalid_body' });
-        const facilityId = typeof body.facilityId === 'string' ? body.facilityId.trim() : '';
-        if (!facilityId || !isInvoice(body.invoice) || !isRecord(body.measurement)) {
-          return json(res, 400, { error: 'invalid_machine_task_payload' });
-        }
-        const result = executor.createOrUpdateMachineLossTask({
-          facilityId,
-          invoice: body.invoice,
-          measurement: body.measurement as unknown as MachineMeasurementRecord,
-        });
-        if (!result.task) {
-          return json(res, 422, { error: 'unreliable_machine_measurement' });
-        }
         return json(res, 200, result);
       }
 

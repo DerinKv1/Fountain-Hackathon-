@@ -50,8 +50,6 @@ export interface PieSliceProps {
   hoverEffect?: PieSliceHoverEffect;
   /** Distance in pixels for hover effect (translate distance or grow amount). Defaults to PieChart's hoverOffset */
   hoverOffset?: number;
-  /** Optional click handler receiving slice index */
-  onClick?: (index: number) => void;
   /** Additional CSS class */
   className?: string;
 }
@@ -320,7 +318,6 @@ export const PieSlice = memo(function PieSlice({
   showGlow = false,
   hoverEffect = "translate",
   hoverOffset: hoverOffsetProp,
-  onClick,
 }: PieSliceProps) {
   const {
     arcs,
@@ -491,7 +488,6 @@ export const PieSlice = memo(function PieSlice({
       <path
         d={hitboxPath}
         fill="transparent"
-        onClick={() => onClick?.(index)}
         onMouseEnter={() => setHoveredIndex(index)}
         onMouseLeave={() => setHoveredIndex(null)}
       />

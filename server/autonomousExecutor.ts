@@ -12,7 +12,6 @@ import type {
   ExternalEvidenceRecord,
   ExternalRecordType,
   InvoiceRecord,
-  MachineMeasurementRecord,
   ManagerRun,
   MissingDataSpec,
   PeriodComparison,
@@ -20,7 +19,6 @@ import type {
 } from '../src/types/voltshield.ts';
 import { formatDecimalTR, formatIntTR, formatSignedDecimalTR } from '../src/utils/calculations.ts';
 import { parseInvoiceMonth } from '../src/utils/invoiceHistory.ts';
-import { buildMachineTaskId, computeMachineLosses } from '../src/utils/machineLoss.ts';
 import {
   facilityOf,
   getAdjacentInvoiceComparison,
@@ -42,7 +40,6 @@ export interface AutonomousStoreState {
   tasks: ControlTask[];
   runs: ManagerRun[];
   externalRecords: ExternalEvidenceRecord[];
-  machineMeasurements: MachineMeasurementRecord[];
 }
 
 export interface AutonomousExecutorOptions {
@@ -57,27 +54,6 @@ export interface RunManagerInput {
   facilityId: string;
   invoice: InvoiceRecord;
   invoices: InvoiceRecord[];
-  machineMeasurements?: MachineMeasurementRecord[];
-}
-
-export interface UpsertMachineMeasurementInput {
-  facilityId: string;
-  machineId: string;
-  machineName: string;
-  period: string;
-  operatingCondition: string;
-  measuredPowerW?: number | null;
-  referencePowerW?: number | null;
-  operatingHours?: number | null;
-  unitCostOverrideTlPerKwh?: number | null;
-  isSynthetic?: boolean;
-  notes?: string;
-}
-
-export interface RunMachineTaskInput {
-  facilityId: string;
-  invoice: InvoiceRecord;
-  measurement: MachineMeasurementRecord;
 }
 
 export interface AddExternalRecordInput {
@@ -127,7 +103,7 @@ export const RECORD_TYPE_LABELS: Record<ExternalRecordType, string> = {
 };
 
 function emptyState(): AutonomousStoreState {
-  return { version: 1, tasks: [], runs: [], externalRecords: [], machineMeasurements: [] };
+  return { version: 1, tasks: [], runs: [], externalRecords: [] };
 }
 
 function periodKeyString(period: string): string {
@@ -282,7 +258,6 @@ export class AutonomousExecutor {
         tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
         runs: Array.isArray(parsed.runs) ? parsed.runs : [],
         externalRecords: Array.isArray(parsed.externalRecords) ? parsed.externalRecords : [],
-        machineMeasurements: Array.isArray(parsed.machineMeasurements) ? parsed.machineMeasurements : [],
       };
     } catch {
       return emptyState();
@@ -689,14 +664,12 @@ export class AutonomousExecutor {
     const tasks = this.state.tasks.filter(t => t.facilityId === facilityId);
     const runs = this.state.runs.filter(r => r.facilityId === facilityId);
     const externalRecords = this.state.externalRecords.filter(r => r.facilityId === facilityId);
-    const machineMeasurements = this.state.machineMeasurements.filter(m => m.facilityId === facilityId);
     return {
       facilityId,
       modelAvailable: Boolean(this.apiKey),
       tasks,
       runs,
       externalRecords,
-      machineMeasurements,
     };
   }
 
@@ -1026,38 +999,6 @@ export class AutonomousExecutor {
       await executeSpecialist(agentId, 2, 'sequential');
     }
 
-    // Wave 3 (Machine-level reliable loss tasks, only if actual machine measurements exist)
-    const periodMeasurements = [
-      ...(input.machineMeasurements ?? []).filter(
-        m => m.facilityId === facilityId && (m.periodKey ?? periodKeyString(m.period)) === pKey,
-      ),
-      ...this.state.machineMeasurements.filter(
-        m => m.facilityId === facilityId && (m.periodKey ?? periodKeyString(m.period)) === pKey,
-      ),
-    ];
-    const dedupMachines = new Map<string, MachineMeasurementRecord>();
-    for (const rec of periodMeasurements) {
-      dedupMachines.set(rec.machineId, rec);
-    }
-    if (dedupMachines.size > 0) {
-      const computed = computeMachineLosses([...dedupMachines.values()], invoice);
-      for (const item of computed.reliableItems) {
-        if ((item.lossPowerW ?? 0) > 0 && (item.lossEnergyKwh ?? 0) > 0) {
-          const { task, outcome } = this.createOrUpdateMachineLossTaskInternal(
-            audit,
-            facilityId,
-            invoice,
-            item.record,
-          );
-          if (task) {
-            if (outcome === 'created') createdCount++;
-            if (outcome === 'refreshed') refreshedCount++;
-            if (!taskIds.includes(task.id)) taskIds.push(task.id);
-          }
-        }
-      }
-    }
-
     const waitingCount = Object.values(specialists).filter(s => s.status === 'waiting_data').length;
     const completedAt = this.now().toISOString();
 
@@ -1382,219 +1323,5 @@ export class AutonomousExecutor {
     this.state.tasks = this.state.tasks.map((t, i) => (i === idx ? task : t));
     this.persistState();
     return task;
-  }
-
-  public upsertMachineMeasurement(input: UpsertMachineMeasurementInput): {
-    measurement: MachineMeasurementRecord;
-    machineMeasurements: MachineMeasurementRecord[];
-  } {
-    const { facilityId, machineId, machineName, period, operatingCondition } = input;
-    if (!facilityId || !machineId.trim() || !machineName.trim() || !period.trim()) {
-      throw new Error('Eksik makine ölçüm bilgisi');
-    }
-    const pKey = periodKeyString(period);
-    const recordedAt = this.now().toISOString();
-    const existingIdx = this.state.machineMeasurements.findIndex(
-      m => m.facilityId === facilityId && m.periodKey === pKey && m.machineId === machineId.trim(),
-    );
-    const measurement: MachineMeasurementRecord = {
-      id: existingIdx >= 0 ? this.state.machineMeasurements[existingIdx].id : 'm-' + crypto.randomUUID().slice(0, 12),
-      facilityId,
-      machineId: machineId.trim(),
-      machineName: machineName.trim().slice(0, 120),
-      period: period.trim(),
-      periodKey: pKey,
-      operatingCondition: operatingCondition.trim().slice(0, 200) || 'Standart çalışma koşulu',
-      measuredPowerW: input.measuredPowerW ?? null,
-      referencePowerW: input.referencePowerW ?? null,
-      operatingHours: input.operatingHours ?? null,
-      unitCostOverrideTlPerKwh: input.unitCostOverrideTlPerKwh ?? null,
-      isSynthetic: Boolean(input.isSynthetic),
-      recordedAt,
-      notes: input.notes?.trim().slice(0, 500),
-    };
-    if (existingIdx >= 0) {
-      this.state.machineMeasurements = this.state.machineMeasurements.map((m, i) =>
-        i === existingIdx ? measurement : m,
-      );
-    } else {
-      this.state.machineMeasurements = [measurement, ...this.state.machineMeasurements];
-    }
-    this.persistState();
-    return {
-      measurement,
-      machineMeasurements: this.state.machineMeasurements.filter(m => m.facilityId === facilityId),
-    };
-  }
-
-  private createOrUpdateMachineLossTaskInternal(
-    audit: AgentToolCallLog[],
-    facilityId: string,
-    invoice: InvoiceRecord,
-    measurement: MachineMeasurementRecord,
-  ): { task: ControlTask | null; outcome: 'created' | 'refreshed' | 'unchanged' | 'rejected' } {
-    if (facilityOf(invoice) !== facilityId || measurement.facilityId !== facilityId) {
-      throw new Error('Facility authorization mismatch on machine task');
-    }
-    const computed = computeMachineLosses([measurement], invoice);
-    const item = computed.reliableItems[0];
-    if (!item || !item.isReliable || (item.lossPowerW ?? 0) <= 0 || (item.lossEnergyKwh ?? 0) <= 0) {
-      return { task: null, outcome: 'rejected' };
-    }
-
-    const nowDate = this.now();
-    const stepTime = nowDate.toISOString();
-    const taskId = buildMachineTaskId(facilityId, invoice.period, measurement.machineId);
-    const lossWText = `${formatDecimalTR(item.lossPowerW!, Number.isInteger(item.lossPowerW!) ? 0 : 1)} W`;
-    const lossKwhText = `${formatDecimalTR(item.lossEnergyKwh!, Number.isInteger(item.lossEnergyKwh!) ? 0 : 2)} kWh`;
-    const costText =
-      item.estimatedCostTl !== null
-        ? `${formatDecimalTR(item.estimatedCostTl, Number.isInteger(item.estimatedCostTl) ? 0 : 2)} TL`
-        : 'Birim maliyet eksik';
-    const unitText =
-      item.unitCostTlPerKwh !== null
-        ? `${formatDecimalTR(item.unitCostTlPerKwh, Number.isInteger(item.unitCostTlPerKwh) ? 0 : 2)} TL/kWh`
-        : 'Eksik';
-
-    const toolLog = this.logTool(
-      audit,
-      'compute_period_diff',
-      'reading',
-      facilityId,
-      `machine=${measurement.machineName}, measured=${measurement.measuredPowerW}W, ref=${measurement.referencePowerW}W, hours=${measurement.operatingHours}h`,
-      `Kayıp güç ${lossWText}, dönem kaybı ${lossKwhText}, tahmini maliyet ${costText}.`,
-    );
-
-    const summaryText =
-      `${measurement.machineName} (${invoice.period}): Ölçülen güç ${formatIntTR(measurement.measuredPowerW!)} W, ` +
-      `referans güç ${formatIntTR(measurement.referencePowerW!)} W → kayıp güç ${lossWText}. ` +
-      `${formatIntTR(measurement.operatingHours!)} saat çalışmada dönem kaybı ${lossKwhText} ` +
-      `(${unitText} birim maliyetle tahmini ${costText}).`;
-
-    const priority: 'high' | 'medium' = (item.estimatedCostTl ?? 0) >= 500 || (item.lossEnergyKwh ?? 0) >= 150 ? 'high' : 'medium';
-    const dueDate = calendarDate.format(new Date(nowDate.getTime() + dayMs * (priority === 'high' ? 2 : 4)));
-
-    const steps: AutonomousStep[] = [
-      {
-        id: 'prepare',
-        label: 'Makine ölçümlerini doğrula',
-        description: `${measurement.machineName} için aynı çalışma koşulundaki güç ölçümü, referans değer ve çalışma süresi alındı.`,
-        status: 'completed',
-        executionMode: 'sequential',
-        action: `Yönetici ajan, ${measurement.machineName} için güvenilir ölçüm kaydını okudu.`,
-        evidence: [
-          `Çalışma koşulu: ${measurement.operatingCondition}`,
-          `Ölçülen güç (Ölçülen): ${formatIntTR(measurement.measuredPowerW!)} W`,
-          `Referans güç (Referans): ${formatIntTR(measurement.referencePowerW!)} W`,
-          `Çalışma süresi (Ölçülen): ${formatIntTR(measurement.operatingHours!)} saat`,
-          ...(measurement.isSynthetic ? ['Veri kaynağı: Sentetik makine ölçüm kaydı'] : ['Veri kaynağı: Tesis makine ölçüm kaydı']),
-        ],
-        result: 'Ölçüm, referans ve çalışma süresi eksiksiz doğrulandı.',
-        nextStep: 'Kayıp güç, dönem kaybı (kWh) ve tahmini maliyeti (TL) hesapla.',
-        startedAt: stepTime,
-        completedAt: stepTime,
-        inputFingerprint: makeFingerprint([
-          measurement.machineId,
-          measurement.measuredPowerW,
-          measurement.referencePowerW,
-          measurement.operatingHours,
-        ]),
-      },
-      {
-        id: 'analyze',
-        label: 'Kayıp güç ve enerji hesabını yap',
-        description: summaryText,
-        status: 'completed',
-        dependsOn: ['prepare'],
-        executionMode: 'sequential',
-        action: `Sayaç ve Tüketim Ajanı, ölçülen ve referans güç farkından dönem kaybını ve tahmini maliyeti hesapladı.`,
-        evidence: [
-          `Kayıp güç (Hesaplanan): ${formatIntTR(measurement.measuredPowerW!)} W − ${formatIntTR(measurement.referencePowerW!)} W = ${lossWText}`,
-          `Dönem kaybı (Hesaplanan): ${lossWText} × ${formatIntTR(measurement.operatingHours!)} saat ÷ 1000 = ${lossKwhText}`,
-          `Birim enerji maliyeti (${item.unitCostSource === 'override' ? 'Örnek / tanımlı' : 'Fatura aktif birim maliyeti, reaktif hariç'}): ${unitText}`,
-          `Tahmini maliyet (Tahmini): ${lossKwhText} × ${unitText} = ${costText}`,
-        ],
-        result: summaryText,
-        nextStep: 'Bakım ekibi ile saha kontrolü yapıp mekanik/elektrik kayıp nedenini doğrulayın.',
-        toolCalls: [toolLog],
-        startedAt: stepTime,
-        completedAt: stepTime,
-        inputFingerprint: makeFingerprint([item.lossPowerW, item.lossEnergyKwh, item.estimatedCostTl]),
-      },
-      {
-        id: 'verify',
-        label: 'Saha kontrolü ve düzeltici bakım',
-        description: `${measurement.machineName} için motor yükü, rulman/kayış sürtünmesi, filtre veya hava kaçağı kontrolünü saha ekibiyle doğrulayın.`,
-        status: 'pending',
-        dependsOn: ['analyze'],
-        executionMode: 'sequential',
-        nextStep: 'Saha ölçümü ve bakım sonrası yeni güç değerini kaydedin.',
-      },
-      {
-        id: 'close',
-        label: 'Sonucu kayda geçir',
-        description: 'Bakım sonrası güç düşüşünü teyit edip görevi tamamlandı olarak kapatın.',
-        status: 'pending',
-        dependsOn: ['verify'],
-        executionMode: 'sequential',
-        nextStep: 'Bakım onayı sonrası görevi kapatın.',
-      },
-    ];
-
-    const candidate: ControlTask = {
-      id: taskId,
-      facilityId,
-      invoiceId: invoice.id,
-      period: invoice.period,
-      machineId: measurement.machineId,
-      machineName: measurement.machineName,
-      title: `${measurement.machineName} elektrik kaybını incele (${lossKwhText})`,
-      owner: controlAgents.reading.name,
-      dueDate,
-      status: 'doing',
-      agentId: 'reading',
-      agentResult: summaryText,
-      agentResultBy: 'reading',
-      completedSteps: ['prepare', 'analyze'],
-      managerPlan: {
-        createdAt: stepTime,
-        updatedAt: stepTime,
-        priority,
-        objective: `${measurement.machineName} makinesindeki ${lossWText} kayıp gücün (${lossKwhText} · ${costText}) kaynağını saha ekibiyle doğrulamak ve azaltmak.`,
-        executionWave: 3,
-        steps,
-      },
-      activity: [
-        {
-          id: `${taskId}:created:${stepTime}`,
-          kind: 'event',
-          createdAt: stepTime,
-          text: `Yönetici ajan güvenilir makine kaybı bulgusuyla görevi oluşturdu: ${summaryText}`,
-        },
-      ],
-    };
-
-    const upserted = this.toolUpsertControlTask(audit, 'reading', facilityId, candidate);
-    return { task: upserted.task, outcome: upserted.outcome };
-  }
-
-  public createOrUpdateMachineLossTask(input: RunMachineTaskInput): {
-    task: ControlTask | null;
-    outcome: 'created' | 'refreshed' | 'unchanged' | 'rejected';
-    tasks: ControlTask[];
-  } {
-    const audit: AgentToolCallLog[] = [];
-    const { task, outcome } = this.createOrUpdateMachineLossTaskInternal(
-      audit,
-      input.facilityId,
-      input.invoice,
-      input.measurement,
-    );
-    if (task) this.persistState();
-    return {
-      task,
-      outcome,
-      tasks: this.state.tasks.filter(t => t.facilityId === input.facilityId),
-    };
   }
 }
