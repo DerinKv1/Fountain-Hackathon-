@@ -11,7 +11,7 @@ import { AssistantMessageCard } from './AssistantMessageCard';
 export function AssistantDrawer() {
   const { open, closeAssistant, pending, clearPending } = useAssistantUi();
   const vs = useVoltShield();
-  const { companyInvoices, facilities, facilityId, comparison, tasks, settings, setActiveTab, setAnalysisMetric } = vs;
+  const { companyInvoices, facilities, facilityId, comparison, tasks, settings, setActiveTab, setAnalysisMetric, openAddModal } = vs;
   const [messages, setMessages] = useState<ChatMessage[]>(loadChat);
   const [draft, setDraft] = useState('');
   const endRef = useRef<HTMLDivElement>(null);
@@ -61,6 +61,11 @@ export function AssistantDrawer() {
   const onGo = (m: ChatMessage) => {
     if (!m.target) return;
     if (m.target.metric) setAnalysisMetric(m.target.metric);
+    if (m.kind === 'missing') {
+      closeAssistant();
+      openAddModal();
+      return;
+    }
     setActiveTab(m.target.tab);
     window.scrollTo(0, 0);
     if (window.innerWidth < 768) closeAssistant();

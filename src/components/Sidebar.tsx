@@ -2,6 +2,7 @@ import React from 'react';
 import {
   AlertTriangle,
   BarChart3,
+  Bot,
   Calendar,
   ClipboardList,
   FileText,
@@ -12,6 +13,7 @@ import {
 import { useVoltShield } from '../context/VoltShieldContext';
 import { NavTab } from '../types/voltshield';
 import { BrandLogo } from './BrandLogo';
+import { useAssistantUi } from './assistant/AssistantUiContext';
 
 interface SidebarProps {
   mobileOpen: boolean;
@@ -30,6 +32,7 @@ const NAV_ITEMS: { id: NavTab; label: string; icon: React.ComponentType<{ classN
 
 export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
   const { activeTab, setActiveTab } = useVoltShield();
+  const { openAssistant } = useAssistantUi();
 
   const handleSelect = (tab: NavTab) => {
     setActiveTab(tab);
@@ -73,6 +76,17 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
             );
           })}
         </nav>
+
+        <div className="border-t border-outline-variant pt-3">
+          <button
+            type="button"
+            onClick={() => { openAssistant(); onCloseMobile(); }}
+            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg font-label text-[14px] font-semibold text-left text-on-primary-container bg-primary-container hover:bg-primary/15 cursor-pointer"
+          >
+            <Bot className="w-5 h-5 shrink-0" aria-hidden="true" />
+            <span>VoltShield Asistanı</span>
+          </button>
+        </div>
       </div>
 
     </div>

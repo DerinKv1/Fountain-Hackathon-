@@ -76,6 +76,7 @@ export function GenelBakisView() {
     </header>
 
     <div className="grid min-w-0 gap-4 md:grid-cols-12">
+      <OverviewAssistantCard />
       <InsightCard title="Tüketim trendi" detail="Analiz & Trendler" onClick={() => {
         setAnalysisMetric('kwh');
         go('analiz');
@@ -131,7 +132,6 @@ export function GenelBakisView() {
         </p>
         <div className="justify-self-end"><DetailLink title="Raporlar" onClick={() => go('raporlar')} /></div>
       </section>
-      <OverviewAssistantCard />
     </div>
   </main>;
 }
