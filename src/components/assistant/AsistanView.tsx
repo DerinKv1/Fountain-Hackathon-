@@ -8,7 +8,14 @@ import type { AssistantContext, ChatMessage } from '../../lib/assistant/types';
 import { getInvoiceHistory } from '../../utils/invoiceHistory';
 import { InvoicePeriodPicker } from '../InvoicePeriodPicker';
 import { AssistantMessageCard } from './AssistantMessageCard';
+import ThoughtLine from './ThoughtLine';
 import { useAssistantUi } from './AssistantUiContext';
+
+const THINKING_STEPS = [
+  'Soru okunuyor',
+  'Tesis ve fatura verileri taranıyor',
+  'Yanıt hazırlanıyor',
+];
 
 export function AsistanView() {
   const { pending, clearPending } = useAssistantUi();
@@ -18,8 +25,11 @@ export function AsistanView() {
   } = useVoltShield();
   const [messages, setMessages] = useState<ChatMessage[]>(loadChat);
   const [draft, setDraft] = useState('');
+  const [isStreaming, setIsStreaming] = useState(false);
+  const [showThought, setShowThought] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
   const lastNonce = useRef(0);
+  const timerRef = useRef<number | null>(null);
 
   const selected = comparison?.current;
   const history = useMemo(() => getInvoiceHistory(visibleInvoices, selected?.id ?? ''), [visibleInvoices, selected?.id]);
@@ -31,17 +41,22 @@ export function AsistanView() {
 
   const ask = (text: string) => {
     const q = text.trim();
-    if (!q) return;
-    const answer = askVoltShieldAssistant(q, ctxRef.current);
+    if (!q || isStreaming) return;
+    if (timerRef.current) window.clearTimeout(timerRef.current);
     const now = new Date().toISOString();
-    setMessages(prev => [...prev,
-      { id: crypto.randomUUID(), role: 'user', text: q, evidence: [], kind: 'live', createdAt: now },
-      { id: crypto.randomUUID(), role: 'assistant', ...answer, createdAt: now }]);
+    setMessages(prev => [...prev, { id: crypto.randomUUID(), role: 'user', text: q, evidence: [], kind: 'live', createdAt: now }]);
+    setShowThought(true);
+    setIsStreaming(true);
+    timerRef.current = window.setTimeout(() => {
+      const answer = askVoltShieldAssistant(q, ctxRef.current);
+      setIsStreaming(false);
+      setMessages(prev => [...prev, { id: crypto.randomUUID(), role: 'assistant', ...answer, createdAt: new Date().toISOString() }]);
+    }, 1850);
   };
 
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  useEffect(() => { window.scrollTo(0, 0); return () => { if (timerRef.current) window.clearTimeout(timerRef.current); }; }, []);
   useEffect(() => { saveChat(messages); }, [messages]);
-  useEffect(() => { endRef.current?.scrollIntoView?.({ block: 'end' }); }, [messages]);
+  useEffect(() => { endRef.current?.scrollIntoView?.({ block: 'end' }); }, [messages, isStreaming]);
   useEffect(() => {
     if (pending && pending.nonce !== lastNonce.current) {
       lastNonce.current = pending.nonce;
@@ -76,7 +91,7 @@ export function AsistanView() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <InvoicePeriodPicker invoices={history.table} selectedId={selected?.id ?? ''} onSelect={setSelectedInvoiceId} />
-          <button type="button" onClick={() => setMessages([])}
+          <button type="button" onClick={() => { if (timerRef.current) window.clearTimeout(timerRef.current); setIsStreaming(false); setShowThought(false); setMessages([]); }}
             className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-outline-variant px-3 text-sm font-semibold hover:bg-surface-container-low">
             <Trash2 size={16} aria-hidden="true" /> Yeni sohbet
           </button>
@@ -90,20 +105,49 @@ export function AsistanView() {
               Seçili tesis ve dönemdeki faturalarınızdan, ayrıca 500 soruluk bilgi bankasından yanıt veririm. Bir soru seçin veya yazın.
             </p>
           )}
-          {messages.map(m => <AssistantMessageCard key={m.id} message={m} onGo={onGo} />)}
+          {(() => {
+            const hasSettledAnswer = showThought && !isStreaming && messages.at(-1)?.role === 'assistant';
+            const beforeThought = hasSettledAnswer ? messages.slice(0, -1) : messages;
+            const settledAnswer = hasSettledAnswer ? messages[messages.length - 1] : null;
+            return (
+              <>
+                {beforeThought.map(m => <AssistantMessageCard key={m.id} message={m} onGo={onGo} />)}
+                {showThought && (
+                  <ThoughtLine
+                    key="active-thought"
+                    working={isStreaming}
+                    steps={THINKING_STEPS}
+                    label="Düşünüyor…"
+                    doneLabel="Düşünme süresi"
+                    glyph="sparkle"
+                    fontSize={16}
+                    breathPeriod={1.6}
+                    breathDepth={0.45}
+                    settleDuration={350}
+                    settleBlur={2}
+                    collapsible
+                    collapseOnSettle
+                    showTimer
+                    onSettle={seconds => console.log(`thought for ${seconds}s`)}
+                  />
+                )}
+                {settledAnswer && <AssistantMessageCard key={settledAnswer.id} message={settledAnswer} onGo={onGo} />}
+              </>
+            );
+          })()}
           <div ref={endRef} />
         </div>
         <div className="border-t border-outline-variant p-4">
           <div className="mb-3 flex flex-wrap gap-2">
             {STARTER_QUESTIONS.map(q => (
-              <button key={q} type="button" onClick={() => ask(q)}
-                className="min-h-9 rounded-full border border-outline-variant px-3 text-sm hover:bg-surface-container-low">{q}</button>
+              <button key={q} type="button" disabled={isStreaming} onClick={() => ask(q)}
+                className="min-h-9 rounded-full border border-outline-variant px-3 text-sm hover:bg-surface-container-low disabled:opacity-50">{q}</button>
             ))}
           </div>
           <form onSubmit={submit} className="flex gap-2">
             <input value={draft} onChange={e => setDraft(e.target.value)} placeholder="Sorunuzu yazın…" aria-label="Sorunuz"
-              maxLength={300} className="min-h-11 min-w-0 flex-1 rounded-lg border border-outline-variant bg-surface px-3 text-sm" />
-            <button type="submit" aria-label="Gönder" disabled={!draft.trim()}
+              maxLength={300} disabled={isStreaming} className="min-h-11 min-w-0 flex-1 rounded-lg border border-outline-variant bg-surface px-3 text-sm disabled:opacity-60" />
+            <button type="submit" aria-label="Gönder" disabled={!draft.trim() || isStreaming}
               className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary text-on-primary disabled:opacity-50">
               <Send size={18} aria-hidden="true" />
             </button>
