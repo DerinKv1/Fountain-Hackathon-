@@ -6,6 +6,9 @@
 import React, { useState } from 'react';
 import { AddInvoiceModal } from './components/AddInvoiceModal';
 import { AnalizTrendlerView } from './components/AnalizTrendlerView';
+import { AssistantDrawer } from './components/assistant/AssistantDrawer';
+import { AssistantFloatingButton } from './components/assistant/AssistantFloatingButton';
+import { AssistantUiProvider } from './components/assistant/AssistantUiContext';
 import { AyarlarView } from './components/AyarlarView';
 import { BugunView } from './components/BugunView';
 import { GenelBakisView } from './components/GenelBakisView';
@@ -40,6 +43,8 @@ function VoltShieldShell() {
       </div>
 
       <AddInvoiceModal key={facilityId} />
+      <AssistantFloatingButton />
+      <AssistantDrawer />
     </div>
   );
 }
@@ -47,7 +52,9 @@ function VoltShieldShell() {
 export default function App() {
   return (
     <VoltShieldProvider>
-      <VoltShieldShell />
+      <AssistantUiProvider>
+        <VoltShieldShell />
+      </AssistantUiProvider>
     </VoltShieldProvider>
   );
 }

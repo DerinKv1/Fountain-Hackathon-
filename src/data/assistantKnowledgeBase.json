@@ -1,0 +1,3502 @@
+[
+ {
+  "id": "QA-001",
+  "question": "Bursa Mayıs 2026 toplam fatura tutarı ne kadar?",
+  "answer": "Bursa · Dokuma Atölyesi tesisinin Mayıs 2026 faturası 74.800 TL; bunun 4.200 TL'si reaktif bedel, 70.600 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-002",
+  "question": "Bursa Haziran 2026 toplam fatura tutarı ne kadar?",
+  "answer": "Bursa · Dokuma Atölyesi tesisinin Haziran 2026 faturası 79.400 TL; bunun 7.800 TL'si reaktif bedel, 71.600 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-003",
+  "question": "Bursa Haziran 2026 faturası Mayıs ayına göre neden arttı?",
+  "answer": "Net fark +4.600 TL: reaktif bedel +3.600 TL, diğer tutar +1.000 TL değişti. Mayıs 74.800 TL → Haziran 79.400 TL.",
+  "targetScreen": "genel",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-004",
+  "question": "Bursa Haziran 2026 net fatura farkı kaç TL?",
+  "answer": "Mayıs ayına göre net fatura farkı +4.600 TL (+%6,1).",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-005",
+  "question": "Bursa Haziran 2026 reaktif bedel farkı Mayıs ayına göre ne kadar?",
+  "answer": "Reaktif bedel 4.200 TL'den 7.800 TL'ye geldi; fark +3.600 TL.",
+  "targetScreen": "kayip",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-006",
+  "question": "Bursa Haziran 2026 diğer tutar farkı Mayıs ayına göre kaç TL?",
+  "answer": "Reaktif dışındaki tutar 70.600 TL'den 71.600 TL'ye geldi; fark +1.000 TL.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-007",
+  "question": "Bursa Temmuz 2026 toplam fatura tutarı ne kadar?",
+  "answer": "Bursa · Dokuma Atölyesi tesisinin Temmuz 2026 faturası 95.600 TL; bunun 14.300 TL'si reaktif bedel, 81.300 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-008",
+  "question": "Bursa Temmuz 2026 faturası Haziran ayına göre neden arttı?",
+  "answer": "Net fark +16.200 TL: reaktif bedel +6.500 TL, diğer tutar +9.700 TL değişti. Haziran 79.400 TL → Temmuz 95.600 TL.",
+  "targetScreen": "genel",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-009",
+  "question": "Bursa Temmuz 2026 net fatura farkı kaç TL?",
+  "answer": "Haziran ayına göre net fatura farkı +16.200 TL (+%20,4).",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-010",
+  "question": "Bursa Temmuz 2026 reaktif bedel farkı Haziran ayına göre ne kadar?",
+  "answer": "Reaktif bedel 7.800 TL'den 14.300 TL'ye geldi; fark +6.500 TL.",
+  "targetScreen": "kayip",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-011",
+  "question": "Bursa Temmuz 2026 diğer tutar farkı Haziran ayına göre kaç TL?",
+  "answer": "Reaktif dışındaki tutar 71.600 TL'den 81.300 TL'ye geldi; fark +9.700 TL.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-012",
+  "question": "Bursa Ağustos 2026 toplam fatura tutarı ne kadar?",
+  "answer": "Bursa · Dokuma Atölyesi tesisinin Ağustos 2026 faturası 104.500 TL; bunun 29.800 TL'si reaktif bedel, 74.700 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-013",
+  "question": "Bursa Ağustos 2026 faturası Temmuz ayına göre neden arttı?",
+  "answer": "Net fark +8.900 TL: reaktif bedel +15.500 TL, diğer tutar −6.600 TL değişti. Temmuz 95.600 TL → Ağustos 104.500 TL.",
+  "targetScreen": "genel",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-014",
+  "question": "Bursa Ağustos 2026 net fatura farkı kaç TL?",
+  "answer": "Temmuz ayına göre net fatura farkı +8.900 TL (+%9,3).",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-015",
+  "question": "Bursa Ağustos 2026 reaktif bedel farkı Temmuz ayına göre ne kadar?",
+  "answer": "Reaktif bedel 14.300 TL'den 29.800 TL'ye geldi; fark +15.500 TL.",
+  "targetScreen": "kayip",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-016",
+  "question": "Bursa Ağustos 2026 diğer tutar farkı Temmuz ayına göre kaç TL?",
+  "answer": "Reaktif dışındaki tutar 81.300 TL'den 74.700 TL'ye geldi; fark −6.600 TL.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-017",
+  "question": "Bursa Eylül 2026 toplam fatura tutarı ne kadar?",
+  "answer": "Bursa · Dokuma Atölyesi tesisinin Eylül 2026 faturası 95.300 TL; bunun 22.500 TL'si reaktif bedel, 72.800 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-018",
+  "question": "Bursa Eylül 2026 faturası Ağustos ayına göre neden azaldı?",
+  "answer": "Net fark −9.200 TL: reaktif bedel −7.300 TL, diğer tutar −1.900 TL değişti. Ağustos 104.500 TL → Eylül 95.300 TL.",
+  "targetScreen": "genel",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-019",
+  "question": "Bursa Eylül 2026 net fatura farkı kaç TL?",
+  "answer": "Ağustos ayına göre net fatura farkı −9.200 TL (−%8,8).",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-020",
+  "question": "Bursa Eylül 2026 reaktif bedel farkı Ağustos ayına göre ne kadar?",
+  "answer": "Reaktif bedel 29.800 TL'den 22.500 TL'ye geldi; fark −7.300 TL.",
+  "targetScreen": "kayip",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-021",
+  "question": "Bursa Eylül 2026 diğer tutar farkı Ağustos ayına göre kaç TL?",
+  "answer": "Reaktif dışındaki tutar 74.700 TL'den 72.800 TL'ye geldi; fark −1.900 TL.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-022",
+  "question": "Bursa Ekim 2026 toplam fatura tutarı ne kadar?",
+  "answer": "Bursa · Dokuma Atölyesi tesisinin Ekim 2026 faturası 90.100 TL; bunun 19.600 TL'si reaktif bedel, 70.500 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-023",
+  "question": "Bursa Ekim 2026 faturası Eylül ayına göre neden azaldı?",
+  "answer": "Net fark −5.200 TL: reaktif bedel −2.900 TL, diğer tutar −2.300 TL değişti. Eylül 95.300 TL → Ekim 90.100 TL.",
+  "targetScreen": "genel",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-024",
+  "question": "Bursa Ekim 2026 net fatura farkı kaç TL?",
+  "answer": "Eylül ayına göre net fatura farkı −5.200 TL (−%5,5).",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-025",
+  "question": "Bursa Ekim 2026 reaktif bedel farkı Eylül ayına göre ne kadar?",
+  "answer": "Reaktif bedel 22.500 TL'den 19.600 TL'ye geldi; fark −2.900 TL.",
+  "targetScreen": "kayip",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-026",
+  "question": "Bursa Ekim 2026 diğer tutar farkı Eylül ayına göre kaç TL?",
+  "answer": "Reaktif dışındaki tutar 72.800 TL'den 70.500 TL'ye geldi; fark −2.300 TL.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-027",
+  "question": "İzmir Mayıs 2026 toplam fatura tutarı ne kadar?",
+  "answer": "İzmir · Soğuk Zincir Deposu tesisinin Mayıs 2026 faturası 31.800 TL; bunun 0 TL'si reaktif bedel, 31.800 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-028",
+  "question": "İzmir Haziran 2026 toplam fatura tutarı ne kadar?",
+  "answer": "İzmir · Soğuk Zincir Deposu tesisinin Haziran 2026 faturası 34.600 TL; bunun 2.800 TL'si reaktif bedel, 31.800 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-029",
+  "question": "İzmir Haziran 2026 faturası Mayıs ayına göre neden arttı?",
+  "answer": "Net fark +2.800 TL: reaktif bedel +2.800 TL, diğer tutar 0 TL değişti. Mayıs 31.800 TL → Haziran 34.600 TL.",
+  "targetScreen": "genel",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-030",
+  "question": "İzmir Haziran 2026 net fatura farkı kaç TL?",
+  "answer": "Mayıs ayına göre net fatura farkı +2.800 TL (+%8,8).",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-031",
+  "question": "İzmir Haziran 2026 reaktif bedel farkı Mayıs ayına göre ne kadar?",
+  "answer": "Reaktif bedel 0 TL'den 2.800 TL'ye geldi; fark +2.800 TL.",
+  "targetScreen": "kayip",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-032",
+  "question": "İzmir Haziran 2026 diğer tutar farkı Mayıs ayına göre kaç TL?",
+  "answer": "Reaktif dışındaki tutar 31.800 TL'den 31.800 TL'ye geldi; fark 0 TL.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-033",
+  "question": "İzmir Temmuz 2026 toplam fatura tutarı ne kadar?",
+  "answer": "İzmir · Soğuk Zincir Deposu tesisinin Temmuz 2026 faturası 37.100 TL; bunun 5.500 TL'si reaktif bedel, 31.600 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-034",
+  "question": "İzmir Temmuz 2026 faturası Haziran ayına göre neden arttı?",
+  "answer": "Net fark +2.500 TL: reaktif bedel +2.700 TL, diğer tutar −200 TL değişti. Haziran 34.600 TL → Temmuz 37.100 TL.",
+  "targetScreen": "genel",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-035",
+  "question": "İzmir Temmuz 2026 net fatura farkı kaç TL?",
+  "answer": "Haziran ayına göre net fatura farkı +2.500 TL (+%7,2).",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-036",
+  "question": "İzmir Temmuz 2026 reaktif bedel farkı Haziran ayına göre ne kadar?",
+  "answer": "Reaktif bedel 2.800 TL'den 5.500 TL'ye geldi; fark +2.700 TL.",
+  "targetScreen": "kayip",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-037",
+  "question": "İzmir Temmuz 2026 diğer tutar farkı Haziran ayına göre kaç TL?",
+  "answer": "Reaktif dışındaki tutar 31.800 TL'den 31.600 TL'ye geldi; fark −200 TL.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-038",
+  "question": "İzmir Ağustos 2026 toplam fatura tutarı ne kadar?",
+  "answer": "İzmir · Soğuk Zincir Deposu tesisinin Ağustos 2026 faturası 38.800 TL; bunun 4.200 TL'si reaktif bedel, 34.600 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-039",
+  "question": "İzmir Ağustos 2026 faturası Temmuz ayına göre neden arttı?",
+  "answer": "Net fark +1.700 TL: reaktif bedel −1.300 TL, diğer tutar +3.000 TL değişti. Temmuz 37.100 TL → Ağustos 38.800 TL.",
+  "targetScreen": "genel",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-040",
+  "question": "İzmir Ağustos 2026 net fatura farkı kaç TL?",
+  "answer": "Temmuz ayına göre net fatura farkı +1.700 TL (+%4,6).",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-041",
+  "question": "İzmir Ağustos 2026 reaktif bedel farkı Temmuz ayına göre ne kadar?",
+  "answer": "Reaktif bedel 5.500 TL'den 4.200 TL'ye geldi; fark −1.300 TL.",
+  "targetScreen": "kayip",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-042",
+  "question": "İzmir Ağustos 2026 diğer tutar farkı Temmuz ayına göre kaç TL?",
+  "answer": "Reaktif dışındaki tutar 31.600 TL'den 34.600 TL'ye geldi; fark +3.000 TL.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-043",
+  "question": "İzmir Eylül 2026 toplam fatura tutarı ne kadar?",
+  "answer": "İzmir · Soğuk Zincir Deposu tesisinin Eylül 2026 faturası 49.000 TL; bunun 10.500 TL'si reaktif bedel, 38.500 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-044",
+  "question": "İzmir Eylül 2026 faturası Ağustos ayına göre neden arttı?",
+  "answer": "Net fark +10.200 TL: reaktif bedel +6.300 TL, diğer tutar +3.900 TL değişti. Ağustos 38.800 TL → Eylül 49.000 TL.",
+  "targetScreen": "genel",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-045",
+  "question": "İzmir Eylül 2026 net fatura farkı kaç TL?",
+  "answer": "Ağustos ayına göre net fatura farkı +10.200 TL (+%26,3).",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-046",
+  "question": "İzmir Eylül 2026 reaktif bedel farkı Ağustos ayına göre ne kadar?",
+  "answer": "Reaktif bedel 4.200 TL'den 10.500 TL'ye geldi; fark +6.300 TL.",
+  "targetScreen": "kayip",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-047",
+  "question": "İzmir Eylül 2026 diğer tutar farkı Ağustos ayına göre kaç TL?",
+  "answer": "Reaktif dışındaki tutar 34.600 TL'den 38.500 TL'ye geldi; fark +3.900 TL.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-048",
+  "question": "İzmir Ekim 2026 toplam fatura tutarı ne kadar?",
+  "answer": "İzmir · Soğuk Zincir Deposu tesisinin Ekim 2026 faturası 42.250 TL; bunun 6.200 TL'si reaktif bedel, 36.050 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-049",
+  "question": "İzmir Ekim 2026 faturası Eylül ayına göre neden azaldı?",
+  "answer": "Net fark −6.750 TL: reaktif bedel −4.300 TL, diğer tutar −2.450 TL değişti. Eylül 49.000 TL → Ekim 42.250 TL.",
+  "targetScreen": "genel",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-050",
+  "question": "İzmir Ekim 2026 net fatura farkı kaç TL?",
+  "answer": "Eylül ayına göre net fatura farkı −6.750 TL (−%13,8).",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-051",
+  "question": "İzmir Ekim 2026 reaktif bedel farkı Eylül ayına göre ne kadar?",
+  "answer": "Reaktif bedel 10.500 TL'den 6.200 TL'ye geldi; fark −4.300 TL.",
+  "targetScreen": "kayip",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-052",
+  "question": "İzmir Ekim 2026 diğer tutar farkı Eylül ayına göre kaç TL?",
+  "answer": "Reaktif dışındaki tutar 38.500 TL'den 36.050 TL'ye geldi; fark −2.450 TL.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-053",
+  "question": "Ankara Mayıs 2026 toplam fatura tutarı ne kadar?",
+  "answer": "Ankara · Operasyon Kampüsü tesisinin Mayıs 2026 faturası 30.100 TL; bunun 2.200 TL'si reaktif bedel, 27.900 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-054",
+  "question": "Ankara Haziran 2026 toplam fatura tutarı ne kadar?",
+  "answer": "Ankara · Operasyon Kampüsü tesisinin Haziran 2026 faturası 29.500 TL; bunun 0 TL'si reaktif bedel, 29.500 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-055",
+  "question": "Ankara Haziran 2026 faturası Mayıs ayına göre neden azaldı?",
+  "answer": "Net fark −600 TL: reaktif bedel −2.200 TL, diğer tutar +1.600 TL değişti. Mayıs 30.100 TL → Haziran 29.500 TL.",
+  "targetScreen": "genel",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-056",
+  "question": "Ankara Haziran 2026 net fatura farkı kaç TL?",
+  "answer": "Mayıs ayına göre net fatura farkı −600 TL (−%2,0).",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-057",
+  "question": "Ankara Haziran 2026 reaktif bedel farkı Mayıs ayına göre ne kadar?",
+  "answer": "Reaktif bedel 2.200 TL'den 0 TL'ye geldi; fark −2.200 TL.",
+  "targetScreen": "kayip",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-058",
+  "question": "Ankara Haziran 2026 diğer tutar farkı Mayıs ayına göre kaç TL?",
+  "answer": "Reaktif dışındaki tutar 27.900 TL'den 29.500 TL'ye geldi; fark +1.600 TL.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-059",
+  "question": "Ankara Temmuz 2026 toplam fatura tutarı ne kadar?",
+  "answer": "Ankara · Operasyon Kampüsü tesisinin Temmuz 2026 faturası 30.900 TL; bunun 4.100 TL'si reaktif bedel, 26.800 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-060",
+  "question": "Ankara Temmuz 2026 faturası Haziran ayına göre neden arttı?",
+  "answer": "Net fark +1.400 TL: reaktif bedel +4.100 TL, diğer tutar −2.700 TL değişti. Haziran 29.500 TL → Temmuz 30.900 TL.",
+  "targetScreen": "genel",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-061",
+  "question": "Ankara Temmuz 2026 net fatura farkı kaç TL?",
+  "answer": "Haziran ayına göre net fatura farkı +1.400 TL (+%4,7).",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-062",
+  "question": "Ankara Temmuz 2026 reaktif bedel farkı Haziran ayına göre ne kadar?",
+  "answer": "Reaktif bedel 0 TL'den 4.100 TL'ye geldi; fark +4.100 TL.",
+  "targetScreen": "kayip",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-063",
+  "question": "Ankara Temmuz 2026 diğer tutar farkı Haziran ayına göre kaç TL?",
+  "answer": "Reaktif dışındaki tutar 29.500 TL'den 26.800 TL'ye geldi; fark −2.700 TL.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-064",
+  "question": "Ankara Ağustos 2026 toplam fatura tutarı ne kadar?",
+  "answer": "Ankara · Operasyon Kampüsü tesisinin Ağustos 2026 faturası 40.170 TL; bunun 9.100 TL'si reaktif bedel, 31.070 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-065",
+  "question": "Ankara Ağustos 2026 faturası Temmuz ayına göre neden arttı?",
+  "answer": "Net fark +9.270 TL: reaktif bedel +5.000 TL, diğer tutar +4.270 TL değişti. Temmuz 30.900 TL → Ağustos 40.170 TL.",
+  "targetScreen": "genel",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-066",
+  "question": "Ankara Ağustos 2026 net fatura farkı kaç TL?",
+  "answer": "Temmuz ayına göre net fatura farkı +9.270 TL (+%30,0).",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-067",
+  "question": "Ankara Ağustos 2026 reaktif bedel farkı Temmuz ayına göre ne kadar?",
+  "answer": "Reaktif bedel 4.100 TL'den 9.100 TL'ye geldi; fark +5.000 TL.",
+  "targetScreen": "kayip",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-068",
+  "question": "Ankara Ağustos 2026 diğer tutar farkı Temmuz ayına göre kaç TL?",
+  "answer": "Reaktif dışındaki tutar 26.800 TL'den 31.070 TL'ye geldi; fark +4.270 TL.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-069",
+  "question": "Ankara Eylül 2026 toplam fatura tutarı ne kadar?",
+  "answer": "Ankara · Operasyon Kampüsü tesisinin Eylül 2026 faturası 24.960 TL; bunun 3.600 TL'si reaktif bedel, 21.360 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-070",
+  "question": "Ankara Eylül 2026 faturası Ağustos ayına göre neden azaldı?",
+  "answer": "Net fark −15.210 TL: reaktif bedel −5.500 TL, diğer tutar −9.710 TL değişti. Ağustos 40.170 TL → Eylül 24.960 TL.",
+  "targetScreen": "genel",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-071",
+  "question": "Ankara Eylül 2026 net fatura farkı kaç TL?",
+  "answer": "Ağustos ayına göre net fatura farkı −15.210 TL (−%37,9).",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-072",
+  "question": "Ankara Eylül 2026 reaktif bedel farkı Ağustos ayına göre ne kadar?",
+  "answer": "Reaktif bedel 9.100 TL'den 3.600 TL'ye geldi; fark −5.500 TL.",
+  "targetScreen": "kayip",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-073",
+  "question": "Ankara Eylül 2026 diğer tutar farkı Ağustos ayına göre kaç TL?",
+  "answer": "Reaktif dışındaki tutar 31.070 TL'den 21.360 TL'ye geldi; fark −9.710 TL.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-074",
+  "question": "Ankara Ekim 2026 toplam fatura tutarı ne kadar?",
+  "answer": "Ankara · Operasyon Kampüsü tesisinin Ekim 2026 faturası 30.850 TL; bunun 5.700 TL'si reaktif bedel, 25.150 TL'si diğer kalemlerdir.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-075",
+  "question": "Ankara Ekim 2026 faturası Eylül ayına göre neden arttı?",
+  "answer": "Net fark +5.890 TL: reaktif bedel +2.100 TL, diğer tutar +3.790 TL değişti. Eylül 24.960 TL → Ekim 30.850 TL.",
+  "targetScreen": "genel",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-076",
+  "question": "Ankara Ekim 2026 net fatura farkı kaç TL?",
+  "answer": "Eylül ayına göre net fatura farkı +5.890 TL (+%23,6).",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-077",
+  "question": "Ankara Ekim 2026 reaktif bedel farkı Eylül ayına göre ne kadar?",
+  "answer": "Reaktif bedel 3.600 TL'den 5.700 TL'ye geldi; fark +2.100 TL.",
+  "targetScreen": "kayip",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-078",
+  "question": "Ankara Ekim 2026 diğer tutar farkı Eylül ayına göre kaç TL?",
+  "answer": "Reaktif dışındaki tutar 21.360 TL'den 25.150 TL'ye geldi; fark +3.790 TL.",
+  "targetScreen": "bugun",
+  "category": "Fatura farkı"
+ },
+ {
+  "id": "QA-079",
+  "question": "Bursa Mayıs 2026 reaktif bedeli kaç TL?",
+  "answer": "Bursa Mayıs 2026 faturasında reaktif bedel 4.200 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-080",
+  "question": "Bursa Mayıs 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "4.200 TL reaktif bedel, 74.800 TL toplam faturanın %5,6'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-081",
+  "question": "Bursa Haziran 2026 reaktif bedeli kaç TL?",
+  "answer": "Bursa Haziran 2026 faturasında reaktif bedel 7.800 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-082",
+  "question": "Bursa Haziran 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "7.800 TL reaktif bedel, 79.400 TL toplam faturanın %9,8'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-083",
+  "question": "Bursa Temmuz 2026 reaktif bedeli kaç TL?",
+  "answer": "Bursa Temmuz 2026 faturasında reaktif bedel 14.300 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-084",
+  "question": "Bursa Temmuz 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "14.300 TL reaktif bedel, 95.600 TL toplam faturanın %15,0'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-085",
+  "question": "Bursa Ağustos 2026 reaktif bedeli kaç TL?",
+  "answer": "Bursa Ağustos 2026 faturasında reaktif bedel 29.800 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-086",
+  "question": "Bursa Ağustos 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "29.800 TL reaktif bedel, 104.500 TL toplam faturanın %28,5'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-087",
+  "question": "Bursa Ağustos 2026 reaktif bedel payı yüksek mi?",
+  "answer": "Pay %28,5; bu seviye yüksek (%20 üzeri) kabul edilir (yaklaşık sınıflama, resmî eşik değildir).",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-088",
+  "question": "Bursa Eylül 2026 reaktif bedeli kaç TL?",
+  "answer": "Bursa Eylül 2026 faturasında reaktif bedel 22.500 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-089",
+  "question": "Bursa Eylül 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "22.500 TL reaktif bedel, 95.300 TL toplam faturanın %23,6'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-090",
+  "question": "Bursa Eylül 2026 reaktif bedel payı yüksek mi?",
+  "answer": "Pay %23,6; bu seviye yüksek (%20 üzeri) kabul edilir (yaklaşık sınıflama, resmî eşik değildir).",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-091",
+  "question": "Bursa Ekim 2026 reaktif bedeli kaç TL?",
+  "answer": "Bursa Ekim 2026 faturasında reaktif bedel 19.600 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-092",
+  "question": "Bursa Ekim 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "19.600 TL reaktif bedel, 90.100 TL toplam faturanın %21,8'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-093",
+  "question": "Bursa Ekim 2026 reaktif bedel payı yüksek mi?",
+  "answer": "Pay %21,8; bu seviye yüksek (%20 üzeri) kabul edilir (yaklaşık sınıflama, resmî eşik değildir).",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-094",
+  "question": "Bursa tesisinde reaktif bedeli en yüksek ay hangisi?",
+  "answer": "Ağustos 2026: 29.800 TL (fatura payı %28,5).",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-095",
+  "question": "Bursa tesisinde Mayıs–Ekim 2026 toplam reaktif bedel kaç TL?",
+  "answer": "Altı aylık toplam reaktif bedel 98.200 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-096",
+  "question": "Bursa tesisinde ortalama reaktif bedel payı yüzde kaç?",
+  "answer": "Altı aylık aylık payların ortalaması %17,4.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-097",
+  "question": "İzmir Mayıs 2026 reaktif bedeli kaç TL?",
+  "answer": "İzmir Mayıs 2026 faturasında reaktif bedel 0 TL. Bu ay reaktif bedel görünmüyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-098",
+  "question": "İzmir Mayıs 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "0 TL reaktif bedel, 31.800 TL toplam faturanın %0,0'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-099",
+  "question": "İzmir Haziran 2026 reaktif bedeli kaç TL?",
+  "answer": "İzmir Haziran 2026 faturasında reaktif bedel 2.800 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-100",
+  "question": "İzmir Haziran 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "2.800 TL reaktif bedel, 34.600 TL toplam faturanın %8,1'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-101",
+  "question": "İzmir Temmuz 2026 reaktif bedeli kaç TL?",
+  "answer": "İzmir Temmuz 2026 faturasında reaktif bedel 5.500 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-102",
+  "question": "İzmir Temmuz 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "5.500 TL reaktif bedel, 37.100 TL toplam faturanın %14,8'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-103",
+  "question": "İzmir Ağustos 2026 reaktif bedeli kaç TL?",
+  "answer": "İzmir Ağustos 2026 faturasında reaktif bedel 4.200 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-104",
+  "question": "İzmir Ağustos 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "4.200 TL reaktif bedel, 38.800 TL toplam faturanın %10,8'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-105",
+  "question": "İzmir Ağustos 2026 reaktif bedel payı yüksek mi?",
+  "answer": "Pay %10,8; bu seviye orta (%10–20) kabul edilir (yaklaşık sınıflama, resmî eşik değildir).",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-106",
+  "question": "İzmir Eylül 2026 reaktif bedeli kaç TL?",
+  "answer": "İzmir Eylül 2026 faturasında reaktif bedel 10.500 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-107",
+  "question": "İzmir Eylül 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "10.500 TL reaktif bedel, 49.000 TL toplam faturanın %21,4'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-108",
+  "question": "İzmir Eylül 2026 reaktif bedel payı yüksek mi?",
+  "answer": "Pay %21,4; bu seviye yüksek (%20 üzeri) kabul edilir (yaklaşık sınıflama, resmî eşik değildir).",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-109",
+  "question": "İzmir Ekim 2026 reaktif bedeli kaç TL?",
+  "answer": "İzmir Ekim 2026 faturasında reaktif bedel 6.200 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-110",
+  "question": "İzmir Ekim 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "6.200 TL reaktif bedel, 42.250 TL toplam faturanın %14,7'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-111",
+  "question": "İzmir Ekim 2026 reaktif bedel payı yüksek mi?",
+  "answer": "Pay %14,7; bu seviye orta (%10–20) kabul edilir (yaklaşık sınıflama, resmî eşik değildir).",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-112",
+  "question": "İzmir tesisinde reaktif bedeli en yüksek ay hangisi?",
+  "answer": "Eylül 2026: 10.500 TL (fatura payı %21,4).",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-113",
+  "question": "İzmir tesisinde Mayıs–Ekim 2026 toplam reaktif bedel kaç TL?",
+  "answer": "Altı aylık toplam reaktif bedel 29.200 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-114",
+  "question": "İzmir tesisinde ortalama reaktif bedel payı yüzde kaç?",
+  "answer": "Altı aylık aylık payların ortalaması %11,6.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-115",
+  "question": "Ankara Mayıs 2026 reaktif bedeli kaç TL?",
+  "answer": "Ankara Mayıs 2026 faturasında reaktif bedel 2.200 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-116",
+  "question": "Ankara Mayıs 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "2.200 TL reaktif bedel, 30.100 TL toplam faturanın %7,3'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-117",
+  "question": "Ankara Haziran 2026 reaktif bedeli kaç TL?",
+  "answer": "Ankara Haziran 2026 faturasında reaktif bedel 0 TL. Bu ay reaktif bedel görünmüyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-118",
+  "question": "Ankara Haziran 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "0 TL reaktif bedel, 29.500 TL toplam faturanın %0,0'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-119",
+  "question": "Ankara Temmuz 2026 reaktif bedeli kaç TL?",
+  "answer": "Ankara Temmuz 2026 faturasında reaktif bedel 4.100 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-120",
+  "question": "Ankara Temmuz 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "4.100 TL reaktif bedel, 30.900 TL toplam faturanın %13,3'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-121",
+  "question": "Ankara Ağustos 2026 reaktif bedeli kaç TL?",
+  "answer": "Ankara Ağustos 2026 faturasında reaktif bedel 9.100 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-122",
+  "question": "Ankara Ağustos 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "9.100 TL reaktif bedel, 40.170 TL toplam faturanın %22,7'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-123",
+  "question": "Ankara Ağustos 2026 reaktif bedel payı yüksek mi?",
+  "answer": "Pay %22,7; bu seviye yüksek (%20 üzeri) kabul edilir (yaklaşık sınıflama, resmî eşik değildir).",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-124",
+  "question": "Ankara Eylül 2026 reaktif bedeli kaç TL?",
+  "answer": "Ankara Eylül 2026 faturasında reaktif bedel 3.600 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-125",
+  "question": "Ankara Eylül 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "3.600 TL reaktif bedel, 24.960 TL toplam faturanın %14,4'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-126",
+  "question": "Ankara Eylül 2026 reaktif bedel payı yüksek mi?",
+  "answer": "Pay %14,4; bu seviye orta (%10–20) kabul edilir (yaklaşık sınıflama, resmî eşik değildir).",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-127",
+  "question": "Ankara Ekim 2026 reaktif bedeli kaç TL?",
+  "answer": "Ankara Ekim 2026 faturasında reaktif bedel 5.700 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-128",
+  "question": "Ankara Ekim 2026 reaktif bedel faturanın yüzde kaçı?",
+  "answer": "5.700 TL reaktif bedel, 30.850 TL toplam faturanın %18,5'ine denk geliyor.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-129",
+  "question": "Ankara Ekim 2026 reaktif bedel payı yüksek mi?",
+  "answer": "Pay %18,5; bu seviye orta (%10–20) kabul edilir (yaklaşık sınıflama, resmî eşik değildir).",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-130",
+  "question": "Ankara tesisinde reaktif bedeli en yüksek ay hangisi?",
+  "answer": "Ağustos 2026: 9.100 TL (fatura payı %22,7).",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-131",
+  "question": "Ankara tesisinde Mayıs–Ekim 2026 toplam reaktif bedel kaç TL?",
+  "answer": "Altı aylık toplam reaktif bedel 24.700 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-132",
+  "question": "Ankara tesisinde ortalama reaktif bedel payı yüzde kaç?",
+  "answer": "Altı aylık aylık payların ortalaması %12,7.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-133",
+  "question": "Mayıs 2026 tüm tesislerde toplam reaktif bedel kaç TL?",
+  "answer": "Üç tesisin Mayıs 2026 reaktif bedeli toplam 6.400 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-134",
+  "question": "Mayıs 2026 şirket genelinde reaktif bedel payı yüzde kaç?",
+  "answer": "Toplam 6.400 TL reaktif bedel, 136.700 TL şirket faturasının %4,7'i.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-135",
+  "question": "Haziran 2026 tüm tesislerde toplam reaktif bedel kaç TL?",
+  "answer": "Üç tesisin Haziran 2026 reaktif bedeli toplam 10.600 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-136",
+  "question": "Haziran 2026 şirket genelinde reaktif bedel payı yüzde kaç?",
+  "answer": "Toplam 10.600 TL reaktif bedel, 143.500 TL şirket faturasının %7,4'i.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-137",
+  "question": "Temmuz 2026 tüm tesislerde toplam reaktif bedel kaç TL?",
+  "answer": "Üç tesisin Temmuz 2026 reaktif bedeli toplam 23.900 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-138",
+  "question": "Temmuz 2026 şirket genelinde reaktif bedel payı yüzde kaç?",
+  "answer": "Toplam 23.900 TL reaktif bedel, 163.600 TL şirket faturasının %14,6'i.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-139",
+  "question": "Ağustos 2026 tüm tesislerde toplam reaktif bedel kaç TL?",
+  "answer": "Üç tesisin Ağustos 2026 reaktif bedeli toplam 43.100 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-140",
+  "question": "Ağustos 2026 şirket genelinde reaktif bedel payı yüzde kaç?",
+  "answer": "Toplam 43.100 TL reaktif bedel, 183.470 TL şirket faturasının %23,5'i.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-141",
+  "question": "Eylül 2026 tüm tesislerde toplam reaktif bedel kaç TL?",
+  "answer": "Üç tesisin Eylül 2026 reaktif bedeli toplam 36.600 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-142",
+  "question": "Eylül 2026 şirket genelinde reaktif bedel payı yüzde kaç?",
+  "answer": "Toplam 36.600 TL reaktif bedel, 169.260 TL şirket faturasının %21,6'i.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-143",
+  "question": "Ekim 2026 tüm tesislerde toplam reaktif bedel kaç TL?",
+  "answer": "Üç tesisin Ekim 2026 reaktif bedeli toplam 31.500 TL.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-144",
+  "question": "Ekim 2026 şirket genelinde reaktif bedel payı yüzde kaç?",
+  "answer": "Toplam 31.500 TL reaktif bedel, 163.200 TL şirket faturasının %19,3'i.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-145",
+  "question": "Bursa Mayıs 2026 toplam tüketim kaç kWh?",
+  "answer": "Mayıs 2026 döneminde 18.200 kWh tüketim, 30 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-146",
+  "question": "Bursa Mayıs 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "18.200 kWh / 30 gün = günlük yaklaşık 607 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-147",
+  "question": "Bursa Mayıs 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 4,11 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-148",
+  "question": "Bursa Haziran 2026 toplam tüketim kaç kWh?",
+  "answer": "Haziran 2026 döneminde 19.000 kWh tüketim, 30 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-149",
+  "question": "Bursa Haziran 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "19.000 kWh / 30 gün = günlük yaklaşık 633 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-150",
+  "question": "Bursa Haziran 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 4,18 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-151",
+  "question": "Bursa Temmuz 2026 toplam tüketim kaç kWh?",
+  "answer": "Temmuz 2026 döneminde 22.400 kWh tüketim, 31 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-152",
+  "question": "Bursa Temmuz 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "22.400 kWh / 31 gün = günlük yaklaşık 723 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-153",
+  "question": "Bursa Temmuz 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 4,27 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-154",
+  "question": "Bursa Ağustos 2026 toplam tüketim kaç kWh?",
+  "answer": "Ağustos 2026 döneminde 23.250 kWh tüketim, 31 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-155",
+  "question": "Bursa Ağustos 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "23.250 kWh / 31 gün = günlük yaklaşık 750 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-156",
+  "question": "Bursa Ağustos 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 4,49 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-157",
+  "question": "Bursa Eylül 2026 toplam tüketim kaç kWh?",
+  "answer": "Eylül 2026 döneminde 21.900 kWh tüketim, 30 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-158",
+  "question": "Bursa Eylül 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "21.900 kWh / 30 gün = günlük yaklaşık 730 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-159",
+  "question": "Bursa Eylül 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 4,35 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-160",
+  "question": "Bursa Ekim 2026 toplam tüketim kaç kWh?",
+  "answer": "Ekim 2026 döneminde 21.100 kWh tüketim, 31 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-161",
+  "question": "Bursa Ekim 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "21.100 kWh / 31 gün = günlük yaklaşık 681 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-162",
+  "question": "Bursa Ekim 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 4,27 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-163",
+  "question": "Bursa tesisinde tüketimi en yüksek ay hangisi?",
+  "answer": "Ağustos 2026: 23.250 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-164",
+  "question": "Bursa tesisinde tüketimi en düşük ay hangisi?",
+  "answer": "Mayıs 2026: 18.200 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-165",
+  "question": "Bursa tesisinde son altı ayda tüketim nasıl değişti?",
+  "answer": "Mayıs 18.200 kWh → Ekim 21.100 kWh (+%15,9); zirve Ağustos 2026 (23.250 kWh).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-166",
+  "question": "İzmir Mayıs 2026 toplam tüketim kaç kWh?",
+  "answer": "Mayıs 2026 döneminde 8.500 kWh tüketim, 31 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-167",
+  "question": "İzmir Mayıs 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "8.500 kWh / 31 gün = günlük yaklaşık 274 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-168",
+  "question": "İzmir Mayıs 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 3,74 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-169",
+  "question": "İzmir Haziran 2026 toplam tüketim kaç kWh?",
+  "answer": "Haziran 2026 döneminde 9.200 kWh tüketim, 30 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-170",
+  "question": "İzmir Haziran 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "9.200 kWh / 30 gün = günlük yaklaşık 307 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-171",
+  "question": "İzmir Haziran 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 3,76 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-172",
+  "question": "İzmir Temmuz 2026 toplam tüketim kaç kWh?",
+  "answer": "Temmuz 2026 döneminde 10.000 kWh tüketim, 31 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-173",
+  "question": "İzmir Temmuz 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "10.000 kWh / 31 gün = günlük yaklaşık 323 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-174",
+  "question": "İzmir Temmuz 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 3,71 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-175",
+  "question": "İzmir Ağustos 2026 toplam tüketim kaç kWh?",
+  "answer": "Ağustos 2026 döneminde 10.500 kWh tüketim, 30 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-176",
+  "question": "İzmir Ağustos 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "10.500 kWh / 30 gün = günlük yaklaşık 350 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-177",
+  "question": "İzmir Ağustos 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 3,70 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-178",
+  "question": "İzmir Eylül 2026 toplam tüketim kaç kWh?",
+  "answer": "Eylül 2026 döneminde 10.500 kWh tüketim, 30 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-179",
+  "question": "İzmir Eylül 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "10.500 kWh / 30 gün = günlük yaklaşık 350 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-180",
+  "question": "İzmir Eylül 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 4,67 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-181",
+  "question": "İzmir Ekim 2026 toplam tüketim kaç kWh?",
+  "answer": "Ekim 2026 döneminde 9.800 kWh tüketim, 31 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-182",
+  "question": "İzmir Ekim 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "9.800 kWh / 31 gün = günlük yaklaşık 316 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-183",
+  "question": "İzmir Ekim 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 4,31 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-184",
+  "question": "İzmir tesisinde tüketimi en yüksek ay hangisi?",
+  "answer": "Ağustos 2026: 10.500 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-185",
+  "question": "İzmir tesisinde tüketimi en düşük ay hangisi?",
+  "answer": "Mayıs 2026: 8.500 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-186",
+  "question": "İzmir tesisinde son altı ayda tüketim nasıl değişti?",
+  "answer": "Mayıs 8.500 kWh → Ekim 9.800 kWh (+%15,3); zirve Ağustos 2026 (10.500 kWh).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-187",
+  "question": "Ankara Mayıs 2026 toplam tüketim kaç kWh?",
+  "answer": "Mayıs 2026 döneminde 7.750 kWh tüketim, 31 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-188",
+  "question": "Ankara Mayıs 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "7.750 kWh / 31 gün = günlük yaklaşık 250 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-189",
+  "question": "Ankara Mayıs 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 3,88 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-190",
+  "question": "Ankara Haziran 2026 toplam tüketim kaç kWh?",
+  "answer": "Haziran 2026 döneminde 7.500 kWh tüketim, 30 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-191",
+  "question": "Ankara Haziran 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "7.500 kWh / 30 gün = günlük yaklaşık 250 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-192",
+  "question": "Ankara Haziran 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 3,93 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-193",
+  "question": "Ankara Temmuz 2026 toplam tüketim kaç kWh?",
+  "answer": "Temmuz 2026 döneminde 7.800 kWh tüketim, 30 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-194",
+  "question": "Ankara Temmuz 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "7.800 kWh / 30 gün = günlük yaklaşık 260 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-195",
+  "question": "Ankara Temmuz 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 3,96 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-196",
+  "question": "Ankara Ağustos 2026 toplam tüketim kaç kWh?",
+  "answer": "Ağustos 2026 döneminde 10.140 kWh tüketim, 39 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-197",
+  "question": "Ankara Ağustos 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "10.140 kWh / 39 gün = günlük yaklaşık 260 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-198",
+  "question": "Ankara Ağustos 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 3,96 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-199",
+  "question": "Ankara Eylül 2026 toplam tüketim kaç kWh?",
+  "answer": "Eylül 2026 döneminde 6.240 kWh tüketim, 24 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-200",
+  "question": "Ankara Eylül 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "6.240 kWh / 24 gün = günlük yaklaşık 260 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-201",
+  "question": "Ankara Eylül 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 4,00 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-202",
+  "question": "Ankara Ekim 2026 toplam tüketim kaç kWh?",
+  "answer": "Ekim 2026 döneminde 7.750 kWh tüketim, 31 günlük okuma.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-203",
+  "question": "Ankara Ekim 2026 günlük ortalama tüketim kaç kWh?",
+  "answer": "7.750 kWh / 31 gün = günlük yaklaşık 250 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-204",
+  "question": "Ankara Ekim 2026 birim maliyet kaç TL/kWh?",
+  "answer": "Toplam fatura / toplam kWh = 3,98 TL/kWh (resmî tarife fiyatı değildir).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-205",
+  "question": "Ankara tesisinde tüketimi en yüksek ay hangisi?",
+  "answer": "Ağustos 2026: 10.140 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-206",
+  "question": "Ankara tesisinde tüketimi en düşük ay hangisi?",
+  "answer": "Eylül 2026: 6.240 kWh.",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-207",
+  "question": "Ankara tesisinde son altı ayda tüketim nasıl değişti?",
+  "answer": "Mayıs 7.750 kWh → Ekim 7.750 kWh (%0,0); zirve Ağustos 2026 (10.140 kWh).",
+  "targetScreen": "analiz",
+  "category": "Tüketim"
+ },
+ {
+  "id": "QA-208",
+  "question": "Mayıs 2026 hangi tesisin fatura tutarı en yüksek?",
+  "answer": "Bursa 74.800 TL ile en yüksek; ardından İzmir (31.800 TL) ve Ankara (30.100 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-209",
+  "question": "Mayıs 2026 hangi tesisin birim maliyeti (TL/kWh) en yüksek?",
+  "answer": "Bursa 4,11 TL/kWh ile en yüksek; en düşük İzmir (3,74 TL/kWh).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-210",
+  "question": "Mayıs 2026 hangi tesisin reaktif bedeli en yüksek?",
+  "answer": "Bursa 4.200 TL ile en yüksek reaktif bedele sahip.",
+  "targetScreen": "kayip",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-211",
+  "question": "Mayıs 2026 hangi tesis en çok elektrik tüketti?",
+  "answer": "Bursa 18.200 kWh ile en yüksek tüketimde.",
+  "targetScreen": "analiz",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-212",
+  "question": "Mayıs 2026 şirketin toplam elektrik faturası ne kadar?",
+  "answer": "Üç tesis toplam 136.700 TL.",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-213",
+  "question": "Mayıs 2026 şirketin toplam tüketimi kaç kWh?",
+  "answer": "Üç tesis toplam 34.450 kWh tüketti.",
+  "targetScreen": "analiz",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-214",
+  "question": "Mayıs 2026 Bursa mı İzmir mı daha pahalı?",
+  "answer": "Bursa daha yüksek: 74.800 TL; İzmir 31.800 TL (fark 43.000 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-215",
+  "question": "Mayıs 2026 Bursa mı Ankara mı daha pahalı?",
+  "answer": "Bursa daha yüksek: 74.800 TL; Ankara 30.100 TL (fark 44.700 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-216",
+  "question": "Mayıs 2026 İzmir mı Ankara mı daha pahalı?",
+  "answer": "İzmir daha yüksek: 31.800 TL; Ankara 30.100 TL (fark 1.700 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-217",
+  "question": "Haziran 2026 hangi tesisin fatura tutarı en yüksek?",
+  "answer": "Bursa 79.400 TL ile en yüksek; ardından İzmir (34.600 TL) ve Ankara (29.500 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-218",
+  "question": "Haziran 2026 hangi tesisin birim maliyeti (TL/kWh) en yüksek?",
+  "answer": "Bursa 4,18 TL/kWh ile en yüksek; en düşük İzmir (3,76 TL/kWh).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-219",
+  "question": "Haziran 2026 hangi tesisin reaktif bedeli en yüksek?",
+  "answer": "Bursa 7.800 TL ile en yüksek reaktif bedele sahip.",
+  "targetScreen": "kayip",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-220",
+  "question": "Haziran 2026 hangi tesis en çok elektrik tüketti?",
+  "answer": "Bursa 19.000 kWh ile en yüksek tüketimde.",
+  "targetScreen": "analiz",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-221",
+  "question": "Haziran 2026 şirketin toplam elektrik faturası ne kadar?",
+  "answer": "Üç tesis toplam 143.500 TL.",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-222",
+  "question": "Haziran 2026 şirketin toplam tüketimi kaç kWh?",
+  "answer": "Üç tesis toplam 35.700 kWh tüketti.",
+  "targetScreen": "analiz",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-223",
+  "question": "Haziran 2026 Bursa mı İzmir mı daha pahalı?",
+  "answer": "Bursa daha yüksek: 79.400 TL; İzmir 34.600 TL (fark 44.800 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-224",
+  "question": "Haziran 2026 Bursa mı Ankara mı daha pahalı?",
+  "answer": "Bursa daha yüksek: 79.400 TL; Ankara 29.500 TL (fark 49.900 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-225",
+  "question": "Haziran 2026 İzmir mı Ankara mı daha pahalı?",
+  "answer": "İzmir daha yüksek: 34.600 TL; Ankara 29.500 TL (fark 5.100 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-226",
+  "question": "Temmuz 2026 hangi tesisin fatura tutarı en yüksek?",
+  "answer": "Bursa 95.600 TL ile en yüksek; ardından İzmir (37.100 TL) ve Ankara (30.900 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-227",
+  "question": "Temmuz 2026 hangi tesisin birim maliyeti (TL/kWh) en yüksek?",
+  "answer": "Bursa 4,27 TL/kWh ile en yüksek; en düşük İzmir (3,71 TL/kWh).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-228",
+  "question": "Temmuz 2026 hangi tesisin reaktif bedeli en yüksek?",
+  "answer": "Bursa 14.300 TL ile en yüksek reaktif bedele sahip.",
+  "targetScreen": "kayip",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-229",
+  "question": "Temmuz 2026 hangi tesis en çok elektrik tüketti?",
+  "answer": "Bursa 22.400 kWh ile en yüksek tüketimde.",
+  "targetScreen": "analiz",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-230",
+  "question": "Temmuz 2026 şirketin toplam elektrik faturası ne kadar?",
+  "answer": "Üç tesis toplam 163.600 TL.",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-231",
+  "question": "Temmuz 2026 şirketin toplam tüketimi kaç kWh?",
+  "answer": "Üç tesis toplam 40.200 kWh tüketti.",
+  "targetScreen": "analiz",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-232",
+  "question": "Temmuz 2026 Bursa mı İzmir mı daha pahalı?",
+  "answer": "Bursa daha yüksek: 95.600 TL; İzmir 37.100 TL (fark 58.500 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-233",
+  "question": "Temmuz 2026 Bursa mı Ankara mı daha pahalı?",
+  "answer": "Bursa daha yüksek: 95.600 TL; Ankara 30.900 TL (fark 64.700 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-234",
+  "question": "Temmuz 2026 İzmir mı Ankara mı daha pahalı?",
+  "answer": "İzmir daha yüksek: 37.100 TL; Ankara 30.900 TL (fark 6.200 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-235",
+  "question": "Ağustos 2026 hangi tesisin fatura tutarı en yüksek?",
+  "answer": "Bursa 104.500 TL ile en yüksek; ardından Ankara (40.170 TL) ve İzmir (38.800 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-236",
+  "question": "Ağustos 2026 hangi tesisin birim maliyeti (TL/kWh) en yüksek?",
+  "answer": "Bursa 4,49 TL/kWh ile en yüksek; en düşük İzmir (3,70 TL/kWh).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-237",
+  "question": "Ağustos 2026 hangi tesisin reaktif bedeli en yüksek?",
+  "answer": "Bursa 29.800 TL ile en yüksek reaktif bedele sahip.",
+  "targetScreen": "kayip",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-238",
+  "question": "Ağustos 2026 hangi tesis en çok elektrik tüketti?",
+  "answer": "Bursa 23.250 kWh ile en yüksek tüketimde.",
+  "targetScreen": "analiz",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-239",
+  "question": "Ağustos 2026 şirketin toplam elektrik faturası ne kadar?",
+  "answer": "Üç tesis toplam 183.470 TL.",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-240",
+  "question": "Ağustos 2026 şirketin toplam tüketimi kaç kWh?",
+  "answer": "Üç tesis toplam 43.890 kWh tüketti.",
+  "targetScreen": "analiz",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-241",
+  "question": "Ağustos 2026 Bursa mı İzmir mı daha pahalı?",
+  "answer": "Bursa daha yüksek: 104.500 TL; İzmir 38.800 TL (fark 65.700 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-242",
+  "question": "Ağustos 2026 Bursa mı Ankara mı daha pahalı?",
+  "answer": "Bursa daha yüksek: 104.500 TL; Ankara 40.170 TL (fark 64.330 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-243",
+  "question": "Ağustos 2026 İzmir mı Ankara mı daha pahalı?",
+  "answer": "Ankara daha yüksek: 40.170 TL; İzmir 38.800 TL (fark 1.370 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-244",
+  "question": "Eylül 2026 hangi tesisin fatura tutarı en yüksek?",
+  "answer": "Bursa 95.300 TL ile en yüksek; ardından İzmir (49.000 TL) ve Ankara (24.960 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-245",
+  "question": "Eylül 2026 hangi tesisin birim maliyeti (TL/kWh) en yüksek?",
+  "answer": "İzmir 4,67 TL/kWh ile en yüksek; en düşük Ankara (4,00 TL/kWh).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-246",
+  "question": "Eylül 2026 hangi tesisin reaktif bedeli en yüksek?",
+  "answer": "Bursa 22.500 TL ile en yüksek reaktif bedele sahip.",
+  "targetScreen": "kayip",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-247",
+  "question": "Eylül 2026 hangi tesis en çok elektrik tüketti?",
+  "answer": "Bursa 21.900 kWh ile en yüksek tüketimde.",
+  "targetScreen": "analiz",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-248",
+  "question": "Eylül 2026 şirketin toplam elektrik faturası ne kadar?",
+  "answer": "Üç tesis toplam 169.260 TL.",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-249",
+  "question": "Eylül 2026 şirketin toplam tüketimi kaç kWh?",
+  "answer": "Üç tesis toplam 38.640 kWh tüketti.",
+  "targetScreen": "analiz",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-250",
+  "question": "Eylül 2026 Bursa mı İzmir mı daha pahalı?",
+  "answer": "Bursa daha yüksek: 95.300 TL; İzmir 49.000 TL (fark 46.300 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-251",
+  "question": "Eylül 2026 Bursa mı Ankara mı daha pahalı?",
+  "answer": "Bursa daha yüksek: 95.300 TL; Ankara 24.960 TL (fark 70.340 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-252",
+  "question": "Eylül 2026 İzmir mı Ankara mı daha pahalı?",
+  "answer": "İzmir daha yüksek: 49.000 TL; Ankara 24.960 TL (fark 24.040 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-253",
+  "question": "Ekim 2026 hangi tesisin fatura tutarı en yüksek?",
+  "answer": "Bursa 90.100 TL ile en yüksek; ardından İzmir (42.250 TL) ve Ankara (30.850 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-254",
+  "question": "Ekim 2026 hangi tesisin birim maliyeti (TL/kWh) en yüksek?",
+  "answer": "İzmir 4,31 TL/kWh ile en yüksek; en düşük Ankara (3,98 TL/kWh).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-255",
+  "question": "Ekim 2026 hangi tesisin reaktif bedeli en yüksek?",
+  "answer": "Bursa 19.600 TL ile en yüksek reaktif bedele sahip.",
+  "targetScreen": "kayip",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-256",
+  "question": "Ekim 2026 hangi tesis en çok elektrik tüketti?",
+  "answer": "Bursa 21.100 kWh ile en yüksek tüketimde.",
+  "targetScreen": "analiz",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-257",
+  "question": "Ekim 2026 şirketin toplam elektrik faturası ne kadar?",
+  "answer": "Üç tesis toplam 163.200 TL.",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-258",
+  "question": "Ekim 2026 şirketin toplam tüketimi kaç kWh?",
+  "answer": "Üç tesis toplam 38.650 kWh tüketti.",
+  "targetScreen": "analiz",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-259",
+  "question": "Ekim 2026 Bursa mı İzmir mı daha pahalı?",
+  "answer": "Bursa daha yüksek: 90.100 TL; İzmir 42.250 TL (fark 47.850 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-260",
+  "question": "Ekim 2026 Bursa mı Ankara mı daha pahalı?",
+  "answer": "Bursa daha yüksek: 90.100 TL; Ankara 30.850 TL (fark 59.250 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-261",
+  "question": "Ekim 2026 İzmir mı Ankara mı daha pahalı?",
+  "answer": "İzmir daha yüksek: 42.250 TL; Ankara 30.850 TL (fark 11.400 TL).",
+  "targetScreen": "bugun",
+  "category": "Tesis karşılaştırma"
+ },
+ {
+  "id": "QA-262",
+  "question": "G-01 görevi nedir ve kime atanmış?",
+  "answer": "G-01: «Kompanzasyon panosunu incele» (Bursa, Ağustos 2026). Sorumlu: Reaktif Bedel Ajanı. Durum: açık.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-263",
+  "question": "G-01 görevinin durumu nedir?",
+  "answer": "G-01 şu an açık durumunda (Reaktif Bedel Ajanı).",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-264",
+  "question": "G-02 görevi nedir ve kime atanmış?",
+  "answer": "G-02: «Reaktif bedel düşüşünü kontrol et» (Bursa, Eylül 2026). Sorumlu: Enerji yöneticisi. Durum: işlemde.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-265",
+  "question": "G-02 görevinin durumu nedir?",
+  "answer": "G-02 şu an işlemde durumunda (Enerji yöneticisi).",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-266",
+  "question": "G-03 görevi nedir ve kime atanmış?",
+  "answer": "G-03: «Reaktif bedelin 19.600 TL’ye düştüğünü doğrula» (Bursa, Ekim 2026). Sorumlu: Enerji yöneticisi. Durum: tamamlandı.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-267",
+  "question": "G-03 görevinin durumu nedir?",
+  "answer": "G-03 şu an tamamlandı durumunda (Enerji yöneticisi).",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-268",
+  "question": "G-04 görevi nedir ve kime atanmış?",
+  "answer": "G-04: «Birim maliyet artışının kalemlerini kontrol et» (İzmir, Eylül 2026). Sorumlu: Fatura Maliyet Ajanı. Durum: açık.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-269",
+  "question": "G-04 görevinin durumu nedir?",
+  "answer": "G-04 şu an açık durumunda (Fatura Maliyet Ajanı).",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-270",
+  "question": "G-05 görevi nedir ve kime atanmış?",
+  "answer": "G-05: «Yaz tüketim artışında soğutma çalışma süresini kontrol et» (İzmir, Ağustos 2026). Sorumlu: Tesis operasyonu. Durum: tamamlandı.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-271",
+  "question": "G-05 görevinin durumu nedir?",
+  "answer": "G-05 şu an tamamlandı durumunda (Tesis operasyonu).",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-272",
+  "question": "G-06 görevi nedir ve kime atanmış?",
+  "answer": "G-06: «Ekim birim maliyetini Eylül ile kıyasla» (İzmir, Ekim 2026). Sorumlu: Enerji analisti. Durum: işlemde.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-273",
+  "question": "G-06 görevinin durumu nedir?",
+  "answer": "G-06 şu an işlemde durumunda (Enerji analisti).",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-274",
+  "question": "G-07 görevi nedir ve kime atanmış?",
+  "answer": "G-07: «39 günlük okuma tarih aralığını kontrol et» (Ankara, Ağustos 2026). Sorumlu: Sayaç ve Tüketim Ajanı. Durum: tamamlandı.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-275",
+  "question": "G-07 görevinin durumu nedir?",
+  "answer": "G-07 şu an tamamlandı durumunda (Sayaç ve Tüketim Ajanı).",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-276",
+  "question": "G-08 görevi nedir ve kime atanmış?",
+  "answer": "G-08: «24 günlük okuma süresini teyit et» (Ankara, Eylül 2026). Sorumlu: Sayaç operasyonu. Durum: işlemde.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-277",
+  "question": "G-08 görevinin durumu nedir?",
+  "answer": "G-08 şu an işlemde durumunda (Sayaç operasyonu).",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-278",
+  "question": "G-09 görevi nedir ve kime atanmış?",
+  "answer": "G-09: «Sonraki okuma takvimini eşleştir» (Ankara, Ekim 2026). Sorumlu: Tesis operasyonu. Durum: açık.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-279",
+  "question": "G-09 görevinin durumu nedir?",
+  "answer": "G-09 şu an açık durumunda (Tesis operasyonu).",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-280",
+  "question": "Bursa tesisinde kaç görev var?",
+  "answer": "3 görev: 1 açık, 1 işlemde, 1 tamamlandı.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-281",
+  "question": "Bursa tesisinde hangi görevleri önce ele almalıyım?",
+  "answer": "Açık/işlemde görevler: G-01 Kompanzasyon panosunu incele (açık); G-02 Reaktif bedel düşüşünü kontrol et (işlemde). Önce açık olanlardan başlayın.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-282",
+  "question": "Bursa tesisinde tamamlanan görevler hangileri?",
+  "answer": "G-03 Reaktif bedelin 19.600 TL’ye düştüğünü doğrula tamamlandı.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-283",
+  "question": "İzmir tesisinde kaç görev var?",
+  "answer": "3 görev: 1 açık, 1 işlemde, 1 tamamlandı.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-284",
+  "question": "İzmir tesisinde hangi görevleri önce ele almalıyım?",
+  "answer": "Açık/işlemde görevler: G-04 Birim maliyet artışının kalemlerini kontrol et (açık); G-06 Ekim birim maliyetini Eylül ile kıyasla (işlemde). Önce açık olanlardan başlayın.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-285",
+  "question": "İzmir tesisinde tamamlanan görevler hangileri?",
+  "answer": "G-05 Yaz tüketim artışında soğutma çalışma süresini kontrol et tamamlandı.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-286",
+  "question": "Ankara tesisinde kaç görev var?",
+  "answer": "3 görev: 1 açık, 1 işlemde, 1 tamamlandı.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-287",
+  "question": "Ankara tesisinde hangi görevleri önce ele almalıyım?",
+  "answer": "Açık/işlemde görevler: G-08 24 günlük okuma süresini teyit et (işlemde); G-09 Sonraki okuma takvimini eşleştir (açık). Önce açık olanlardan başlayın.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-288",
+  "question": "Ankara tesisinde tamamlanan görevler hangileri?",
+  "answer": "G-07 39 günlük okuma tarih aralığını kontrol et tamamlandı.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-289",
+  "question": "Demo verisinde açık durumunda kaç görev var?",
+  "answer": "3 görev: G-01, G-04, G-09.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-290",
+  "question": "Demo verisinde işlemde durumunda kaç görev var?",
+  "answer": "3 görev: G-02, G-06, G-08.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-291",
+  "question": "Demo verisinde tamamlandı durumunda kaç görev var?",
+  "answer": "3 görev: G-03, G-05, G-07.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-292",
+  "question": "Toplam kaç görev var ve durumları nedir?",
+  "answer": "Başlangıçta 9 görev var: 3 açık, 3 işlemde, 3 tamamlandı.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-293",
+  "question": "Hangi görevleri önce ele almalıyım?",
+  "answer": "Önce açık görevler: G-01 Kompanzasyon panosunu incele (Bursa, reaktif bedel en yüksek), G-04 birim maliyet artışı (İzmir), G-09 okuma takvimi (Ankara).",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-294",
+  "question": "R-01 raporu ne anlatıyor?",
+  "answer": "R-01 «Ağustos reaktif bedel incelemesi» (Kayıp Kaynakları), Bursa Ağustos 2026; oluşturulma 2026-09-03.",
+  "targetScreen": "raporlar",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-295",
+  "question": "Bursa Ağustos 2026 için hangi rapor hazırlanmış?",
+  "answer": "Kayıp Kaynakları şablonuyla «Ağustos reaktif bedel incelemesi» raporu (R-01) kayıtlı.",
+  "targetScreen": "raporlar",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-296",
+  "question": "R-02 raporu ne anlatıyor?",
+  "answer": "R-02 «Reaktif bedel düşüşü» (Yönetici Özeti), Bursa Ekim 2026; oluşturulma 2026-11-03.",
+  "targetScreen": "raporlar",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-297",
+  "question": "Bursa Ekim 2026 için hangi rapor hazırlanmış?",
+  "answer": "Yönetici Özeti şablonuyla «Reaktif bedel düşüşü» raporu (R-02) kayıtlı.",
+  "targetScreen": "raporlar",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-298",
+  "question": "R-03 raporu ne anlatıyor?",
+  "answer": "R-03 «Eylül birim maliyet kontrolü» (Teknik Kontrol), İzmir Eylül 2026; oluşturulma 2026-10-04.",
+  "targetScreen": "raporlar",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-299",
+  "question": "İzmir Eylül 2026 için hangi rapor hazırlanmış?",
+  "answer": "Teknik Kontrol şablonuyla «Eylül birim maliyet kontrolü» raporu (R-03) kayıtlı.",
+  "targetScreen": "raporlar",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-300",
+  "question": "R-04 raporu ne anlatıyor?",
+  "answer": "R-04 «Ekim fatura özeti» (Yönetici Özeti), İzmir Ekim 2026; oluşturulma 2026-11-04.",
+  "targetScreen": "raporlar",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-301",
+  "question": "İzmir Ekim 2026 için hangi rapor hazırlanmış?",
+  "answer": "Yönetici Özeti şablonuyla «Ekim fatura özeti» raporu (R-04) kayıtlı.",
+  "targetScreen": "raporlar",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-302",
+  "question": "R-05 raporu ne anlatıyor?",
+  "answer": "R-05 «Uzayan okuma dönemi» (Teknik Kontrol), Ankara Ağustos 2026; oluşturulma 2026-09-04.",
+  "targetScreen": "raporlar",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-303",
+  "question": "Ankara Ağustos 2026 için hangi rapor hazırlanmış?",
+  "answer": "Teknik Kontrol şablonuyla «Uzayan okuma dönemi» raporu (R-05) kayıtlı.",
+  "targetScreen": "raporlar",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-304",
+  "question": "R-06 raporu ne anlatıyor?",
+  "answer": "R-06 «Kısa okuma dönemi kontrolü» (Kayıp Kaynakları), Ankara Eylül 2026; oluşturulma 2026-10-05.",
+  "targetScreen": "raporlar",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-305",
+  "question": "Ankara Eylül 2026 için hangi rapor hazırlanmış?",
+  "answer": "Kayıp Kaynakları şablonuyla «Kısa okuma dönemi kontrolü» raporu (R-06) kayıtlı.",
+  "targetScreen": "raporlar",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-306",
+  "question": "Hangi rapor şablonları var?",
+  "answer": "Üç şablon: Yönetici Özeti, Teknik Kontrol ve Kayıp Kaynakları. Her biri özet veya detaylı hazırlanabilir.",
+  "targetScreen": "raporlar",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-307",
+  "question": "Başlangıçta kaç örnek rapor var?",
+  "answer": "6 örnek rapor var (R-01…R-06).",
+  "targetScreen": "raporlar",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-308",
+  "question": "Bursa tesisinde hangi örnek raporlar var?",
+  "answer": "R-01 Ağustos reaktif bedel incelemesi, R-02 Reaktif bedel düşüşü.",
+  "targetScreen": "raporlar",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-309",
+  "question": "İzmir tesisinde hangi örnek raporlar var?",
+  "answer": "R-03 Eylül birim maliyet kontrolü, R-04 Ekim fatura özeti.",
+  "targetScreen": "raporlar",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-310",
+  "question": "Ankara tesisinde hangi örnek raporlar var?",
+  "answer": "R-05 Uzayan okuma dönemi, R-06 Kısa okuma dönemi kontrolü.",
+  "targetScreen": "raporlar",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-311",
+  "question": "Sabah Enerji Kontrolü nedir?",
+  "answer": "Yönetici Ajanı'nın dört uzman ajanın (Reaktif Bedel, Fatura Maliyet, Sayaç ve Tüketim, Fatura Veri Kalitesi) sonucunu toplayıp öncelikli aksiyonu önerdiği oturum. 09.00 TSİ oturumu uygulamada elle başlatılır.",
+  "targetScreen": "bugun",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-312",
+  "question": "Hangi uzman ajanlar var?",
+  "answer": "Reaktif Bedel, Fatura Maliyet, Sayaç ve Tüketim, Fatura Veri Kalitesi. Yerel kurallarla çalışırlar.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-313",
+  "question": "Bursa Ağustos 2026 için ne yapılmalı?",
+  "answer": "29.800 TL reaktif bedel (%28,5 pay) var; G-01 ile kompanzasyon panosu incelenmeli, R-01 raporuna bakılmalı.",
+  "targetScreen": "kayip",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-314",
+  "question": "Ankara okuma dönemleri için hangi görevler var?",
+  "answer": "G-07 (39 günlük okuma, tamamlandı), G-08 (24 günlük okuma, işlemde), G-09 (okuma takvimi, açık).",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-315",
+  "question": "İzmir Eylül birim maliyeti için görev var mı?",
+  "answer": "G-04 birim maliyet artışı (açık) ve G-06 Ekim birim maliyetinin Eylül ile kıyası (işlemde) var.",
+  "targetScreen": "gorevler",
+  "category": "Görev ve rapor"
+ },
+ {
+  "id": "QA-316",
+  "question": "Bursa Mayıs 2026 okuma süresi kaç gün?",
+  "answer": "30 gün (standart okuma dönemi). Günlük tüketim 607 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-317",
+  "question": "Bursa Haziran 2026 okuma süresi kaç gün?",
+  "answer": "30 gün (standart okuma dönemi). Günlük tüketim 633 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-318",
+  "question": "Bursa Temmuz 2026 okuma süresi kaç gün?",
+  "answer": "31 gün (standart okuma dönemi). Günlük tüketim 723 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-319",
+  "question": "Bursa Ağustos 2026 okuma süresi kaç gün?",
+  "answer": "31 gün (standart okuma dönemi). Günlük tüketim 750 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-320",
+  "question": "Bursa Eylül 2026 okuma süresi kaç gün?",
+  "answer": "30 gün (standart okuma dönemi). Günlük tüketim 730 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-321",
+  "question": "Bursa Ekim 2026 okuma süresi kaç gün?",
+  "answer": "31 gün (standart okuma dönemi). Günlük tüketim 681 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-322",
+  "question": "İzmir Mayıs 2026 okuma süresi kaç gün?",
+  "answer": "31 gün (standart okuma dönemi). Günlük tüketim 274 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-323",
+  "question": "İzmir Haziran 2026 okuma süresi kaç gün?",
+  "answer": "30 gün (standart okuma dönemi). Günlük tüketim 307 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-324",
+  "question": "İzmir Temmuz 2026 okuma süresi kaç gün?",
+  "answer": "31 gün (standart okuma dönemi). Günlük tüketim 323 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-325",
+  "question": "İzmir Ağustos 2026 okuma süresi kaç gün?",
+  "answer": "30 gün (standart okuma dönemi). Günlük tüketim 350 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-326",
+  "question": "İzmir Eylül 2026 okuma süresi kaç gün?",
+  "answer": "30 gün (standart okuma dönemi). Günlük tüketim 350 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-327",
+  "question": "İzmir Ekim 2026 okuma süresi kaç gün?",
+  "answer": "31 gün (standart okuma dönemi). Günlük tüketim 316 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-328",
+  "question": "Ankara Mayıs 2026 okuma süresi kaç gün?",
+  "answer": "31 gün (standart okuma dönemi). Günlük tüketim 250 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-329",
+  "question": "Ankara Haziran 2026 okuma süresi kaç gün?",
+  "answer": "30 gün (standart okuma dönemi). Günlük tüketim 250 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-330",
+  "question": "Ankara Temmuz 2026 okuma süresi kaç gün?",
+  "answer": "30 gün (standart okuma dönemi). Günlük tüketim 260 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-331",
+  "question": "Ankara Ağustos 2026 okuma süresi kaç gün?",
+  "answer": "39 gün (standart dışı okuma dönemi). Günlük tüketim 260 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-332",
+  "question": "Ankara Eylül 2026 okuma süresi kaç gün?",
+  "answer": "24 gün (standart dışı okuma dönemi). Günlük tüketim 260 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-333",
+  "question": "Ankara Ekim 2026 okuma süresi kaç gün?",
+  "answer": "31 gün (standart okuma dönemi). Günlük tüketim 250 kWh.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-334",
+  "question": "Ankara Ağustos 2026 neden 39 günlük okuma var?",
+  "answer": "Uzayan okuma toplam tüketimi 10.140 kWh'e çıkarmıştır; günlük tüketim yaklaşık 260 kWh'dir. G-07 görevi bunu inceler.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-335",
+  "question": "Ankara Eylül 2026 neden 24 günlük okuma var?",
+  "answer": "Kısa okuma toplam tüketimi 6.240 kWh'e düşürür; günlük 260 kWh sabit kalır. G-08 görevi teyit eder.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-336",
+  "question": "Uzun okuma dönemi faturayı nasıl etkiler?",
+  "answer": "Gün sayısı arttıkça toplam kWh ve tutar artar; karşılaştırma için günlük ortalama kWh esas alınmalıdır.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-337",
+  "question": "Kısa okuma dönemi faturayı nasıl etkiler?",
+  "answer": "Toplam kWh ve tutar düşer; bu gerçek tasarruf olmayabilir, günlük tüketime bakın.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-338",
+  "question": "Eksik ay nasıl tespit edilir?",
+  "answer": "Dönemler arasında takvim ayı boşluğu varsa uygulama eksik ayı işaretler (ör. Haziran yoksa Mayıs–Temmuz arası boşluk).",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-339",
+  "question": "Yinelenen dönem nedir?",
+  "answer": "Aynı tesis için aynı ay iki kez girilmişse yinelenen dönemdir; yeni kayıt eskisini günceller.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-340",
+  "question": "Geçersiz CSV satırı nedir?",
+  "answer": "Dönem okunamayan, sayısı geçersiz veya reaktif bedeli toplam tutardan büyük satırlardır; içe aktarmada işaretlenir.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-341",
+  "question": "CSV dosyasının başlığı nasıl olmalı?",
+  "answer": "Dönem;Okuma Süresi (gün);Toplam Tüketim (kWh);Toplam Fatura (TL);Reaktif Bedel (TL) — noktalı virgülle ayrılır.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-342",
+  "question": "CSV'de dönem hangi biçimde girilir?",
+  "answer": "2026-05 gibi yıl-ay veya Mayıs 2026 gibi ay adı biçimi kullanılabilir.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-343",
+  "question": "Reaktif bedel toplam faturadan büyük olabilir mi?",
+  "answer": "Hayır; örnek CSV'deki 31.000 TL reaktif / 29.000 TL toplam satırı geçersiz sayılır.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-344",
+  "question": "Belirsiz dönem içeren CSV satırı ne olur?",
+  "answer": "«Belirsiz» gibi çözümlenemeyen dönemli satır geçersiz olarak işaretlenir ve alınmaz.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-345",
+  "question": "Aynı ayın iki farklı yazımı yinelenen sayılır mı?",
+  "answer": "Evet, 2026-07 ve Temmuz 2026 aynı dönemdir ve yinelenen olarak işaretlenir.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-346",
+  "question": "Fatura verisi eksikse asistan ne yapar?",
+  "answer": "Rakam uydurmaz; hangi tesis ve ayın faturasına ihtiyaç olduğunu söyler ve fatura ekleme ekranına yönlendirir.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-347",
+  "question": "Önceki ay faturası yoksa fark hesaplanır mı?",
+  "answer": "Hayır; aylık fark için bir önceki takvim ayının faturası gerekir.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-348",
+  "question": "Veri kalitesi ajanı ne kontrol eder?",
+  "answer": "Eksik aylar, yinelenen dönemler, geçersiz satırlar ve olağan dışı okuma sürelerini kontrol eder.",
+  "targetScreen": "gorevler",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-349",
+  "question": "Demo veri kaç fatura içerir?",
+  "answer": "18 sentetik fatura: 3 tesis × Mayıs–Ekim 2026.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-350",
+  "question": "Demo veriyi nasıl gizlerim?",
+  "answer": "Ayarlar'dan örnek verileri kapatabilirsiniz; kendi faturalarınız korunur.",
+  "targetScreen": "analiz",
+  "category": "Veri kalitesi"
+ },
+ {
+  "id": "QA-351",
+  "question": "Reaktif enerji nedir?",
+  "answer": "Motor, trafo gibi manyetik alan kuran yüklerin şebekeden çektiği ve işe dönüşmeyen enerji bileşenidir; aktif enerjiyle birlikte akım çeker.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-352",
+  "question": "Aktif enerji nedir?",
+  "answer": "Isı, hareket, ışık gibi işe dönüşen ve kWh olarak ölçülen enerjidir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-353",
+  "question": "Reaktif bedel nedir?",
+  "answer": "Reaktif enerji tüketimi belirlenen sınırları aştığında faturaya yansıyan ek bedeldir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-354",
+  "question": "Endüktif reaktif enerji nedir?",
+  "answer": "Motor, trafo ve balast gibi bobinli yüklerin çektiği reaktif enerjidir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-355",
+  "question": "Kapasitif reaktif enerji nedir?",
+  "answer": "Kondansatör ve aşırı kompanzasyonun şebekeye verdiği reaktif enerjidir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-356",
+  "question": "Güç faktörü (cos φ) nedir?",
+  "answer": "Aktif gücün görünür güce oranıdır; 1'e yaklaştıkça reaktif çekiş azalır.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-357",
+  "question": "İyi bir güç faktörü kaç olmalı?",
+  "answer": "Genelde 0,95 ve üzeri hedeflenir; düşük değerler reaktif bedel riskini artırır.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-358",
+  "question": "Kompanzasyon nedir?",
+  "answer": "Kondansatör grupları ile reaktif enerjiyi yerinde karşılayıp şebekeden çekilen reaktifi azaltma işlemidir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-359",
+  "question": "Kompanzasyon panosu ne işe yarar?",
+  "answer": "Reaktif yüke göre kondansatör gruplarını devreye alıp çıkararak güç faktörünü hedefte tutar.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-360",
+  "question": "Reaktif röle nedir?",
+  "answer": "Güç faktörünü ölçüp kondansatör kademelerini otomatik devreye alan kontrol cihazıdır.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-361",
+  "question": "Kondansatör grubu arızalanırsa ne olur?",
+  "answer": "Reaktif enerji çekişi artar, güç faktörü düşer ve reaktif bedel yükselebilir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-362",
+  "question": "Reaktif bedel neden aniden artar?",
+  "answer": "Kondansatör arızası, röle ayarı, yük artışı veya aşırı kompanzasyon gibi nedenlerle artabilir; kesin neden saha ölçümüyle bulunur.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-363",
+  "question": "Aşırı kompanzasyon nedir?",
+  "answer": "Gereğinden fazla kondansatör devrede kalması; kapasitif reaktif çekişe ve bedele yol açabilir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-364",
+  "question": "Reaktif bedel nasıl düşürülür?",
+  "answer": "Kompanzasyon panosu bakımı, kondansatör yenileme ve röle ayarı ile düşürülür; önce sayaç kayıtları incelenmelidir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-365",
+  "question": "Reaktif bedeli engellemek için hangi bakım yapılır?",
+  "answer": "Periyodik pano bakımı, kondansatör kapasite ölçümü, kontaktör ve sigorta kontrolü.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-366",
+  "question": "Reaktif bedel hangi tesislerde görülür?",
+  "answer": "Motor, kompresör, soğutma ve dokuma gibi endüktif yükü yüksek tesislerde sık görülür.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-367",
+  "question": "Reaktif oran nedir?",
+  "answer": "Reaktif enerjinin aktif enerjiye oranıdır; sınırı aşan kısım bedellendirilir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-368",
+  "question": "Endüktif oran sınırı nedir?",
+  "answer": "Mevzuatta aktif enerjinin belirli bir yüzdesi (genelde %20) endüktif sınır olarak uygulanır; güncel sınırı dağıtım şirketinizden teyit edin.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-369",
+  "question": "Kapasitif oran sınırı nedir?",
+  "answer": "Aktif enerjinin belirli bir yüzdesi (genelde %15) kapasitif sınırdır; güncel değeri dağıtım şirketinden teyit edin.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-370",
+  "question": "Reaktif enerji sayacı nasıl okunur?",
+  "answer": "Sayaçtaki endüktif ve kapasitif reaktif endeksler ayrı okunur; dönem farkı tüketimi verir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-371",
+  "question": "Reaktif bedel fatura kalemlerinde nerede görünür?",
+  "answer": "Genellikle reaktif enerji bedeli satırı olarak ayrı yazılır; VoltShield bunu tek tutar olarak alır.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-372",
+  "question": "Reaktif bedel KDV'li mi girilir?",
+  "answer": "Faturadaki reaktif bedel satırını, toplam fatura ile aynı kapsamda (KDV dahil/hariç) girmeniz tutarlılık için önemlidir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-373",
+  "question": "Reaktif bedel payı nasıl hesaplanır?",
+  "answer": "Reaktif bedel / toplam fatura tutarı × 100.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-374",
+  "question": "Reaktif bedel payı yüzde kaç olursa dikkat etmeliyim?",
+  "answer": "VoltShield'de %20 üzeri yüksek, %10–20 orta kabul edilir; resmî eşik değildir, izleme amaçlıdır.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-375",
+  "question": "Reaktif bedel her ay görünür mü?",
+  "answer": "Hayır; sınırlar aşılmazsa 0 TL olabilir (ör. İzmir Mayıs 2026).",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-376",
+  "question": "Reaktif bedel tasarruf potansiyeli midir?",
+  "answer": "Evet, düzeltilebilir bir kayıp kalemidir; ancak tasarruf garantisi verilemez.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-377",
+  "question": "Kompanzasyon yatırımı kaç ayda kendini öder?",
+  "answer": "Reaktif bedel tutarına ve pano maliyetine bağlıdır; yüksek reaktif bedelli tesislerde genelde kısa sürede geri dönüş beklenir, teklifle teyit edin.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-378",
+  "question": "Trafo boşta çalışırsa reaktif bedel oluşur mu?",
+  "answer": "Evet, boşta çalışan trafo reaktif çeker; yük az olsa da reaktif sınırı aşılabilir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-379",
+  "question": "Frekans konvertörü reaktif etkiler mi?",
+  "answer": "Konvertörler genelde güç faktörünü iyileştirir ancak harmonik üretebilir; kondansatör seçimi harmonik filtreli olmalıdır.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-380",
+  "question": "Harmonik nedir?",
+  "answer": "Şebeke frekansının katlarında oluşan bozulmadır; kondansatörlere zarar verip kompanzasyonu etkileyebilir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-381",
+  "question": "Detüneli kondansatör nedir?",
+  "answer": "Harmoniklerin yüksek olduğu tesislerde rezonansı önleyen reaktörlü kondansatör grubudur.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-382",
+  "question": "Kompanzasyon panosu ne sıklıkla bakıma alınmalı?",
+  "answer": "En az yılda bir; sıcak ve tozlu ortamlarda daha sık kontrol önerilir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-383",
+  "question": "Kondansatör ömrü ne kadardır?",
+  "answer": "Ortam ve yüke bağlı olarak yaklaşık 5–10 yıl; kapasite kaybı ölçümle izlenmelidir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-384",
+  "question": "Sabit kompanzasyon nedir?",
+  "answer": "Tek bir kondansatör grubunun sürekli devrede olduğu yöntemdir; yük değişkense yetersiz kalır.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-385",
+  "question": "Otomatik kompanzasyon nedir?",
+  "answer": "Reaktif röle ile kademelerin yüke göre otomatik devreye girdiği sistemdir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-386",
+  "question": "Dinamik kompanzasyon nedir?",
+  "answer": "Hızlı değişen yüklerde tristör anahtarlamalı, çok hızlı tepki veren kompanzasyon türüdür.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-387",
+  "question": "Reaktif bedel itirazı yapılabilir mi?",
+  "answer": "Sayaç ve hesaplama hatasından şüpheleniyorsanız dağıtım şirketine kayıtlarla itiraz edilebilir; önce kendi sayaç kayıtlarınızı doğrulayın.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-388",
+  "question": "Reaktif bedel tarife değişimiyle ilgili mi?",
+  "answer": "Bedel birim fiyatları tarifeyle değişir; ancak miktar kompanzasyon kalitesine bağlıdır.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-389",
+  "question": "Güç faktörünü nasıl ölçerim?",
+  "answer": "Şebeke analizörü veya sayacın reaktif/aktif endeks oranından hesaplanır.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-390",
+  "question": "Reaktif bedel sorumlusu kim olmalı?",
+  "answer": "Elektrik bakım ekibi ve enerji yöneticisi; VoltShield'de görev olarak atanabilir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-391",
+  "question": "Reaktif bedel için görev nasıl açılır?",
+  "answer": "Kayıp Kaynakları'nda bulgudan «Görev oluştur» ile veya Görevler ekranından manuel açılır.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-392",
+  "question": "Reaktif bedel için rapor nasıl hazırlanır?",
+  "answer": "Kayıp Kaynakları'ndan veya Raporlar'dan Kayıp Kaynakları ya da Teknik Kontrol şablonu seçilir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-393",
+  "question": "Reaktif bedel azaldı, nasıl doğrularım?",
+  "answer": "Sonraki 2–3 fatura dönemini aynı günlük tüketimle karşılaştırın; Analiz & Trendler'de reaktif bedel tüm aylar görünür.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-394",
+  "question": "Reaktif bedel tek başına faturayı yükseltir mi?",
+  "answer": "Evet; Bursa Ağustos 2026'da reaktif bedel faturanın %28,5'ini oluşturmuştur.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-395",
+  "question": "Güneş enerjisi santrali reaktif bedeli etkiler mi?",
+  "answer": "GES aktif enerji üretir; reaktif ihtiyaç şebekeden sürerse bedel devam eder. İnvertör ayarları ayrıca incelenmelidir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-396",
+  "question": "Jeneratör reaktif bedeli etkiler mi?",
+  "answer": "Jeneratör devredeyken şebeke reaktifi çekilmez; geçişte kompanzasyon uyumu kontrol edilmelidir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-397",
+  "question": "Kompanzasyon kademe sayısı yeterli mi nasıl anlaşılır?",
+  "answer": "Yük değişirken güç faktörü hedefin altına düşüyorsa kademe sayısı veya güçleri yetersiz olabilir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-398",
+  "question": "Reaktif röle ayarı neden önemlidir?",
+  "answer": "Hedef cos φ ve gecikme ayarları yanlışsa kondansatörler geç devreye girer veya salınım yapar.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-399",
+  "question": "Kontaktör arızası reaktif bedeli artırır mı?",
+  "answer": "Evet; yapışan veya çekmeyen kontaktör kondansatör grubunu devre dışı bırakabilir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-400",
+  "question": "Kondansatör sigortası atarsa ne olur?",
+  "answer": "İlgili grup devre dışı kalır, reaktif çekiş artar; pano bakımında sigortalar kontrol edilmelidir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-401",
+  "question": "Reaktif bedel hangi saatte oluşur?",
+  "answer": "Genellikle aylık toplam endekslerden hesaplanır; saatlik izleme için şebeke analizörü gerekir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-402",
+  "question": "Reaktif bedel yaz aylarında neden artar?",
+  "answer": "Soğutma ve klima yükleri artınca endüktif yük büyür; kompanzasyon yetersizse bedel yükselir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-403",
+  "question": "Reaktif bedel düşük tesiste izleme gerekir mi?",
+  "answer": "Evet, rutin pano gözlemi ve aylık fatura takibi sürdürülmelidir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-404",
+  "question": "Reaktif enerji kayıp mıdır?",
+  "answer": "Doğrudan iş yapmaz ve hatlarda ek akım/kayıp yaratır; bu yüzden azaltılması hedeflenir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-405",
+  "question": "Reaktif akım kablo ısınmasına yol açar mı?",
+  "answer": "Evet, ek akım hat kayıplarını ve ısınmayı artırır.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-406",
+  "question": "Trafo kapasitesi reaktiften etkilenir mi?",
+  "answer": "Reaktif akım trafoyu yükler; iyi kompanzasyon trafo kapasitesini serbest bırakır.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-407",
+  "question": "Dağıtım şirketi reaktif sınırı ne zaman uygular?",
+  "answer": "Sayaç okuma dönemi sonunda endüktif/kapasitif oranlar kontrol edilip sınırı aşan kısım faturalanır.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-408",
+  "question": "Reaktif bedel hangi birimle ölçülür?",
+  "answer": "kVArh (kilovolt-amper reaktif saat) ile ölçülür; faturada TL olarak görünür.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-409",
+  "question": "kVAr nedir?",
+  "answer": "Reaktif gücün birimidir; kondansatör grubu gücü kVAr ile ifade edilir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-410",
+  "question": "Kondansatör gücü nasıl seçilir?",
+  "answer": "Aktif güç, mevcut ve hedef cos φ'den hesaplanır; harmonik durumu da dikkate alınmalıdır.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-411",
+  "question": "Reaktif bedelin tek nedeni kompanzasyon mudur?",
+  "answer": "Hayır; sayaç, okuma, yük profili ve faturalama hataları da etkili olabilir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-412",
+  "question": "Reaktif bedel için sayaç kayıtlarında ne aranır?",
+  "answer": "Endüktif/kapasitif endeksler, dönem başlangıç-bitişi ve oran sınırı aşımı kontrol edilir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-413",
+  "question": "Reaktif bedel olan ay ile olmayan ayı nasıl karşılaştırırım?",
+  "answer": "Analiz & Trendler'de reaktif bedel metriğini seçip ardışık ay karşılaştırmasına bakın.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-414",
+  "question": "Kapasitif bedel neden çıkar?",
+  "answer": "Düşük yükte kondansatörlerin fazla kalması veya hızlı çıkmaması nedeniyle oluşur.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-415",
+  "question": "Hafta sonu yük düşünce reaktif bedel artar mı?",
+  "answer": "Kondansatörler devrede kalırsa kapasitif çekiş artabilir; röle kademe çıkışı kontrol edilmelidir.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-416",
+  "question": "Reaktif bedel için kısa vadeli ilk adım nedir?",
+  "answer": "Fatura dönemindeki sayaç kayıtlarını ve kompanzasyon panosunun çalışma durumunu kontrol etmek.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-417",
+  "question": "Kompanzasyon panosunu kim bakıma alır?",
+  "answer": "Yetkili elektrik bakım ekibi veya pano üreticisinin servisi.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-418",
+  "question": "Reaktif bedel verisini uygulamaya nasıl girerim?",
+  "answer": "Fatura ekle formundaki «Reaktif Bedel (TL)» alanına faturadaki tutarı yazın veya CSV'de son sütun olarak girin.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-419",
+  "question": "Elektrik faturasında hangi kalemler bulunur?",
+  "answer": "Aktif enerji bedeli, dağıtım bedeli, reaktif bedel (varsa), vergi/fonlar ve KDV gibi kalemler bulunur.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-420",
+  "question": "Toplam fatura tutarı neleri kapsar?",
+  "answer": "Faturadaki ödenecek toplam tutar; VoltShield'de reaktif bedel bu tutarın içinde sayılır.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-421",
+  "question": "kWh nedir?",
+  "answer": "Kilowatt-saat; elektrik enerjisi tüketim birimidir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-422",
+  "question": "TL/kWh nasıl hesaplanır?",
+  "answer": "Toplam fatura tutarı / toplam kWh. VoltShield'deki değer resmî tarife fiyatı değil, ortalama fatura maliyetidir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-423",
+  "question": "Birim maliyet neden aylar arasında değişir?",
+  "answer": "Reaktif bedel, tarife/vergi değişimi ve sabit kalemlerin tüketime oranı birim maliyeti oynatır.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-424",
+  "question": "Birim maliyet artışında önce neye bakmalıyım?",
+  "answer": "Reaktif bedel etkisini ayırın, sonra fatura üzerindeki aktif enerji, dağıtım ve vergi kalemlerini karşılaştırın.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-425",
+  "question": "Günlük ortalama tüketim neden önemli?",
+  "answer": "Okuma süreleri 24–39 gün arasında değişebildiği için dönemleri adil karşılaştırmanın yoludur.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-426",
+  "question": "Okuma süresi nedir?",
+  "answer": "Sayacın iki okuma tarihi arasındaki gün sayısıdır; faturanın kapsadığı süreyi gösterir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-427",
+  "question": "Faturam tüketim düşmesine rağmen neden arttı?",
+  "answer": "Reaktif bedel artışı, tarife değişimi veya uzayan okuma dönemi sebep olabilir; Kayıp Kaynakları ekranı kırılımı gösterir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-428",
+  "question": "Okuma süresini normalize etmek ne demek?",
+  "answer": "Toplam kWh ve tutarı gün sayısına bölerek dönemleri günlük bazda kıyaslamak.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-429",
+  "question": "Aylık fatura farkı nasıl hesaplanır?",
+  "answer": "Seçili ay faturası − önceki takvim ayı faturası; reaktif ve diğer tutar farklarına ayrılır.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-430",
+  "question": "Diğer tutar farkı ne demek?",
+  "answer": "Net fark eksi reaktif bedel farkıdır; yani reaktif dışındaki kalemlerin değişimi.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-431",
+  "question": "Net fatura farkı nedir?",
+  "answer": "Toplam fatura tutarının bir önceki aya göre değişimidir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-432",
+  "question": "Ardışık ay karşılaştırması nedir?",
+  "answer": "Her ayın hemen önceki takvim ayıyla kıyaslanmasıdır; Ayarlar'dan yıllık kıyas seçilebilir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-433",
+  "question": "Yıllık karşılaştırma nedir?",
+  "answer": "Bir ayın geçen yıl aynı ayla kıyaslanmasıdır (yoy); geçen yıl verisi gerekir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-434",
+  "question": "Elektrik tarifesi nasıl seçilir?",
+  "answer": "Tüketim profiline göre tek zamanlı veya çok zamanlı tarifeler değerlendirilir; resmî bilgi için dağıtım şirketine danışın.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-435",
+  "question": "Çok zamanlı tarife nedir?",
+  "answer": "Gündüz, puant ve gece saatlerine farklı fiyat uygulanan tarifedir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-436",
+  "question": "Puant saati nedir?",
+  "answer": "Elektrik talebinin ve birim fiyatın en yüksek olduğu saat dilimidir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-437",
+  "question": "Elektrik maliyetini düşürmenin yolları nelerdir?",
+  "answer": "Reaktif bedeli sıfırlamak, yükü gece saatlerine kaydırmak, verimli motor ve aydınlatma, tarife optimizasyonu.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-438",
+  "question": "Yük kaydırma nedir?",
+  "answer": "Esnek tüketimi pahalı saatlerden ucuz saatlere taşımaktır.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-439",
+  "question": "Verimli motor kullanmak maliyeti düşürür mü?",
+  "answer": "Evet, IE3/IE4 motorlar aynı işi daha az kWh ile yapar.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-440",
+  "question": "LED aydınlatma ne kadar tasarruf sağlar?",
+  "answer": "Geleneksel armatürlere göre genelde %50–70 daha az enerji harcar.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-441",
+  "question": "Sıcak ve soğuk zincir depolarda tüketim neden yüksektir?",
+  "answer": "Kompresör ve soğutma sistemleri sürekli çalıştığı için baz yük yüksektir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-442",
+  "question": "Tüketim trendi neden önemli?",
+  "answer": "Mevsimsel değişim ve anormal sıçramaları erken yakalamayı sağlar.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-443",
+  "question": "Fatura tutarı tek başına yeterli bir gösterge mi?",
+  "answer": "Hayır; kWh, gün sayısı ve reaktif bedel birlikte okunmalıdır.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-444",
+  "question": "Fatura bedeli neden her yıl artar?",
+  "answer": "Birim fiyat, dağıtım ve vergi güncellemeleri etkili olur; VoltShield resmî tarife analizi yapmaz.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-445",
+  "question": "KDV faturada nasıl yer alır?",
+  "answer": "Toplam tutara dahil veya ayrı satırdır; veri girişinde aynı kapsamı kullanın.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-446",
+  "question": "Elektrik tüketim vergisi nedir?",
+  "answer": "Faturada ayrı satır olarak yer alan vergi/fon kalemleridir; tutar tarifeye göre değişir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-447",
+  "question": "Sabit bağlantı gücü bedeli nedir?",
+  "answer": "Sözleşme gücüne bağlı olarak tüketimden bağımsız alınan bedeldir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-448",
+  "question": "Sözleşme gücü aşımı nedir?",
+  "answer": "Çekilen gücün sözleşme gücünü aşması durumunda uygulanan ek bedel.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-449",
+  "question": "Demand (talep) bedeli nedir?",
+  "answer": "Belirli tarifelerde en yüksek talep gücüne göre alınan bedeldir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-450",
+  "question": "Faturayı doğrulamak için neye bakmalıyım?",
+  "answer": "Endeksleri, okuma tarihlerini, birim fiyatları ve reaktif sınır aşımlarını kontrol edin.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-451",
+  "question": "Fatura hatası şüphesinde ne yapılır?",
+  "answer": "Dağıtım/tedarik şirketine itiraz ve düzeltme talebi yapılır; sayaç kayıtları eklenmelidir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-452",
+  "question": "Aylık maliyet bütçesi nasıl yapılır?",
+  "answer": "Geçen aylar birim maliyeti ve günlük kWh ortalaması ile projeksiyon yapılabilir; VoltShield bu verileri gösterir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-453",
+  "question": "Tesisler arası maliyet kıyası neden yapılır?",
+  "answer": "Hangi tesisin birim maliyetinin ve reaktif payının yüksek olduğunu bulup aksiyonu önceliklendirmek için.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-454",
+  "question": "Birim maliyeti en düşük tesis en verimli midir?",
+  "answer": "Zorunlu değil; sektör, yük ve tarife farkları vardır. Yorum yaparken bağlamı dikkate alın.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-455",
+  "question": "Toplam tüketim ile günlük tüketim arasındaki fark nedir?",
+  "answer": "Toplam tüketim dönemin tamamı, günlük tüketim dönemin gün sayısına bölünmüş halidir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-456",
+  "question": "Faturalar neden 30 günden farklı olur?",
+  "answer": "Sayaç okuma tarihleri değiştiği için; bu durum toplam tutarı yanıltabilir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-457",
+  "question": "Tüketimi yıl bazında nasıl izlerim?",
+  "answer": "Her ay faturayı girerek Analiz & Trendler'de tüm ayları görebilirsiniz.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-458",
+  "question": "Enerji verimliliği için ilk adım nedir?",
+  "answer": "Ölçmek: aylık kWh, günlük tüketim ve reaktif bedeli düzenli izlemek.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-459",
+  "question": "Peak tüketim ayını nasıl bulurum?",
+  "answer": "Analiz & Trendler'de toplam tüketim metriğinde en yüksek aya bakın.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-460",
+  "question": "Sezonsallık nedir?",
+  "answer": "Tüketimin mevsime göre tekrarlayan değişimidir; yaz soğutma yükü gibi.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-461",
+  "question": "Enerji kimlik belgesi nedir?",
+  "answer": "Yapıların enerji performansını gösteren belgedir; VoltShield'in kapsamı dışındadır.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-462",
+  "question": "Sayaç okuma hatası nasıl anlaşılır?",
+  "answer": "Günlük tüketimde açıklanamayan sıçrama veya düşüş ve olağan dışı okuma süresi uyarı işaretidir.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-463",
+  "question": "VoltShield resmî tarife analizi yapar mı?",
+  "answer": "Hayır; fatura verilerinden hesaplanan göstergeler sunar, tasarruf garantisi vermez.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-464",
+  "question": "VoltShield nedir?",
+  "answer": "Tesislerin elektrik faturalarını karşılaştıran, reaktif bedeli görünür kılan ve bulguları göreve/rapora dönüştüren bir uygulamadır.",
+  "targetScreen": "genel",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-465",
+  "question": "Genel Bakış ekranında ne var?",
+  "answer": "Tüketim trendi, reaktif bedel payı, aylık fatura farkı ve görev durumu dört grafikle özetlenir; son rapor altta görünür.",
+  "targetScreen": "genel",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-466",
+  "question": "Detayları gör bağlantısı ne yapar?",
+  "answer": "Kartın ilgili ekranına gider (ör. tüketim kartı Analiz & Trendler'e).",
+  "targetScreen": "genel",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-467",
+  "question": "Enerji Panosu ne gösterir?",
+  "answer": "Dört KPI, aylık fark, fatura geçmişi ve tesis karşılaştırmasını tek sayfada gösterir.",
+  "targetScreen": "bugun",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-468",
+  "question": "Analiz & Trendler ekranı ne işe yarar?",
+  "answer": "Fatura tutarı, tüketim, günlük tüketim ve reaktif bedeli tüm aylar ve ardışık ay karşılaştırmasıyla inceler.",
+  "targetScreen": "analiz",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-469",
+  "question": "Kayıp Kaynakları ekranı ne yapar?",
+  "answer": "Reaktif bedel grafiği, fatura dağılımı ve bulgu ayrıntılarını gösterir; bulgudan görev veya rapor açılır.",
+  "targetScreen": "kayip",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-470",
+  "question": "Görevler ekranında neler yapılır?",
+  "answer": "Görev oluşturma, kişiye veya ajana atama, devir, dört adımlı yol haritası, not ve işlem geçmişi.",
+  "targetScreen": "gorevler",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-471",
+  "question": "Raporlar ekranında neler yapılır?",
+  "answer": "Yönetici Özeti, Teknik Kontrol ve Kayıp Kaynakları şablonlarıyla rapor hazırlanır, düzenlenir, kaydedilir ve yazdırılır.",
+  "targetScreen": "raporlar",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-472",
+  "question": "Fatura nasıl eklenir?",
+  "answer": "Fatura ekle düğmesiyle dönem, okuma süresi, kWh, toplam tutar ve reaktif bedeli girin veya CSV içe aktarın.",
+  "targetScreen": "genel",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-473",
+  "question": "CSV ile fatura nasıl içe aktarılır?",
+  "answer": "Fatura ekle formunda CSV seçeneğiyle noktalı virgüllü dosya yüklenir; geçersiz satırlar işaretlenir.",
+  "targetScreen": "genel",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-474",
+  "question": "Faturalarım nerede saklanır?",
+  "answer": "Tarayıcınızda (localStorage) saklanır; sunucuya gönderilmez.",
+  "targetScreen": "genel",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-475",
+  "question": "Tarayıcı verisini silersem ne olur?",
+  "answer": "Girdiğiniz faturalar, görevler ve raporlar silinir; demo veri yeniden görünür.",
+  "targetScreen": "genel",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-476",
+  "question": "Tesis nasıl değiştirilir?",
+  "answer": "Üst çubuktaki tesis seçiciden; Ayarlar'dan yeni tesis eklenebilir.",
+  "targetScreen": "ayarlar",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-477",
+  "question": "Dönem nasıl seçilir?",
+  "answer": "Genel Bakış ve diğer ekranlardaki dönem seçicisinden fatura ayı seçilir.",
+  "targetScreen": "genel",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-478",
+  "question": "Görev nasıl oluşturulur?",
+  "answer": "Görevler ekranından manuel veya şablonla; ayrıca Kayıp Kaynakları'ndan bulgudan oluşturulur.",
+  "targetScreen": "gorevler",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-479",
+  "question": "Göreve ajan nasıl atanır?",
+  "answer": "Görev oluştururken veya devrederken sorumlu olarak bir uzman ajan seçilir.",
+  "targetScreen": "gorevler",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-480",
+  "question": "Görev yol haritası nedir?",
+  "answer": "Hazırla, Analiz Et, Doğrula, Kapat adımlarından oluşan dört adımlı ilerleme listesidir.",
+  "targetScreen": "gorevler",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-481",
+  "question": "Rapor nasıl yazdırılır?",
+  "answer": "Raporlar ekranında yazdırma görünümü açılır ve tarayıcı yazdırma özelliği kullanılır.",
+  "targetScreen": "raporlar",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-482",
+  "question": "Özet ve detaylı rapor farkı nedir?",
+  "answer": "Özet kısa bulguları, detaylı rapor ek fark ve kontrol maddelerini içerir.",
+  "targetScreen": "raporlar",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-483",
+  "question": "Kayıtlı raporu nasıl açarım?",
+  "answer": "Raporlar ekranındaki geçmiş listesinden raporu seçin.",
+  "targetScreen": "raporlar",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-484",
+  "question": "Yönetici Ajanı ne yapar?",
+  "answer": "Sabah Enerji Kontrolü'nde dört uzman ajanın sonucunu toplayıp öncelikli aksiyonu önerir.",
+  "targetScreen": "bugun",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-485",
+  "question": "Reaktif Bedel Ajanı ne yapar?",
+  "answer": "Reaktif bedel artışını, payını ve kompanzasyon kontrol önerisini yerel kurallarla analiz eder.",
+  "targetScreen": "gorevler",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-486",
+  "question": "Fatura Maliyet Ajanı ne yapar?",
+  "answer": "Birim maliyet değişimini ve fatura tutarı farkının kaynağını inceler.",
+  "targetScreen": "gorevler",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-487",
+  "question": "Sayaç ve Tüketim Ajanı ne yapar?",
+  "answer": "Okuma süresi ve günlük tüketim tutarlılığını kontrol eder.",
+  "targetScreen": "gorevler",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-488",
+  "question": "Fatura Veri Kalitesi Ajanı ne yapar?",
+  "answer": "Eksik ay, yinelenen dönem ve geçersiz veri satırlarını denetler.",
+  "targetScreen": "gorevler",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-489",
+  "question": "Ajanlar internete bağlı mı çalışır?",
+  "answer": "Hayır; yerel kurallarla tarayıcıda çalışırlar, dış model kullanmazlar.",
+  "targetScreen": "genel",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-490",
+  "question": "Sabah Enerji Kontrolü ne zaman çalışır?",
+  "answer": "09.00 TSİ oturumu uygulamada elle başlatılır; otomatik zamanlama yoktur.",
+  "targetScreen": "bugun",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-491",
+  "question": "Demo şirket kimdir?",
+  "answer": "Kurgu şirket Kuzeyova Endüstri ve Lojistik A.Ş.; tesisleri Bursa, İzmir ve Ankara.",
+  "targetScreen": "genel",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-492",
+  "question": "Örnek verilerde kaç tesis var?",
+  "answer": "3 tesis: Bursa Dokuma Atölyesi, İzmir Soğuk Zincir Deposu, Ankara Operasyon Kampüsü.",
+  "targetScreen": "genel",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-493",
+  "question": "Örnek verileri nasıl kapatırım?",
+  "answer": "Ayarlar'daki örnek veri anahtarıyla kapatılır.",
+  "targetScreen": "ayarlar",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-494",
+  "question": "Karşılaştırma modunu nasıl değiştiririm?",
+  "answer": "Ayarlar'dan ardışık ay veya yıllık karşılaştırma seçilir.",
+  "targetScreen": "ayarlar",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-495",
+  "question": "Asistan nasıl çalışır?",
+  "answer": "Seçili tesis ve dönemdeki canlı hesaplardan yanıt üretir, dayanak rakamları gösterir ve ilgili ekrana yönlendirir.",
+  "targetScreen": "genel",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-496",
+  "question": "Asistan hangi soruları yanıtlar?",
+  "answer": "Fatura artışı, reaktif pay, tüketim değişimi, tesis kıyası ve görev önceliği gibi sorular ile genel enerji bilgisi.",
+  "targetScreen": "genel",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-497",
+  "question": "Asistan veri bulamazsa ne yapar?",
+  "answer": "Hangi tesis ve ay faturasının gerektiğini söyler, fatura ekleme ekranına yönlendirir.",
+  "targetScreen": "genel",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-498",
+  "question": "Asistan harici yapay zekâ kullanıyor mu?",
+  "answer": "Hayır; ilk sürüm tarayıcıda yerel hesaplamayla çalışır, dış servis yoktur.",
+  "targetScreen": "genel",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-499",
+  "question": "Mobilde VoltShield kullanılabilir mi?",
+  "answer": "Evet, 320 ve 390 piksel genişlikte yerel olarak sınanmıştır.",
+  "targetScreen": "genel",
+  "category": "Genel bilgi ve kullanım"
+ },
+ {
+  "id": "QA-500",
+  "question": "Reaktif bedel nedeniyle hangi ay en pahalı oldu?",
+  "answer": "Bursa Ağustos 2026: 29.800 TL reaktif bedel, %28,5 pay.",
+  "targetScreen": "kayip",
+  "category": "Reaktif bedel"
+ }
+]

@@ -7,6 +7,7 @@ import { formatIntTR, formatSignedDecimalTR } from '../utils/calculations';
 import { getInvoiceHistory } from '../utils/invoiceHistory';
 import { getAdjacentInvoiceComparison, getBillChange } from '../utils/operations';
 import { InvoicePeriodPicker } from './InvoicePeriodPicker';
+import { OverviewAssistantCard } from './assistant/OverviewAssistantCard';
 
 const Trend = lazy(async () => ({ default: (await import('./InvoiceTrendChart')).InvoiceTrendChart }));
 const Donut = lazy(async () => ({ default: (await import('./InvoiceCostDonut')).InvoiceCostDonut }));
@@ -130,6 +131,7 @@ export function GenelBakisView() {
         </p>
         <div className="justify-self-end"><DetailLink title="Raporlar" onClick={() => go('raporlar')} /></div>
       </section>
+      <OverviewAssistantCard />
     </div>
   </main>;
 }
