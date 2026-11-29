@@ -142,6 +142,8 @@ export interface ControlTask {
   facilityId: string;
   invoiceId?: string;
   period?: string;
+  machineId?: string;
+  machineName?: string;
   title: string;
   owner: string;
   dueDate: string;
@@ -207,6 +209,36 @@ export interface PeriodComparison {
   reactiveSharePct: number;
   unitCostDiff: number | null;
   unitCostPct: number | null;
+}
+
+export interface MachineMeasurementRecord {
+  id: string;
+  facilityId: string;
+  machineId: string;
+  machineName: string;
+  period: string;
+  periodKey?: string;
+  operatingCondition: string;
+  measuredPowerW?: number | null;
+  referencePowerW?: number | null;
+  operatingHours?: number | null;
+  unitCostOverrideTlPerKwh?: number | null;
+  isSynthetic?: boolean;
+  recordedAt: string;
+  notes?: string;
+}
+
+export interface ComputedMachineLoss {
+  record: MachineMeasurementRecord;
+  isReliable: boolean;
+  missingFields: string[];
+  lossPowerW: number | null;
+  lossEnergyKwh: number | null;
+  unitCostTlPerKwh: number | null;
+  unitCostSource: 'override' | 'invoice' | 'missing';
+  estimatedCostTl: number | null;
+  sharePct: number | null;
+  color: string;
 }
 
 export interface FindingItem {

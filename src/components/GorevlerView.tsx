@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { useVoltShield } from '../context/VoltShieldContext';
 import type { ControlAgentId, ControlTaskStatus } from '../types/voltshield';
@@ -10,9 +10,14 @@ const control = 'min-h-11 w-full rounded-lg border border-outline-variant bg-sur
 const dateFormat = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeZone: 'UTC' });
 
 export function GorevlerView() {
-  const { settings, taskDraft, setTaskDraft, addTask, updateTaskStatus, tasks, visibleInvoices, selectedInvoiceId } = useVoltShield();
+  const { settings, taskDraft, setTaskDraft, addTask, updateTaskStatus, tasks, visibleInvoices, selectedInvoiceId, consumeFocusedTaskId } = useVoltShield();
   const [taskId, setTaskId] = useState<string | null>(null);
   const taskSourceId = useRef<string | null>(null);
+
+  useEffect(() => {
+    const requested = consumeFocusedTaskId();
+    if (requested) setTaskId(requested);
+  }, [consumeFocusedTaskId]);
   const [owner, setOwner] = useState('');
   const [dueDate, setDueDate] = useState('');
   const [requestedInvoiceId, setRequestedInvoiceId] = useState<string>();

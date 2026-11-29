@@ -3498,5 +3498,89 @@
   "answer": "Bursa Ağustos 2026: 29.800 TL reaktif bedel, %28,5 pay.",
   "targetScreen": "kayip",
   "category": "Reaktif bedel"
+ },
+ {
+  "id": "QA-501",
+  "question": "TSRS nedir ve elektrik faturalarıyla nasıl ilişkilidir?",
+  "answer": "TSRS (Türkiye Sürdürülebilirlik Raporlama Standartları), KGK tarafından yayımlanan ve IFRS S1/S2 ile uyumlu zorunlu sürdürülebilirlik raporlama çerçevesidir. TSRS 2 kapsamındaki iklim açıklamaları için tesisin aylık elektrik tüketimi (kWh) ve Kapsam 2 dolaylı emisyon takibi fatura kayıtlarına dayanır.",
+  "targetScreen": "raporlar",
+  "category": "Sürdürülebilirlik ve Mevzuat"
+ },
+ {
+  "id": "QA-502",
+  "question": "TSRS 1 ve TSRS 2 hangi raporlama yükümlülüklerini getirir?",
+  "answer": "TSRS 1 genel sürdürülebilirlik risk ve fırsat açıklamalarını, TSRS 2 ise iklimle bağlantılı metrikleri (Kapsam 1, Kapsam 2 ve Kapsam 3 sera gazı emisyonları, enerji tüketimi ve azaltım hedefleri) düzenler. VoltShield Raporlar sekmesindeki Sürdürülebilirlik ve Mevzuat şablonu fatura bazlı enerji verilerini bu çerçeveye uygun özetler.",
+  "targetScreen": "raporlar",
+  "category": "Sürdürülebilirlik ve Mevzuat"
+ },
+ {
+  "id": "QA-503",
+  "question": "5627 sayılı Enerji Verimliliği Kanunu sanayi tesislerinden ne ister?",
+  "answer": "5627 sayılı Enerji Verimliliği Kanunu, yıllık enerji tüketimi belirli eşikleri aşan sanayi tesislerinde enerji yöneticisi görevlendirilmesini, düzenli enerji tüketimi takibini, enerji etütlerini ve ISO 50001 Enerji Yönetim Sistemi kurulmasını öngörür.",
+  "targetScreen": "raporlar",
+  "category": "Sürdürülebilirlik ve Mevzuat"
+ },
+ {
+  "id": "QA-504",
+  "question": "ISO 50001 ile elektrik faturası takibinin bağlantısı nedir?",
+  "answer": "ISO 50001 Enerji Yönetim Sistemi, tesis bazında enerji performans göstergelerinin (kWh/gün, dönem farkı, anormallik takibi) sürekli izlenmesini ve düzeltici faaliyet kayıtlarının tutulmasını gerektirir. VoltShield kontrol görevleri ve detaylı raporları bu kanıt zincirini destekler.",
+  "targetScreen": "raporlar",
+  "category": "Sürdürülebilirlik ve Mevzuat"
+ },
+ {
+  "id": "QA-505",
+  "question": "EPDK reaktif enerji yönetmeliği sınırları nelerdir?",
+  "answer": "EPDK mevzuatına göre belirli kurulu güç üzerindeki ticari ve sanayi abonelerinde endüktif reaktif enerji oranı aktif tüketimin %20'sini, kapasitif reaktif enerji oranı ise %15'ini aştığında faturaya reaktif enerji bedeli yansıtılır. Kesin sınır ve tarife uygulaması tesisin abonelik sözleşmesine ve güncel EPDK tebliğine göre doğrulanmalıdır.",
+  "targetScreen": "kayip",
+  "category": "Sürdürülebilirlik ve Mevzuat"
+ },
+ {
+  "id": "QA-506",
+  "question": "AB SKDM (CBAM) kapsamında elektrik tüketimi neden önemlidir?",
+  "answer": "Avrupa Birliği Sınırda Karbon Düzenleme Mekanizması (SKDM / CBAM), demir-çelik, çimento, alüminyum, gübre ve elektrik gibi sektörlerde ürün bazlı gömülü emisyonların (dolaylı elektrik emisyonları dahil) doğrulanmış tesis verileriyle raporlanmasını gerektirir.",
+  "targetScreen": "raporlar",
+  "category": "Sürdürülebilirlik ve Mevzuat"
+ },
+ {
+  "id": "QA-507",
+  "question": "Türkiye İklim Kanunu ve Ulusal ETS tesisleri nasıl etkiler?",
+  "answer": "Türkiye İklim Kanunu ve Ulusal Emisyon Ticaret Sistemi (ETS), sera gazı emisyonlarının izlenmesi, raporlanması ve doğrulanması (MRV) süreçlerini güçlendirir. Tesislerin aylık elektrik tüketimi ve enerji verimliliği kayıtlarını eksiksiz ve denetlenebilir tutması temel hazırlık adımıdır.",
+  "targetScreen": "raporlar",
+  "category": "Sürdürülebilirlik ve Mevzuat"
+ },
+ {
+  "id": "QA-508",
+  "question": "Yeşil Mutabakat Eylem Planı kapsamında enerji raporlaması nasıl yapılır?",
+  "answer": "T.C. Ticaret Bakanlığı Yeşil Mutabakat Eylem Planı, sanayide enerji yoğunluğunun azaltılmasını, karbon ayak izi şeffaflığını ve temiz üretim geçişini hedefler. Düzenli aylık fatura takibi, reaktif kayıp azaltımı ve standartlaştırılmış sürdürülebilirlik raporları bu uyumu destekler.",
+  "targetScreen": "raporlar",
+  "category": "Sürdürülebilirlik ve Mevzuat"
+ },
+ {
+  "id": "QA-509",
+  "question": "Kapsam 2 elektrik emisyonu nasıl hesaplanır?",
+  "answer": "Kapsam 2 emisyonu, tesisin faturalandırılmış elektrik tüketiminin (kWh veya MWh) güncel ulusal şebeke emisyon faktörü (konum bazlı) veya tedarikçinin yenilenebilir enerji sertifikalı faktörü (piyasa bazlı) ile çarpılmasıyla hesaplanır. Kesin CO₂e hesabı için güncel resmi emisyon faktörü sisteme harici veri olarak doğrulanmalıdır.",
+  "targetScreen": "raporlar",
+  "category": "Sürdürülebilirlik ve Mevzuat"
+ },
+ {
+  "id": "QA-510",
+  "question": "Türkiye sürdürülebilirlik regülasyonlarına uygun raporu VoltShield'de nasıl oluştururum?",
+  "answer": "Raporlar sekmesinde 'Sürdürülebilirlik ve Mevzuat' şablonunu seçip ilgili fatura dönemini belirleyerek TSRS, 5627 sayılı Kanun, EPDK reaktif düzenlemesi, Ulusal ETS/SKDM ve Yeşil Mutabakat referanslarını içeren standart raporu oluşturup dışa aktarabilirsiniz.",
+  "targetScreen": "raporlar",
+  "category": "Sürdürülebilirlik ve Mevzuat"
+ },
+ {
+  "id": "QA-511",
+  "question": "KGK sürdürülebilirlik güvence denetimi için fatura verilerinde nelere dikkat edilmelidir?",
+  "answer": "KGK güvence denetiminde eksik ay olmaması, yinelenen fatura kaydı bulunmaması, okuma gün aralıklarının tutarlı olması ve harici sayaç/fatura dayanaklarının izlenebilir biçimde saklanması gerekir. VoltShield'deki Fatura Veri Kalitesi Ajanı bu eksikleri otomatik işaretler.",
+  "targetScreen": "gorevler",
+  "category": "Sürdürülebilirlik ve Mevzuat"
+ },
+ {
+  "id": "QA-512",
+  "question": "Türkiye'deki sürdürülebilirlik ve enerji regülasyonları hangileridir?",
+  "answer": "Sanayi tesislerinin elektrik ve enerji raporlamasında öne çıkan temel Türkiye regülasyonları şunlardır: KGK TSRS 1 & TSRS 2, 5627 sayılı Enerji Verimliliği Kanunu (ISO 50001), EPDK Reaktif Enerji Yönetmeliği, Türkiye İklim Kanunu / Ulusal ETS, AB SKDM (CBAM) ve Yeşil Mutabakat Eylem Planı.",
+  "targetScreen": "raporlar",
+  "category": "Sürdürülebilirlik ve Mevzuat"
  }
 ]

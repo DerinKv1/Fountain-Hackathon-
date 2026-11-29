@@ -11,6 +11,7 @@ import {
   SavedReport,
   FindingKey,
   InvoiceRecord,
+  MachineMeasurementRecord,
   ManagerRun,
   MetricKey,
   NavTab,
@@ -22,9 +23,12 @@ import {
   fetchAutonomousState,
   patchServerTask,
   runAutonomousManager,
+  saveMachineMeasurement,
   submitExternalRecord,
+  triggerMachineLossTask,
 } from '../lib/autonomousClient';
 import { buildFindings } from '../utils/calculations';
+import { SAMPLE_MACHINE_MEASUREMENTS } from '../utils/machineLoss';
 import { facilityOf, getInvoiceComparison, invoicePeriodKey, latestInvoice, orderInvoices, PRIMARY_FACILITY } from '../utils/operations';
 import { FIRST_SAMPLE_FACILITY, SAMPLE_FACILITIES, SAMPLE_INVOICES, SAMPLE_REPORTS, SAMPLE_TASKS } from '../utils/sampleData';
 import { analyzeControlTask, controlAgents, getTaskRoadmap, taskStatuses } from '../utils/taskAnalysis';
@@ -63,6 +67,25 @@ interface VoltShieldContextValue {
   runManager: () => Promise<void>;
   externalRecords: ExternalEvidenceRecord[];
   addExternalRecord: (input: Omit<AddExternalRecordPayload, 'facilityId'>) => Promise<{ resumedCount: number }>;
+  machineMeasurements: MachineMeasurementRecord[];
+  addMachineMeasurement: (input: {
+    machineId: string;
+    machineName: string;
+    period: string;
+    operatingCondition: string;
+    measuredPowerW?: number | null;
+    referencePowerW?: number | null;
+    operatingHours?: number | null;
+    unitCostOverrideTlPerKwh?: number | null;
+    isSynthetic?: boolean;
+    notes?: string;
+  }) => Promise<MachineMeasurementRecord>;
+  createMachineLossTask: (
+    measurement: MachineMeasurementRecord,
+    invoice: InvoiceRecord,
+  ) => Promise<{ task: ControlTask; outcome: 'created' | 'refreshed' | 'unchanged' }>;
+  openTaskById: (taskId: string) => void;
+  consumeFocusedTaskId: () => string | null;
   refreshAutonomousState: () => Promise<void>;
   setTaskStep: (id: string, step: ControlTaskStep, checked: boolean) => void;
   addTaskNote: (id: string, note: string) => void;
@@ -178,6 +201,8 @@ export function VoltShieldProvider({ children }: { children: React.ReactNode }) 
   const [serverTasks, setServerTasks] = useState<ControlTask[]>([]);
   const [serverRuns, setServerRuns] = useState<ManagerRun[]>([]);
   const [externalRecords, setExternalRecords] = useState<ExternalEvidenceRecord[]>([]);
+  const [serverMachineMeasurements, setServerMachineMeasurements] = useState<MachineMeasurementRecord[]>([]);
+  const focusedTaskRef = useRef<string | null>(null);
   const [managerSessions, setManagerSessions] = useState(new Map<string, ManagerRun>());
   const runningFacilities = useRef(new Set<string>());
   const [allReports, setAllReports] = useStoredList<SavedReport>('voltshield_reports_v1');
@@ -214,6 +239,7 @@ export function VoltShieldProvider({ children }: { children: React.ReactNode }) 
       setServerTasks(data.tasks);
       setServerRuns(data.runs);
       setExternalRecords(data.externalRecords);
+      setServerMachineMeasurements(data.machineMeasurements ?? []);
     } catch {
       // Server state fetch failed; keep existing local state
     }
@@ -227,15 +253,34 @@ export function VoltShieldProvider({ children }: { children: React.ReactNode }) 
         setServerTasks(data.tasks);
         setServerRuns(data.runs);
         setExternalRecords(data.externalRecords);
+        setServerMachineMeasurements(data.machineMeasurements ?? []);
       })
       .catch(() => {
         if (!active) return;
         setServerTasks([]);
         setServerRuns([]);
         setExternalRecords([]);
+        setServerMachineMeasurements([]);
       });
     return () => { active = false; };
   }, [facilityId]);
+
+  const machineMeasurements = useMemo(() => {
+    const byKey = new Map<string, MachineMeasurementRecord>();
+    const makeKey = (m: MachineMeasurementRecord) =>
+      `${m.facilityId}:${m.periodKey ?? String(invoicePeriodKey(m.period))}:${m.machineId}`;
+    for (const m of serverMachineMeasurements) {
+      if (m.facilityId === facilityId) byKey.set(makeKey(m), m);
+    }
+    if (isSampleFacility) {
+      for (const m of SAMPLE_MACHINE_MEASUREMENTS) {
+        if (m.facilityId === facilityId && !byKey.has(makeKey(m))) {
+          byKey.set(makeKey(m), m);
+        }
+      }
+    }
+    return [...byKey.values()];
+  }, [serverMachineMeasurements, facilityId, isSampleFacility]);
 
   const tasks = useMemo(() => {
     const byId = new Map<string, ControlTask>();
@@ -429,6 +474,7 @@ export function VoltShieldProvider({ children }: { children: React.ReactNode }) 
         facilityId: activeFac,
         invoice: current,
         invoices: visibleInvoices,
+        machineMeasurements,
       });
       setServerTasks(response.tasks);
       setExternalRecords(response.externalRecords);
@@ -469,6 +515,39 @@ export function VoltShieldProvider({ children }: { children: React.ReactNode }) 
     }
     return { resumedCount: response.resumedTasks.length };
   };
+
+  const addMachineMeasurement: VoltShieldContextValue['addMachineMeasurement'] = async input => {
+    const response = await saveMachineMeasurement({
+      ...input,
+      facilityId,
+    });
+    setServerMachineMeasurements(response.machineMeasurements);
+    return response.measurement;
+  };
+
+  const createMachineLossTask: VoltShieldContextValue['createMachineLossTask'] = async (measurement, invoice) => {
+    const response = await triggerMachineLossTask({
+      facilityId,
+      invoice,
+      measurement,
+    });
+    setServerTasks(response.tasks);
+    return { task: response.task, outcome: response.outcome };
+  };
+
+  const openTaskById = useCallback(
+    (taskId: string) => {
+      focusedTaskRef.current = taskId;
+      setActiveTab('gorevler');
+    },
+    [setActiveTab],
+  );
+
+  const consumeFocusedTaskId = useCallback(() => {
+    const id = focusedTaskRef.current;
+    focusedTaskRef.current = null;
+    return id;
+  }, []);
 
   const navigateToTask = (finding: FindingKey) => {
     const title = comparison && buildFindings(comparison).find(item => item.key === finding)?.recommendedAction;
@@ -574,7 +653,7 @@ export function VoltShieldProvider({ children }: { children: React.ReactNode }) 
         invoices: visibleInvoices,
         companyInvoices, facilities, facilityId, isSampleFacility, setFacilityId, addFacility,
         tasks,
-        addTask, updateTaskStatus, runTaskAnalysis, managerRun, runManager, externalRecords, addExternalRecord, refreshAutonomousState, setTaskStep, addTaskNote, reassignTask, navigateToTask, taskDraft, setTaskDraft,
+        addTask, updateTaskStatus, runTaskAnalysis, managerRun, runManager, externalRecords, addExternalRecord, machineMeasurements, addMachineMeasurement, createMachineLossTask, openTaskById, consumeFocusedTaskId, refreshAutonomousState, setTaskStep, addTaskNote, reassignTask, navigateToTask, taskDraft, setTaskDraft,
         reports, saveReport,
         visibleInvoices,
         selectedInvoiceId,

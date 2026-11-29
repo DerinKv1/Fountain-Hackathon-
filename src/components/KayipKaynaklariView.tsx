@@ -7,6 +7,7 @@ import { describeReactiveFee } from '../utils/invoiceInsights';
 import { getInvoiceHistory } from '../utils/invoiceHistory';
 
 const InvoiceCostDonut = lazy(async () => ({ default: (await import('./InvoiceCostDonut')).InvoiceCostDonut }));
+const MachineLossSection = lazy(async () => ({ default: (await import('./MachineLossSection')).MachineLossSection }));
 
 export function KayipKaynaklariView() {
   const {
@@ -77,6 +78,11 @@ export function KayipKaynaklariView() {
         </Suspense>
       </section>
       </div>
+
+      {/* Makine Bazında Elektrik Kaybı (Sustina düzeninden esinlenen halka grafik + makine listesi) */}
+      <Suspense fallback={<p role="status" className="text-sm text-on-surface-variant">Makine kayıp grafiği yükleniyor…</p>}>
+        <MachineLossSection invoice={comparison.current} />
+      </Suspense>
 
       {/* Bulgular Tablosu */}
       <section className="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-x-auto">
