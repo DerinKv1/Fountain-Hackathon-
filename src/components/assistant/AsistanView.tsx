@@ -39,19 +39,30 @@ export function AsistanView() {
   const ctxRef = useRef(ctx);
   ctxRef.current = ctx;
 
+  const computeThinkMs = (q: string, answer: ReturnType<typeof askVoltShieldAssistant>) => {
+    const base =
+      answer.kind === 'live' ? 1450 + Math.min(answer.evidence.length * 140, 700)
+      : answer.kind === 'kb' ? 1050 + Math.min(answer.text.length * 4, 650)
+      : 850;
+    const queryFactor = Math.min(q.length * 8, 350);
+    const jitter = Math.round(Math.random() * 550);
+    return base + queryFactor + jitter;
+  };
+
   const ask = (text: string) => {
     const q = text.trim();
     if (!q || isStreaming) return;
     if (timerRef.current) window.clearTimeout(timerRef.current);
     const now = new Date().toISOString();
+    const answer = askVoltShieldAssistant(q, ctxRef.current);
+    const delayMs = computeThinkMs(q, answer);
     setMessages(prev => [...prev, { id: crypto.randomUUID(), role: 'user', text: q, evidence: [], kind: 'live', createdAt: now }]);
     setShowThought(true);
     setIsStreaming(true);
     timerRef.current = window.setTimeout(() => {
-      const answer = askVoltShieldAssistant(q, ctxRef.current);
       setIsStreaming(false);
       setMessages(prev => [...prev, { id: crypto.randomUUID(), role: 'assistant', ...answer, createdAt: new Date().toISOString() }]);
-    }, 1850);
+    }, delayMs);
   };
 
   useEffect(() => { window.scrollTo(0, 0); return () => { if (timerRef.current) window.clearTimeout(timerRef.current); }; }, []);
