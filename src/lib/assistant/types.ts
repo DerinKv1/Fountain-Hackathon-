@@ -1,3 +1,4 @@
+import type { SpecialistId } from './agentContracts';
 import type { ControlAgentId, ControlTask, Facility, InvoiceRecord, MetricKey, NavTab, ReportTemplateKey } from '../../types/voltshield';
 
 export interface AssistantContext {
@@ -45,6 +46,8 @@ export interface ChatMessage extends AssistantAnswer {
   id: string;
   role: 'user' | 'assistant';
   createdAt: string;
+  specialists?: SpecialistId[];
+  agentScope?: string;
 }
 
 export interface KnowledgeEntry {

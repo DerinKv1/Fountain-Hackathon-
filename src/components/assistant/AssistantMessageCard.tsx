@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Bot, Check, ClipboardPlus, FileText } from 'lucide-react';
+import { SPECIALIST_LABELS } from '../../lib/assistant/agentContracts';
 import type { ChatMessage } from '../../lib/assistant/types';
 
 const sourceLabel = { live: 'Canlı hesap', kb: 'Bilgi bankası', missing: 'Veri eksik', fallback: 'Eşleşme yok' } as const;
@@ -16,14 +17,23 @@ export function AssistantMessageCard({ message, onGo, onCreateTask, onCreateRepo
   if (message.role === 'user') {
     return <div className="ml-auto max-w-[85%] break-words rounded-2xl rounded-br-sm bg-primary px-3 py-2 text-sm text-on-primary">{message.text}</div>;
   }
+  const specialists = Array.isArray(message.specialists)
+    ? message.specialists.filter(id => Object.hasOwn(SPECIALIST_LABELS, id)) : [];
   const warn = message.kind === 'missing';
   const hasActions = Boolean(message.target || (message.suggestedTask && onCreateTask) || (message.suggestedReport && onCreateReport));
   return (
     <div className={'max-w-full min-w-0 rounded-2xl rounded-bl-sm border p-3 text-sm ' + (warn ? 'border-amber-400 bg-amber-50' : 'border-outline-variant bg-surface-container-lowest')}>
       <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant">
-        <Bot size={14} aria-hidden="true" /> VoltShield Asistanı · {sourceLabel[message.kind]}
+        <Bot size={14} aria-hidden="true" />
+        {specialists.length > 0 ? 'Yönetici ajan' : 'VoltShield Asistanı · ' + sourceLabel[message.kind]}
       </p>
       <p className="break-words leading-relaxed">{message.text}</p>
+      {specialists.length > 0 && (
+        <p className="mt-1 break-words text-xs text-on-surface-variant">
+          {message.agentScope && <span className="block">{message.agentScope}</span>}
+          Katılan uzmanlar: {specialists.map(id => SPECIALIST_LABELS[id]).join(' · ')}
+        </p>
+      )}
       {message.evidence.length > 0 && (
         <dl className="mt-2 grid gap-1.5 rounded-lg bg-surface-container-low p-2">
           <dt className="sr-only">Dayanak rakamlar</dt>

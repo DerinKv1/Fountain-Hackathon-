@@ -155,6 +155,7 @@ export function AyarlarView() {
                 <option value="yonetici">Yönetici Özeti</option>
                 <option value="teknik">Teknik Kontrol</option>
                 <option value="kayip">Kayıp Kaynakları</option>
+                <option value="surdurulebilirlik">Sürdürülebilirlik ve Mevzuat</option>
               </select>
             </label>
           </div>

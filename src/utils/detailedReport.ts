@@ -1,7 +1,7 @@
 import type { BusinessSettings, ControlTask, InvoiceRecord, PeriodComparison, ReportTemplateKey } from '../types/voltshield';
 import { buildFindings, formatDecimalTR, formatIntTR, formatSignedDecimalTR } from './calculations';
 import { getInvoiceHistory, getInvoiceSplit, parseInvoiceMonth } from './invoiceHistory';
-import { facilityOf, getBillChange, invoiceMonthGaps, makeReport } from './operations';
+import { facilityOf, getBillChange, invoiceMonthGaps, makeReport, TURKEY_SUSTAINABILITY_REGULATIONS } from './operations';
 import { taskStatuses } from './taskAnalysis';
 
 function amount(value: number) {
@@ -48,6 +48,9 @@ export function makeDetailedReport(template: ReportTemplateKey, comparison: Peri
       'KONTROL PLANI',
       ...buildFindings(comparison).map(finding => finding.priority + ' · ' + finding.recommendedAction),
       ...(linkedTasks.length ? ['', 'BAĞLI GÖREVLER', ...linkedTasks.map(task => taskStatuses[task.status] + ' · ' + task.title + ' · ' + task.owner)] : []),
+      '',
+      'TÜRKİYE SÜRDÜRÜLEBİLİRLİK VE ENERJİ MEVZUATI REFERANSLARI',
+      ...TURKEY_SUSTAINABILITY_REGULATIONS.map(item => '- ' + item),
       '',
       'Sayaç ve tarife dayanakları ilgili kaynak kayıtlarıyla doğrulanır.',
     ].join('\n'),

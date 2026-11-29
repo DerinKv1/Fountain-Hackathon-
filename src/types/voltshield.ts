@@ -2,7 +2,90 @@ export type NavTab = 'genel' | 'bugun' | 'analiz' | 'kayip' | 'gorevler' | 'rapo
 
 export type MetricKey = 'tutar' | 'kwh' | 'gunluk' | 'reaktif';
 
-export type ReportTemplateKey = 'yonetici' | 'teknik' | 'kayip';
+export type ReportTemplateKey = 'yonetici' | 'teknik' | 'kayip' | 'surdurulebilirlik';
+
+export type ExecutionStepStatus = 'pending' | 'running' | 'completed' | 'waiting_data' | 'blocked' | 'error';
+
+export type ExternalRecordType =
+  | 'reactive_meter'
+  | 'tariff_breakdown'
+  | 'meter_reading_log'
+  | 'raw_invoice_archive';
+
+export interface ExternalEvidenceRecord {
+  id: string;
+  facilityId: string;
+  period: string;
+  periodKey: string;
+  recordType: ExternalRecordType;
+  title: string;
+  source: string;
+  recordedAt: string;
+  isSynthetic?: boolean;
+  metrics: {
+    inductiveRatioPct?: number;
+    capacitiveRatioPct?: number;
+    compensationPanelStatus?: string;
+    readingStartDate?: string;
+    readingEndDate?: string;
+    meterSerial?: string;
+    tariffUnitPriceTl?: number;
+    distributionFeeTl?: number;
+    notes?: string;
+  };
+}
+
+export interface AgentToolCallLog {
+  id: string;
+  tool:
+    | 'read_facility_invoices'
+    | 'compute_period_diff'
+    | 'inspect_quality_anomalies'
+    | 'read_meter_records'
+    | 'upsert_control_task'
+    | 'append_task_evidence';
+  agentId: ControlAgentId | 'manager';
+  facilityId: string;
+  inputSummary: string;
+  outputSummary: string;
+  ok: boolean;
+  executedAt: string;
+}
+
+export interface MissingDataSpec {
+  recordType: ExternalRecordType;
+  whatIsMissing: string;
+  searchedIn: string;
+  onDataArrival: string;
+}
+
+export interface AutonomousStep {
+  id: ControlTaskStep;
+  label: string;
+  description: string;
+  status?: ExecutionStepStatus;
+  dependsOn?: ControlTaskStep[];
+  executionMode?: 'parallel' | 'sequential';
+  action?: string;
+  evidence?: string[];
+  result?: string;
+  nextStep?: string;
+  missingData?: MissingDataSpec;
+  toolCalls?: AgentToolCallLog[];
+  startedAt?: string;
+  completedAt?: string;
+  inputFingerprint?: string;
+}
+
+export interface SpecialistRunState {
+  agentId: ControlAgentId;
+  status: 'idle' | 'queued' | 'running' | 'completed' | 'waiting_data' | 'skipped' | 'error';
+  wave: number;
+  executionMode: 'parallel' | 'sequential';
+  taskId?: string;
+  summary: string;
+  toolsUsed: string[];
+}
 
 export type FindingKey = 'reaktif' | 'okuma' | 'maliyet';
 
@@ -35,6 +118,25 @@ export interface ControlTaskActivity {
   createdAt: string;
 }
 
+export interface ManagerRun {
+  id?: string;
+  facilityId?: string;
+  status: 'running' | 'complete' | 'waiting_data' | 'error';
+  period: string;
+  periodKey?: string;
+  taskIds: string[];
+  createdCount: number;
+  refreshedCount?: number;
+  resumedCount?: number;
+  message: string;
+  startedAt?: string;
+  completedAt?: string;
+  modelStatus?: 'available' | 'unavailable';
+  modelNote?: string;
+  specialists?: Record<ControlAgentId, SpecialistRunState>;
+  toolAudit?: AgentToolCallLog[];
+}
+
 export interface ControlTask {
   id: string;
   facilityId: string;
@@ -49,6 +151,17 @@ export interface ControlTask {
   agentResultBy?: ControlAgentId;
   completedSteps?: ControlTaskStep[];
   activity?: ControlTaskActivity[];
+  managerPlan?: {
+    runId?: string;
+    createdAt: string;
+    updatedAt?: string;
+    priority: 'high' | 'medium';
+    objective?: string;
+    executionWave?: number;
+    modelStatus?: 'available' | 'unavailable';
+    modelNote?: string;
+    steps: AutonomousStep[];
+  };
 }
 
 export interface SavedReport {

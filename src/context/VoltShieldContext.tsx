@@ -6,15 +6,24 @@ import {
   ControlTaskActivity,
   ControlTaskStatus,
   ControlTaskStep,
+  ExternalEvidenceRecord,
   Facility,
   SavedReport,
   FindingKey,
   InvoiceRecord,
+  ManagerRun,
   MetricKey,
   NavTab,
   PeriodComparison,
   ReportTemplateKey,
 } from '../types/voltshield';
+import {
+  AddExternalRecordPayload,
+  fetchAutonomousState,
+  patchServerTask,
+  runAutonomousManager,
+  submitExternalRecord,
+} from '../lib/autonomousClient';
 import { buildFindings } from '../utils/calculations';
 import { facilityOf, getInvoiceComparison, invoicePeriodKey, latestInvoice, orderInvoices, PRIMARY_FACILITY } from '../utils/operations';
 import { FIRST_SAMPLE_FACILITY, SAMPLE_FACILITIES, SAMPLE_INVOICES, SAMPLE_REPORTS, SAMPLE_TASKS } from '../utils/sampleData';
@@ -50,6 +59,11 @@ interface VoltShieldContextValue {
   addTask: (input: { title: string; owner: string; dueDate: string; invoiceId?: string; agentId?: ControlAgentId }) => boolean;
   updateTaskStatus: (id: string, status: ControlTaskStatus) => void;
   runTaskAnalysis: (id: string) => void;
+  managerRun: ManagerRun | null;
+  runManager: () => Promise<void>;
+  externalRecords: ExternalEvidenceRecord[];
+  addExternalRecord: (input: Omit<AddExternalRecordPayload, 'facilityId'>) => Promise<{ resumedCount: number }>;
+  refreshAutonomousState: () => Promise<void>;
   setTaskStep: (id: string, step: ControlTaskStep, checked: boolean) => void;
   addTaskNote: (id: string, note: string) => void;
   reassignTask: (id: string, owner: string, agentId?: ControlAgentId, invoiceId?: string) => boolean;
@@ -114,7 +128,19 @@ function extractShortBusiness(full: string): string {
 }
 
 export function VoltShieldProvider({ children }: { children: React.ReactNode }) {
-  const [activeTab, setActiveTab] = useState<NavTab>('genel');
+  const [activeTab, setActiveTabState] = useState<NavTab>(() => {
+    try {
+      const saved = sessionStorage.getItem('voltshield_active_tab');
+      if (saved && ['genel', 'bugun', 'analiz', 'kayip', 'gorevler', 'raporlar', 'asistan', 'ayarlar'].includes(saved)) {
+        return saved as NavTab;
+      }
+    } catch { /* ignore */ }
+    return 'genel';
+  });
+  const setActiveTab = useCallback((tab: NavTab) => {
+    setActiveTabState(tab);
+    try { sessionStorage.setItem('voltshield_active_tab', tab); } catch { /* ignore */ }
+  }, []);
   const [analysisMetric, setAnalysisMetric] = useState<MetricKey>('tutar');
   const [userInvoices, setUserInvoices] = useState<InvoiceRecord[]>(() => {
     try {
@@ -149,6 +175,11 @@ export function VoltShieldProvider({ children }: { children: React.ReactNode }) 
 
   const [extraFacilities, setExtraFacilities] = useStoredList<Facility>('voltshield_facilities_v1');
   const [allTasks, setAllTasks] = useStoredList<ControlTask>('voltshield_control_tasks_v1');
+  const [serverTasks, setServerTasks] = useState<ControlTask[]>([]);
+  const [serverRuns, setServerRuns] = useState<ManagerRun[]>([]);
+  const [externalRecords, setExternalRecords] = useState<ExternalEvidenceRecord[]>([]);
+  const [managerSessions, setManagerSessions] = useState(new Map<string, ManagerRun>());
+  const runningFacilities = useRef(new Set<string>());
   const [allReports, setAllReports] = useStoredList<SavedReport>('voltshield_reports_v1');
   const [activeFacilityId, setActiveFacilityId] = useState(() => {
     const initial = settings.showSampleData && userInvoices.length === 0 ? FIRST_SAMPLE_FACILITY : PRIMARY_FACILITY;
@@ -176,16 +207,65 @@ export function VoltShieldProvider({ children }: { children: React.ReactNode }) 
     return orderInvoices([...samples, ...manual]);
   }, [facilities, settings.showSampleData, userInvoices]);
   const visibleInvoices = useMemo(() => companyInvoices.filter(invoice => facilityOf(invoice) === facilityId), [companyInvoices, facilityId]);
-  const tasks = allTasks.filter(task => task.facilityId === facilityId);
-  if (isSampleFacility) {
-    const savedTaskIds = new Set(tasks.map(task => task.id));
-    tasks.push(...SAMPLE_TASKS.filter(task => task.facilityId === facilityId && !savedTaskIds.has(task.id)));
-  }
+
+  const refreshAutonomousState = useCallback(async () => {
+    try {
+      const data = await fetchAutonomousState(facilityId);
+      setServerTasks(data.tasks);
+      setServerRuns(data.runs);
+      setExternalRecords(data.externalRecords);
+    } catch {
+      // Server state fetch failed; keep existing local state
+    }
+  }, [facilityId]);
+
+  useEffect(() => {
+    let active = true;
+    fetchAutonomousState(facilityId)
+      .then(data => {
+        if (!active) return;
+        setServerTasks(data.tasks);
+        setServerRuns(data.runs);
+        setExternalRecords(data.externalRecords);
+      })
+      .catch(() => {
+        if (!active) return;
+        setServerTasks([]);
+        setServerRuns([]);
+        setExternalRecords([]);
+      });
+    return () => { active = false; };
+  }, [facilityId]);
+
+  const tasks = useMemo(() => {
+    const byId = new Map<string, ControlTask>();
+    for (const task of serverTasks) {
+      if (task.facilityId === facilityId) byId.set(task.id, task);
+    }
+    for (const task of allTasks) {
+      if (task.facilityId === facilityId && !byId.has(task.id)) byId.set(task.id, task);
+    }
+    if (isSampleFacility) {
+      for (const task of SAMPLE_TASKS) {
+        if (task.facilityId === facilityId && !byId.has(task.id)) byId.set(task.id, task);
+      }
+    }
+    return [...byId.values()];
+  }, [serverTasks, allTasks, facilityId, isSampleFacility]);
+
   const reports = allReports.filter(report => report.facilityId === facilityId);
   if (isSampleFacility) reports.push(...SAMPLE_REPORTS.filter(report => report.facilityId === facilityId));
   const [requestedInvoiceId, setSelectedInvoiceId] = useState('');
   const current = visibleInvoices.find(invoice => invoice.id === requestedInvoiceId) ?? latestInvoice(visibleInvoices);
   const selectedInvoiceId = current?.id ?? '';
+  const managerSession = managerSessions.get(facilityId);
+  const selectedPeriodKey = current ? String(invoicePeriodKey(current.period)) : null;
+  const persistedRun = serverRuns.find(
+    item => item.facilityId === facilityId && (item.periodKey ?? String(invoicePeriodKey(item.period))) === selectedPeriodKey,
+  ) ?? null;
+  const managerRun = managerSession && (managerSession.status === 'running' || String(invoicePeriodKey(managerSession.period)) === selectedPeriodKey)
+    ? managerSession
+    : persistedRun;
   const comparison = useMemo<PeriodComparison | null>(() => current
     ? getInvoiceComparison(visibleInvoices, current, settings.comparisonMode)
     : null, [current, visibleInvoices, settings.comparisonMode]);
@@ -240,24 +320,46 @@ export function VoltShieldProvider({ children }: { children: React.ReactNode }) 
     });
   };
 
+  const isServerTask = (id: string) => serverTasks.some(t => t.id === id && t.facilityId === facilityId);
+
+  const syncTaskPatch = (id: string, payload: Parameters<typeof patchServerTask>[1]) => {
+    if (!isServerTask(id)) return;
+    patchServerTask(id, payload)
+      .then(({ task }) => {
+        setServerTasks(prev => prev.map(item => (item.id === task.id && item.facilityId === facilityId ? task : item)));
+      })
+      .catch(() => { /* keep optimistic state if network fails */ });
+  };
+
   const updateTaskStatus: VoltShieldContextValue['updateTaskStatus'] = (id, status) => {
     const entry = taskEntry('Durum güncellendi: ' + taskStatuses[status] + '.');
     editTask(id, task => task.status === status ? task
       : { ...task, status, activity: [...(task.activity ?? []), entry] });
+    setServerTasks(prev => prev.map(task => task.id === id && task.facilityId === facilityId && task.status !== status
+      ? { ...task, status, activity: [...(task.activity ?? []), entry] } : task));
+    syncTaskPatch(id, { facilityId, status });
   };
 
   const setTaskStep: VoltShieldContextValue['setTaskStep'] = (id, step, checked) => {
     const label = getTaskRoadmap().find(item => item.id === step)?.label;
     const entry = taskEntry((label ?? '') + (checked ? ' adımı tamamlandı.' : ' adımı yeniden açıldı.'));
-    editTask(id, task => {
+    const apply = (task: ControlTask) => {
       const steps = task.completedSteps ?? [];
       if (steps.includes(step) === checked) return task;
+      const updatedPlan = task.managerPlan ? {
+        ...task.managerPlan,
+        steps: task.managerPlan.steps.map(s => s.id === step ? { ...s, status: checked ? ('completed' as const) : ('pending' as const) } : s),
+      } : task.managerPlan;
       return {
         ...task, completedSteps: checked ? [...steps, step] : steps.filter(item => item !== step),
         status: checked && task.status === 'todo' ? 'doing' : task.status,
+        managerPlan: updatedPlan,
         activity: [...(task.activity ?? []), entry],
       };
-    });
+    };
+    editTask(id, apply);
+    setServerTasks(prev => prev.map(task => (task.id === id && task.facilityId === facilityId ? apply(task) : task)));
+    syncTaskPatch(id, { facilityId, toggleStep: { step, checked } });
   };
 
   const addTaskNote: VoltShieldContextValue['addTaskNote'] = (id, note) => {
@@ -265,6 +367,9 @@ export function VoltShieldProvider({ children }: { children: React.ReactNode }) 
     if (!text) return;
     const entry = taskEntry(text, 'note');
     editTask(id, task => ({ ...task, activity: [...(task.activity ?? []), entry] }));
+    setServerTasks(prev => prev.map(task => (task.id === id && task.facilityId === facilityId
+      ? { ...task, activity: [...(task.activity ?? []), entry] } : task)));
+    syncTaskPatch(id, { facilityId, note: text });
   };
 
   const reassignTask: VoltShieldContextValue['reassignTask'] = (id, name, agentId, invoiceId) => {
@@ -274,20 +379,23 @@ export function VoltShieldProvider({ children }: { children: React.ReactNode }) 
       ?? visibleInvoices.find(item => item.id === invoiceId);
     if (!task || !owner || (agentId && !invoice)) return false;
     const entry = taskEntry('Sorumlu değişti. Yeni sorumlu ' + owner + '.');
-    editTask(id, currentTask => currentTask.owner === owner && currentTask.agentId === agentId && (!invoice || currentTask.invoiceId === invoice.id) ? currentTask : ({
+    const apply = (currentTask: ControlTask) => currentTask.owner === owner && currentTask.agentId === agentId && (!invoice || currentTask.invoiceId === invoice.id) ? currentTask : ({
       ...currentTask, owner, agentId,
       invoiceId: invoice?.id ?? currentTask.invoiceId, period: invoice?.period ?? currentTask.period,
       agentResult: invoice && currentTask.invoiceId !== invoice.id ? undefined : currentTask.agentResult,
       agentResultBy: currentTask.agentResult && (!invoice || currentTask.invoiceId === invoice.id) ? currentTask.agentResultBy ?? currentTask.agentId : undefined,
       activity: [...(currentTask.activity ?? []), entry],
-    }));
+    });
+    editTask(id, apply);
+    setServerTasks(prev => prev.map(item => (item.id === id && item.facilityId === facilityId ? apply(item) : item)));
+    syncTaskPatch(id, { facilityId, reassign: { owner, agentId, invoiceId: invoice?.id, period: invoice?.period } });
     return true;
   };
 
   const runTaskAnalysis: VoltShieldContextValue['runTaskAnalysis'] = id => {
     const task = tasks.find(item => item.id === id);
     const invoice = visibleInvoices.find(item => item.id === task?.invoiceId);
-    if (!task?.agentId || !invoice) return;
+    if (!task?.agentId || !invoice || task.managerPlan) return;
     const baseline = getInvoiceComparison(visibleInvoices, invoice, 'consecutive');
     const agentResult = analyzeControlTask(task.agentId, baseline, visibleInvoices);
     const entry = taskEntry(controlAgents[task.agentId].name + ' yerel analizi tamamladı.');
@@ -296,6 +404,70 @@ export function VoltShieldProvider({ children }: { children: React.ReactNode }) 
       status: currentTask.status === 'todo' ? 'doing' : currentTask.status,
       activity: [...(currentTask.activity ?? []), entry],
     }));
+  };
+
+  const runManager: VoltShieldContextValue['runManager'] = async () => {
+    if (!current || runningFacilities.current.has(facilityId)) return;
+    const activeFac = facilityId;
+    const period = current.period;
+    runningFacilities.current.add(activeFac);
+    const setSession = (result: ManagerRun) => {
+      setManagerSessions(previous => new Map(previous).set(activeFac, result));
+    };
+    setSession({
+      facilityId: activeFac,
+      status: 'running',
+      period,
+      periodKey: String(invoicePeriodKey(period)),
+      taskIds: [],
+      createdCount: 0,
+      message: 'Yönetici ajan sunucuda çalışıyor: faturalar okunuyor, uzmanlar paralel ve sıralı olarak yürütülüyor…',
+    });
+
+    try {
+      const response = await runAutonomousManager({
+        facilityId: activeFac,
+        invoice: current,
+        invoices: visibleInvoices,
+      });
+      setServerTasks(response.tasks);
+      setExternalRecords(response.externalRecords);
+      setServerRuns(prev => [
+        response.run,
+        ...prev.filter(r => !(r.facilityId === activeFac && r.periodKey === response.run.periodKey)),
+      ]);
+      setSession(response.run);
+    } catch {
+      setSession({
+        facilityId: activeFac,
+        status: 'error',
+        period,
+        periodKey: String(invoicePeriodKey(period)),
+        taskIds: [],
+        createdCount: 0,
+        message: 'Sunucu tarafı yönetici yürütücüsüne erişilemedi. Bağlantıyı kontrol edip yeniden deneyebilirsiniz.',
+      });
+    } finally {
+      runningFacilities.current.delete(activeFac);
+    }
+  };
+
+  const addExternalRecord: VoltShieldContextValue['addExternalRecord'] = async input => {
+    const response = await submitExternalRecord({
+      ...input,
+      facilityId,
+    });
+    setServerTasks(response.tasks);
+    setExternalRecords(response.externalRecords);
+    if (response.run) {
+      const updatedRun = response.run;
+      setServerRuns(prev => [
+        updatedRun,
+        ...prev.filter(r => !(r.facilityId === facilityId && r.periodKey === updatedRun.periodKey)),
+      ]);
+      setManagerSessions(prev => new Map(prev).set(facilityId, updatedRun));
+    }
+    return { resumedCount: response.resumedTasks.length };
   };
 
   const navigateToTask = (finding: FindingKey) => {
@@ -402,7 +574,7 @@ export function VoltShieldProvider({ children }: { children: React.ReactNode }) 
         invoices: visibleInvoices,
         companyInvoices, facilities, facilityId, isSampleFacility, setFacilityId, addFacility,
         tasks,
-        addTask, updateTaskStatus, runTaskAnalysis, setTaskStep, addTaskNote, reassignTask, navigateToTask, taskDraft, setTaskDraft,
+        addTask, updateTaskStatus, runTaskAnalysis, managerRun, runManager, externalRecords, addExternalRecord, refreshAutonomousState, setTaskStep, addTaskNote, reassignTask, navigateToTask, taskDraft, setTaskDraft,
         reports, saveReport,
         visibleInvoices,
         selectedInvoiceId,

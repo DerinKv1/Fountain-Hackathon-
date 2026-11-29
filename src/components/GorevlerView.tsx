@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowUpRight, BarChart3, Gauge, ShieldCheck, Zap } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { useVoltShield } from '../context/VoltShieldContext';
 import type { ControlAgentId, ControlTaskStatus } from '../types/voltshield';
 import { controlAgents, morningAgents, taskStatuses } from '../utils/taskAnalysis';
@@ -8,11 +8,11 @@ import { MorningReview } from './MorningReview';
 
 const control = 'min-h-11 w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 text-sm focus-visible:outline-2 focus-visible:outline-primary';
 const dateFormat = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeZone: 'UTC' });
-const agentIcons = { reactive: Zap, cost: BarChart3, reading: Gauge, quality: ShieldCheck };
 
 export function GorevlerView() {
   const { settings, taskDraft, setTaskDraft, addTask, updateTaskStatus, tasks, visibleInvoices, selectedInvoiceId } = useVoltShield();
   const [taskId, setTaskId] = useState<string | null>(null);
+  const taskSourceId = useRef<string | null>(null);
   const [owner, setOwner] = useState('');
   const [dueDate, setDueDate] = useState('');
   const [requestedInvoiceId, setRequestedInvoiceId] = useState<string>();
@@ -26,28 +26,25 @@ export function GorevlerView() {
   const people = [...new Set(tasks.filter(task => !task.agentId).map(task => task.owner))];
   const filtered = status === 'all' ? tasks : tasks.filter(task => task.status === status);
   const selectedTask = tasks.find(task => task.id === taskId);
+  const openTask = (id: string, sourceId: string) => {
+    taskSourceId.current = sourceId;
+    setTaskId(id);
+  };
+
   if (selectedTask) return <ControlTaskDetail task={selectedTask} onBack={() => {
     setTaskId(null);
-    requestAnimationFrame(() => document.getElementById('open-' + selectedTask.id)?.focus());
+    const sourceId = taskSourceId.current;
+    requestAnimationFrame(() => {
+      const source = sourceId ? document.getElementById(sourceId) : null;
+      (source ?? document.getElementById('open-' + selectedTask.id) ?? document.getElementById('run-agent-manager'))?.focus();
+    });
   }} />;
 
   return <main className="flex w-full min-w-0 max-w-6xl flex-1 flex-col gap-5 p-4 md:p-8">
     <header><h1 className="font-headline text-3xl font-bold tracking-tight">Kontrol görevleri</h1>
       <p className="mt-1 text-sm text-on-surface-variant">{settings.facilityName} · {tasks.filter(task => task.status !== 'done').length} açık veya işlemde</p>
     </header>
-    <MorningReview />
-    <section aria-labelledby="agent-team">
-      <h2 id="agent-team" className="font-headline text-xl font-semibold">AI ajanları</h2>
-      <p className="mt-1 text-sm text-on-surface-variant">Ajanlar fatura göstergelerini yerel kurallarla inceler. Kaynak kayıtları sorumlu ekip doğrular.</p>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{agents.map(([id, item]) => {
-        const Icon = agentIcons[id];
-        return <article key={id} className="min-w-0 rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
-          <span className="mb-3 grid size-9 place-items-center rounded-lg bg-primary-container text-primary"><Icon size={18} aria-hidden="true" /></span>
-          <h3 className="text-sm font-semibold">{item.name}</h3>
-          <p className="mt-1 text-sm text-on-surface-variant">{item.scope}</p>
-        </article>;
-      })}</div>
-    </section>
+    <MorningReview onOpenTask={openTask} />
     <form className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4 sm:p-5" onSubmit={event => {
       event.preventDefault();
       const created = addTask({ title: taskDraft, owner, dueDate,
@@ -106,13 +103,13 @@ export function GorevlerView() {
       </div>
       {filtered.length === 0 ? <p className="mt-3 text-sm text-on-surface-variant">Bu görünümde görev yok.</p>
         : <ul className="mt-3 divide-y divide-outline-variant">{filtered.map(task => <li key={task.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-          <button id={'open-' + task.id} type="button" onClick={() => setTaskId(task.id)}
+          <button id={'open-' + task.id} type="button" onClick={event => openTask(task.id, event.currentTarget.id)}
             className="group flex min-h-11 min-w-0 flex-1 items-start justify-between gap-2 rounded-lg p-2 text-left hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-primary">
             <span className="min-w-0">
               <strong className="block break-words text-sm group-hover:text-primary">{task.title}</strong>
               <span className="mt-1 block break-words text-xs text-on-surface-variant">
-              {task.agentId ? 'Ajan' : 'Kişi'} · {task.owner} · {dateFormat.format(new Date(task.dueDate + 'T00:00:00Z'))}{task.period ? ' · ' + task.period : ''}
-              {task.completedSteps?.length ? ' · ' + task.completedSteps.length + '/4 adım' : ''}
+              {task.managerPlan ? 'Yönetici planı' : task.agentId ? 'Ajan' : 'Kişi'} · {task.owner} · {dateFormat.format(new Date(task.dueDate + 'T00:00:00Z'))}{task.period ? ' · ' + task.period : ''}
+              {task.completedSteps?.length ? ' · ' + task.completedSteps.length + '/' + (task.managerPlan?.steps.length ?? 4) + ' adım' : ''}
               </span>
             </span>
             <ArrowUpRight size={16} className="shrink-0 text-primary" aria-hidden="true" />

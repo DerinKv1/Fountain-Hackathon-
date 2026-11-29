@@ -79,9 +79,46 @@ export const templates: Record<ReportTemplateKey, { label: string; description: 
   yonetici: { label: 'Yönetici Özeti', description: 'Fatura farkı, tüketim ve dönem göstergeleri.' },
   kayip: { label: 'Kayıp Kaynakları', description: 'Reaktif bedel, fatura dağılımı ve kontrol önerileri.' },
   teknik: { label: 'Teknik Kontrol', description: 'Sayaç kayıtları ve kompanzasyon kontrolü.' },
+  surdurulebilirlik: {
+    label: 'Sürdürülebilirlik ve Mevzuat',
+    description: 'TSRS, 5627 Enerji Verimliliği, EPDK reaktif ve SKDM/ETS uyum özeti.',
+  },
 };
 
+export const TURKEY_SUSTAINABILITY_REGULATIONS = [
+  'KGK TSRS (TSRS 1 & TSRS 2): İklimle bağlantılı enerji tüketimi ve Kapsam 2 elektrik emisyonu açıklamaları.',
+  '5627 Sayılı Enerji Verimliliği Kanunu ve ISO 50001: Sanayi tesislerinde düzenli enerji tüketimi takibi ve verimlilik etütleri.',
+  'EPDK Reaktif Enerji Yönetmeliği: Endüktif/kapasitif reaktif sınır aşımı ve kompanzasyon takibi.',
+  'Türkiye İklim Kanunu / Ulusal ETS ve AB SKDM (CBAM): Elektrik kaynaklı dolaylı (Kapsam 2) emisyonların izlenmesi ve raporlanması.',
+  'T.C. Ticaret Bakanlığı Yeşil Mutabakat Eylem Planı: Sanayide enerji yoğunluğu ve karbon ayak izi şeffaflığı.',
+];
+
 export function makeReport(template: ReportTemplateKey, comparison: PeriodComparison, settings: BusinessSettings, detailed = false) {
+  if (template === 'surdurulebilirlik') {
+    const { current, previous } = comparison;
+    const amount = (n: number) => formatDecimalTR(n) + ' TL';
+    const heading = 'Sürdürülebilirlik ve Türkiye Mevzuat Uyum Raporu · ' + current.period;
+    return {
+      heading,
+      body: [
+        heading,
+        settings.businessName + ' · ' + settings.facilityName,
+        '',
+        'ENERJİ VE EMİSYON TAKİP GÖSTERGELERİ (FATURA BAZLI)',
+        'Dönem tüketimi: ' + Math.round(current.totalKwh).toLocaleString('tr-TR') + ' kWh (' + current.readingDays + ' gün)',
+        'Günlük ortalama tüketim: ' + Math.round(comparison.currentDailyKwh).toLocaleString('tr-TR') + ' kWh/gün',
+        'Toplam fatura: ' + amount(current.totalAmount) + ' · Reaktif bedel: ' + amount(current.reactiveFee),
+        ...(previous
+          ? ['Önceki dönem karşılaştırması: ' + previous.period + ' → ' + current.period + ' (' + Math.round(current.totalKwh - previous.totalKwh).toLocaleString('tr-TR') + ' kWh fark)']
+          : []),
+        'Not: Kapsam 2 CO₂e hesabı için tesisin tedarikçi veya güncel ulusal şebeke emisyon faktörü (kg CO₂e/kWh) harici kaynak olarak doğrulanmalıdır.',
+        '',
+        'TÜRKİYE SÜRDÜRÜLEBİLİRLİK VE ENERJİ REGÜLASYONLARI',
+        ...TURKEY_SUSTAINABILITY_REGULATIONS.map(item => '- ' + item),
+        ...(current.isSample || previous?.isSample ? ['', 'Veri kaynağı: Sentetik fatura kayıtları.'] : []),
+      ].join('\n'),
+    };
+  }
   if (template !== 'kayip') return generateReportDraft(template, comparison, settings, detailed);
   const { current, previous } = comparison;
   const amount = (n: number) => formatDecimalTR(n) + ' TL';

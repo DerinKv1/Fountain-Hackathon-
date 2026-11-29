@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
-import { ChartPie, ClipboardList, FileText } from 'lucide-react';
+import { ChartPie, ClipboardList, FileText, Leaf } from 'lucide-react';
 import { useVoltShield } from '../context/VoltShieldContext';
 import type { ReportFormat, ReportTemplateKey } from '../types/voltshield';
 import { comparePeriods } from '../utils/calculations';
@@ -10,8 +10,8 @@ import { makeDetailedReport } from '../utils/detailedReport';
 import { downloadInvoicesXlsx, downloadTextReport } from '../utils/exportUtils';
 
 const Donut = lazy(async () => ({ default: (await import('./InvoiceCostDonut')).InvoiceCostDonut }));
-const icons = { yonetici: FileText, kayip: ChartPie, teknik: ClipboardList };
-const templateKeys = ['yonetici', 'kayip', 'teknik'] as const;
+const icons = { yonetici: FileText, kayip: ChartPie, teknik: ClipboardList, surdurulebilirlik: Leaf };
+const templateKeys = ['yonetici', 'kayip', 'teknik', 'surdurulebilirlik'] as const;
 const panel = 'min-w-0 rounded-xl border border-outline-variant bg-surface-container-lowest p-4 sm:p-5';
 const control = 'min-h-11 rounded-lg border border-outline-variant px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-primary';
 const action = 'min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50';
@@ -67,7 +67,7 @@ export function RaporlarView() {
 
     <section aria-labelledby="report-templates" className="no-print">
       <h2 id="report-templates" className="mb-2 font-headline text-lg font-semibold">Rapor Şablonları</h2>
-      <div className="grid gap-3 sm:grid-cols-3">{templateKeys.map(key => {
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{templateKeys.map(key => {
         const Icon = icons[key];
         return <button type="button" key={key} aria-pressed={selectedTemplate === key && !saved}
           onClick={() => chooseTemplate(key)} className={panel + ' text-left hover:border-primary aria-pressed:border-primary aria-pressed:bg-primary-container/55 focus-visible:outline-2 focus-visible:outline-primary'}>
